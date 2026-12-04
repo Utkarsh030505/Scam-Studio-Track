@@ -94,7 +94,7 @@
       "cache_key": "55aeb94b9b81d19f3f9567d24015053c0c39b79a41d8df6551094e8a65fa0621",
       "cache_hit": false,
       "replayed": false,
-      "latency_ms": 16,
+      "latency_ms": 15,
       "attempts": 1,
       "status": "live"
     },
@@ -104,16 +104,6 @@
       "cache_key": "0f1077bec2b7acdc8bf2b738c3d014df31cc04bd4fcc4dcc9d997264fb0815f1",
       "cache_hit": false,
       "replayed": false,
-      "latency_ms": 19,
-      "attempts": 1,
-      "status": "live"
-    },
-    {
-      "task": "writer",
-      "model": "gemini-3.5-flash-lite",
-      "cache_key": "3c0ae619f63cfbefbd48a912a1acb06cfe146b5c362164e936e4c3d092847aeb",
-      "cache_hit": false,
-      "replayed": false,
       "latency_ms": 17,
       "attempts": 1,
       "status": "live"
@@ -121,20 +111,30 @@
     {
       "task": "writer",
       "model": "gemini-3.5-flash-lite",
-      "cache_key": "3f0a1fe6c5ad3a0602ece78197b6556b7477f0b9e43da47fe154f73d987b9c45",
+      "cache_key": "be4b5db86a99383d177f1b0bcb0a08826afae8fd4791edbd2dd1e68771b27c4d",
       "cache_hit": false,
       "replayed": false,
-      "latency_ms": 158,
+      "latency_ms": 151,
       "attempts": 1,
       "status": "live"
     },
     {
       "task": "writer",
       "model": "gemini-3.5-flash-lite",
-      "cache_key": "b4999c7ecc7b144cbff5ea2d2c9e884a6a25e9d0fef5f7f22ab2a84a8e0137b4",
+      "cache_key": "7b50b83fefc8f1a1f43e232a9230e06ea6333d305f4fa96ec1cb0fbdbf4c70bf",
       "cache_hit": false,
       "replayed": false,
-      "latency_ms": 18,
+      "latency_ms": 25,
+      "attempts": 1,
+      "status": "live"
+    },
+    {
+      "task": "writer",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "5c3f98b2d30800a4efe7573a077d555a4c974f72c68593792e7b6bd8cdcd587b",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 16,
       "attempts": 1,
       "status": "live"
     },
@@ -166,5 +166,5 @@
     "emails": 0,
     "brands": 1
   },
-  "created_at": "2026-12-04T09:02:55.427152+00:00"
+  "created_at": "2026-12-04T10:16:15.832385+00:00"
 }

@@ -14,9 +14,9 @@
   "scam_type": "part_time_job",
   "confidence": 0.95,
   "timings_ms": {
-    "brain_and_safety": 260,
-    "render_and_package": 47093,
-    "total": 47355
+    "brain_and_safety": 412,
+    "render_and_package": 47601,
+    "total": 48146
   },
   "passed": true
 }

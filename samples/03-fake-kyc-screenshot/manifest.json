@@ -12,9 +12,9 @@
   "scam_type": "fake_kyc_apk",
   "confidence": 0.96,
   "timings_ms": {
-    "brain_and_safety": 1351,
-    "render_and_package": 21196,
-    "total": 22550
+    "brain_and_safety": 1247,
+    "render_and_package": 21694,
+    "total": 23026
   },
   "passed": true
 }

@@ -14,9 +14,9 @@
   "scam_type": "utility_disconnection",
   "confidence": 0.94,
   "timings_ms": {
-    "brain_and_safety": 528,
-    "render_and_package": 48226,
-    "total": 48758
+    "brain_and_safety": 530,
+    "render_and_package": 48243,
+    "total": 48787
   },
   "passed": true
 }

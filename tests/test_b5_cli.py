@@ -5,11 +5,15 @@ from __future__ import annotations
 import json
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 from enfoldai.cli import detect_input_kind, generate_samples_gallery, run_pipeline_cli
 from enfoldai.config import FIXTURES_DIR
 from enfoldai.llm import LLMClient
+from enfoldai.share import create_pack_zip as real_create_pack_zip
+from enfoldai.share import package_share_bundle as real_pkg_bundle
 
 
 def _mock_transport(*, task: str, prompt: str, **kwargs: object) -> str:
@@ -63,15 +67,32 @@ class TestCliB5(unittest.TestCase):
                 sleeper=lambda _: None,
             )
             out_dir = tmp_path / "sample_out"
-            summary = run_pipeline_cli(
-                raw_input="BESCOM power cut tonight. Call +91 90000 00001 immediately.",
-                kind="auto",
-                langs=["en", "hi"],
-                audience="family",
-                formats=["carousel", "poster"],
-                out_dir=out_dir,
-                llm_client=client,
-            )
+            zip_targets: list[Path] = []
+            pkg_dirs: list[Path] = []
+
+            def spy_create_zip(
+                ldir: Path, zpath: Path, *, include_reel: bool = False
+            ) -> Path:
+                zip_targets.append(Path(zpath))
+                return real_create_pack_zip(ldir, zpath, include_reel=include_reel)
+
+            def spy_pkg_bundle(pack: object, ldir: Path) -> object:
+                pkg_dirs.append(Path(ldir))
+                return real_pkg_bundle(pack, ldir)  # type: ignore[arg-type]
+
+            with (
+                patch("enfoldai.cli.create_pack_zip", side_effect=spy_create_zip),
+                patch("enfoldai.cli.package_share_bundle", side_effect=spy_pkg_bundle),
+            ):
+                summary = run_pipeline_cli(
+                    raw_input="BESCOM power cut tonight. Call +91 90000 00001 immediately.",
+                    kind="auto",
+                    langs=["en", "hi"],
+                    audience="family",
+                    formats=["carousel", "poster"],
+                    out_dir=out_dir,
+                    llm_client=client,
+                )
 
             self.assertTrue((out_dir / "brief.json").exists())
             self.assertTrue((out_dir / "manifest.json").exists())
@@ -88,6 +109,12 @@ class TestCliB5(unittest.TestCase):
                 self.assertTrue((ldir / "share.txt").exists())
                 self.assertTrue((ldir / "report.json").exists())
                 self.assertTrue((ldir / "enfoldai_pack_share.zip").exists())
+                self.assertTrue((ldir / "enfoldai_pack_all.zip").exists())
+                with zipfile.ZipFile(ldir / "enfoldai_pack_share.zip") as zf:
+                    self.assertIn("report.json", set(zf.namelist()))
+                # Temp QA zip sits outside lang_dir and package_share_bundle runs once per lang.
+                self.assertEqual([p for p in zip_targets if p.parent == ldir], [])
+                self.assertEqual(pkg_dirs.count(ldir), 1)
                 rep = json.loads((ldir / "report.json").read_text(encoding="utf-8"))
                 self.assertTrue(rep["passed"], msg=f"{lang} report failed: {rep['checks']}")
                 check_ids = {c["id"] for c in rep["checks"]}

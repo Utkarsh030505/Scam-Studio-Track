@@ -9,6 +9,8 @@ from typing import Any, Callable, Optional
 
 from playwright.sync_api import Browser, Page, Playwright, sync_playwright
 
+from enfoldai.design.media import atomic_write_bytes
+
 
 def _launch_chromium(pw: Playwright) -> Browser:
     """Launch bundled Playwright Chromium, falling back to system Chrome/Edge if needed."""
@@ -131,20 +133,19 @@ class ChromiumRenderer:
 
         def _print(page: Page) -> None:
             if a4:
-                page.pdf(
-                    path=str(target),
+                pdf_bytes = page.pdf(
                     format="A4",
                     print_background=True,
                     margin={"top": "0mm", "right": "0mm", "bottom": "0mm", "left": "0mm"},
                 )
             else:
-                page.pdf(
-                    path=str(target),
+                pdf_bytes = page.pdf(
                     width=f"{width_px}px",
                     height=f"{height_px}px",
                     print_background=True,
                     margin={"top": "0px", "right": "0px", "bottom": "0px", "left": "0px"},
                 )
+            atomic_write_bytes(target, pdf_bytes)
 
         self._with_page(html, width=width_px, height=height_px, callback=_print)
         return target

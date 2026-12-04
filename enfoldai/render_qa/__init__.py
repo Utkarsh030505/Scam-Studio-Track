@@ -21,6 +21,7 @@ from enfoldai.design import (
     measure_grayscale_image_contrast,
 )
 from enfoldai.design.contrast import rgb_to_grayscale_hex
+from enfoldai.design.media import atomic_write_bytes
 from enfoldai.validate.guardrails import check_file_sizes
 
 _RGB_RE = re.compile(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([0-9.]+))?\s*\)")
@@ -256,12 +257,11 @@ def inspect_rendered_html(
 def write_alt_txt(pack: ContentPack, out_dir: Path) -> Path:
     """Write alt.txt containing same-language alt descriptions for carousel and poster."""
     target = Path(out_dir) / "alt.txt"
-    target.parent.mkdir(parents=True, exist_ok=True)
     lines = [f"EnfoldAI ({pack.lang}) — Alt Text"]
     for idx, slide in enumerate(pack.carousel, start=1):
         lines.append(f"carousel/{idx:02d}.webp: {slide.alt.strip()}")
     lines.append(f"poster_phone.webp: {pack.poster.alt.strip()}")
-    target.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    atomic_write_bytes(target, ("\n".join(lines) + "\n").encode("utf-8"))
     return target
 
 
@@ -448,7 +448,8 @@ def merge_render_qa_into_report(
         }
     )
     if report_path is not None:
-        target = Path(report_path)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(json.dumps(updated.model_dump(), indent=2) + "\n", encoding="utf-8")
+        atomic_write_bytes(
+            Path(report_path),
+            (json.dumps(updated.model_dump(), indent=2) + "\n").encode("utf-8"),
+        )
     return updated

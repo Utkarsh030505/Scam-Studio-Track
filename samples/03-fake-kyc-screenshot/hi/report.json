@@ -94,7 +94,7 @@
       "cache_key": "c970e8ee237e861ada8ae94dd7398ff56e1c61c17ea30c20489a807d788587a1",
       "cache_hit": false,
       "replayed": false,
-      "latency_ms": 15,
+      "latency_ms": 18,
       "attempts": 1,
       "status": "live"
     },
@@ -104,27 +104,27 @@
       "cache_key": "53dbf6fbfc6d813d5181a6d4aaaf9d07c425337afd11399056075cfefdf06482",
       "cache_hit": false,
       "replayed": false,
-      "latency_ms": 149,
+      "latency_ms": 21,
       "attempts": 1,
       "status": "live"
     },
     {
       "task": "writer",
       "model": "gemini-3.5-flash-lite",
-      "cache_key": "7a0454b75a8dbb6ff7632369138d45699b912ccfe1d23ab06e09f74d7e48b552",
+      "cache_key": "6b8eb4f11f2fff4a33f82d8b4c1ae613939799596f40720b4a5f165157c4cd07",
       "cache_hit": false,
       "replayed": false,
-      "latency_ms": 19,
+      "latency_ms": 18,
       "attempts": 1,
       "status": "live"
     },
     {
       "task": "writer",
       "model": "gemini-3.5-flash-lite",
-      "cache_key": "953cce0967ce407cae6664f04a3afb0a27a071f3c587a63a5dea87f724350443",
+      "cache_key": "d6a243ea00d12f46c9e42e71fd3f7e63dfd65563533c865f4e2df036af02f7bf",
       "cache_hit": false,
       "replayed": false,
-      "latency_ms": 17,
+      "latency_ms": 21,
       "attempts": 1,
       "status": "live"
     },
@@ -134,7 +134,7 @@
       "cache_key": "95b804b6a9442ca2dd9924ef44bf3556e1cdf670f5188c51d2407fcd5492aad7",
       "cache_hit": false,
       "replayed": false,
-      "latency_ms": 17,
+      "latency_ms": 14,
       "attempts": 1,
       "status": "live"
     }
@@ -156,5 +156,5 @@
     "emails": 0,
     "brands": 2
   },
-  "created_at": "2026-12-04T09:04:36.916931+00:00"
+  "created_at": "2026-12-04T10:17:58.557561+00:00"
 }

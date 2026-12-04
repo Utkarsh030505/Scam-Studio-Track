@@ -101,20 +101,6 @@ def _parse_json_payload(raw_text: str) -> dict:
     return json.loads(cleaned)
 
 
-def _clamp_share_text(text: str, limit: int = 300) -> str:
-    stripped = " ".join(text.split())
-    if len(stripped) <= limit:
-        return stripped
-    # Prefer keeping "- EnfoldAI" suffix if present while fitting <= 300 chars.
-    suffix = " - EnfoldAI"
-    has_brand = "enfoldai" in stripped.lower()
-    budget = limit - (len(suffix) if has_brand else 0)
-    cut = stripped[:budget].rsplit(" ", 1)[0].rstrip(" ,;:")
-    if not cut:
-        cut = stripped[:budget]
-    return f"{cut}{suffix}" if has_brand and "enfoldai" not in cut.lower() else cut[:limit]
-
-
 def write_content_pack(
     brief: ScamBrief,
     *,
@@ -147,15 +133,6 @@ def write_content_pack(
     data["brand"] = "EnfoldAI"
     data["scam_type"] = brief.scam_type
     data["warning_sign_ids"] = brief_sign_ids
-    if isinstance(data.get("share_text"), str):
-        data["share_text"] = _clamp_share_text(data["share_text"], 300)
-    if isinstance(data.get("poster"), dict) and isinstance(data["poster"].get("signs"), list):
-        data["poster"]["signs"] = data["poster"]["signs"][:3]
-    if isinstance(data.get("reel"), dict) and isinstance(data["reel"].get("scenes"), list):
-        data["reel"]["scenes"] = data["reel"]["scenes"][:8]
-    if isinstance(data.get("carousel"), list) and len(data["carousel"]) > 8:
-        slides = data["carousel"]
-        data["carousel"] = slides[:7] + [slides[-1]]
 
     pack = ContentPack.model_validate(data)
     scrubbed_pack, _ = scrub_content_pack(pack)

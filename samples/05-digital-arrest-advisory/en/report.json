@@ -94,7 +94,7 @@
       "cache_key": "745ab0fd836fae6a684743dd25430abe6d02ec2772629b1a28b4e4a5e98a74bd",
       "cache_hit": false,
       "replayed": false,
-      "latency_ms": 160,
+      "latency_ms": 155,
       "attempts": 1,
       "status": "live"
     },
@@ -104,7 +104,7 @@
       "cache_key": "6c4cac8e9b273edfb50818c7d69902ae7c996cb77d852c26ce5b4aafa2eff747",
       "cache_hit": false,
       "replayed": false,
-      "latency_ms": 14,
+      "latency_ms": 15,
       "attempts": 1,
       "status": "live"
     },
@@ -114,16 +114,6 @@
       "cache_key": "98fa4430e27d89b65963d0024cb892dbba1dbc82f4783729e5c44a3577d861a4",
       "cache_hit": false,
       "replayed": false,
-      "latency_ms": 17,
-      "attempts": 1,
-      "status": "live"
-    },
-    {
-      "task": "writer",
-      "model": "gemini-3.5-flash-lite",
-      "cache_key": "f86b49efd85e6d79fa49f172be8ad5e171e57751a2881027a73cf5d3a86e3069",
-      "cache_hit": false,
-      "replayed": false,
       "latency_ms": 16,
       "attempts": 1,
       "status": "live"
@@ -131,10 +121,20 @@
     {
       "task": "writer",
       "model": "gemini-3.5-flash-lite",
-      "cache_key": "de1a98c851584751b25710307ea49201872e28a95356898ff063102672d88841",
+      "cache_key": "3401f349dbd63d7fbb9928fceed6e4db7d7c879ac311f48ad51ea69326ae2749",
       "cache_hit": false,
       "replayed": false,
-      "latency_ms": 17,
+      "latency_ms": 15,
+      "attempts": 1,
+      "status": "live"
+    },
+    {
+      "task": "writer",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "84a95d3c497821b8dbd944b66ffb634524c1ab8f1f0c779af0208d4c7563306c",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 16,
       "attempts": 1,
       "status": "live"
     },
@@ -144,7 +144,7 @@
       "cache_key": "0bce6a22c0392ac28f749db230d9b513389960de0b017a5a179dc084d17316da",
       "cache_hit": false,
       "replayed": false,
-      "latency_ms": 16,
+      "latency_ms": 17,
       "attempts": 1,
       "status": "live"
     }
@@ -166,5 +166,5 @@
     "emails": 0,
     "brands": 0
   },
-  "created_at": "2026-12-04T09:05:36.782971+00:00"
+  "created_at": "2026-12-04T10:18:58.108942+00:00"
 }

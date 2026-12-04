@@ -12,9 +12,9 @@
   "scam_type": "digital_arrest",
   "confidence": 0.96,
   "timings_ms": {
-    "brain_and_safety": 363,
-    "render_and_package": 21356,
-    "total": 21735
+    "brain_and_safety": 361,
+    "render_and_package": 22165,
+    "total": 22531
   },
   "passed": true
 }

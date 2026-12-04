@@ -6,6 +6,7 @@ import argparse
 import json
 import logging
 import shutil
+import tempfile
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -15,12 +16,13 @@ from contracts.models import AudienceType, ContentPack, InputKind, ScamBrief
 from enfoldai.carousel import render_carousel
 from enfoldai.config import REPO_ROOT, env_bool
 from enfoldai.design import ChromiumRenderer
+from enfoldai.design.media import atomic_write_bytes
 from enfoldai.ingest_article import strip_html
 from enfoldai.llm import LLMClient
 from enfoldai.pipeline import run_brain_pipeline
 from enfoldai.poster import render_poster
 from enfoldai.render_qa import merge_render_qa_into_report, run_render_qa, write_alt_txt
-from enfoldai.share import package_share_bundle
+from enfoldai.share import create_pack_zip, package_share_bundle, write_share_txt
 from enfoldai.validate import validate_content_pack
 
 logger = logging.getLogger("enfoldai.cli")
@@ -95,8 +97,9 @@ def render_pack_outputs(
     """Render requested formats, run B4 QA, write alt/share/report/ZIP into lang_dir."""
     t_render0 = time.monotonic()
     lang_dir.mkdir(parents=True, exist_ok=True)
-    (lang_dir / "pack.json").write_text(
-        pack.model_dump_json(indent=2) + "\n", encoding="utf-8"
+    atomic_write_bytes(
+        lang_dir / "pack.json",
+        (pack.model_dump_json(indent=2) + "\n").encode("utf-8"),
     )
 
     c_res = None
@@ -114,21 +117,27 @@ def render_pack_outputs(
 
         t_qa0 = time.monotonic()
         alt_path = write_alt_txt(pack, lang_dir)
-        share_bundle = package_share_bundle(pack, lang_dir)
-        qa_checks = run_render_qa(
-            pack,
-            slide_htmls=c_res.slide_htmls if c_res else None,
-            slide_webps=c_res.webp_paths if c_res else None,
-            carousel_pdf=c_res.pdf_path if c_res else None,
-            poster_html=p_res.html if p_res else None,
-            poster_webp=p_res.phone_webp_path if p_res else None,
-            poster_pdf=p_res.a4_pdf_path if p_res else None,
-            poster_bw=p_res.bw_proof_path if p_res else None,
-            reel_path=reel_path,
-            zip_no_reel_path=share_bundle.zip_share_path,
-            alt_txt_path=alt_path,
-            renderer=active,
-        )
+        write_share_txt(pack, lang_dir)
+        with tempfile.TemporaryDirectory() as qa_tmp:
+            tmp_share_zip = create_pack_zip(
+                lang_dir,
+                Path(qa_tmp) / "enfoldai_pack_share.zip",
+                include_reel=False,
+            )
+            qa_checks = run_render_qa(
+                pack,
+                slide_htmls=c_res.slide_htmls if c_res else None,
+                slide_webps=c_res.webp_paths if c_res else None,
+                carousel_pdf=c_res.pdf_path if c_res else None,
+                poster_html=p_res.html if p_res else None,
+                poster_webp=p_res.phone_webp_path if p_res else None,
+                poster_pdf=p_res.a4_pdf_path if p_res else None,
+                poster_bw=p_res.bw_proof_path if p_res else None,
+                reel_path=reel_path,
+                zip_no_reel_path=tmp_share_zip,
+                alt_txt_path=alt_path,
+                renderer=active,
+            )
         qa_ms = int((time.monotonic() - t_qa0) * 1000)
 
         pack_report = validate_content_pack(
@@ -156,7 +165,7 @@ def render_pack_outputs(
 
         report_path = lang_dir / "report.json"
         final_report = merge_render_qa_into_report(pack_report, qa_checks, report_path=report_path)
-        # Re-package ZIPs after report.json is written so report.json is inside ZIP.
+        # Package ZIPs once after report.json exists so final ZIPs include report.json.
         share_bundle = package_share_bundle(pack, lang_dir)
         return_data["qa_ms"] = qa_ms
         return_data["report"] = final_report
@@ -241,8 +250,9 @@ def run_pipeline_cli(
     )
     brain_ms = int((time.monotonic() - t_brain0) * 1000)
 
-    (out_root / "brief.json").write_text(
-        brain.brief.model_dump_json(indent=2) + "\n", encoding="utf-8"
+    atomic_write_bytes(
+        out_root / "brief.json",
+        (brain.brief.model_dump_json(indent=2) + "\n").encode("utf-8"),
     )
 
     preview_dest: Optional[Path] = None
@@ -281,8 +291,9 @@ def run_pipeline_cli(
         "timings_ms": timings,
         "passed": all(res["report"].passed for res in lang_results.values()),
     }
-    (out_root / "manifest.json").write_text(
-        json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
+    atomic_write_bytes(
+        out_root / "manifest.json",
+        (json.dumps(manifest, indent=2) + "\n").encode("utf-8"),
     )
     logger.info("Done in %d ms (passed=%s)", total_ms, manifest["passed"])
 

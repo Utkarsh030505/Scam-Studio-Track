@@ -104,24 +104,14 @@
       "cache_key": "1e27b725651f8010eba91bf5345187d2910888a700f9e2824e2c8d00b01f734c",
       "cache_hit": false,
       "replayed": false,
-      "latency_ms": 18,
+      "latency_ms": 16,
       "attempts": 1,
       "status": "live"
     },
     {
       "task": "writer",
       "model": "gemini-3.5-flash-lite",
-      "cache_key": "f000064d833a0ff0f19816c7a857aa2bec7a10684adf4780cbbf37fa69ae66df",
-      "cache_hit": false,
-      "replayed": false,
-      "latency_ms": 15,
-      "attempts": 1,
-      "status": "live"
-    },
-    {
-      "task": "writer",
-      "model": "gemini-3.5-flash-lite",
-      "cache_key": "7d6f716d5074b25cbe6d3323d2f014000acf2a4e798d2936b500a6ccce9a10a4",
+      "cache_key": "784e2add0b66edf42f6c742e2d909c79ac978414328dd4f3931b45b16af4d3fe",
       "cache_hit": false,
       "replayed": false,
       "latency_ms": 18,
@@ -131,10 +121,20 @@
     {
       "task": "writer",
       "model": "gemini-3.5-flash-lite",
-      "cache_key": "6669bacb5f4d72951b4ac208de4bde7a26b3bc5310722784be124e3b593a1308",
+      "cache_key": "d4319ea797cce36079df2a6b4b50067f487389ca7fa4c31a00a378a787b23222",
       "cache_hit": false,
       "replayed": false,
-      "latency_ms": 20,
+      "latency_ms": 17,
+      "attempts": 1,
+      "status": "live"
+    },
+    {
+      "task": "writer",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "bacb131b217f2487660ebb7a0f455b5f8fc25cb973ac772e16ecd00d0ad34659",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 21,
       "attempts": 1,
       "status": "live"
     },
@@ -144,7 +144,7 @@
       "cache_key": "4effa787e1da595239e642b89af1bad75616b5533de9a88c3d8a3c47a6d3f9b1",
       "cache_hit": false,
       "replayed": false,
-      "latency_ms": 17,
+      "latency_ms": 15,
       "attempts": 1,
       "status": "live"
     }
@@ -166,5 +166,5 @@
     "emails": 0,
     "brands": 0
   },
-  "created_at": "2026-12-04T09:05:09.229638+00:00"
+  "created_at": "2026-12-04T10:18:30.193795+00:00"
 }

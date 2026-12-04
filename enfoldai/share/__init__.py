@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import re
 import urllib.parse
+import uuid
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
 from contracts.models import ContentPack
+from enfoldai.design.media import atomic_replace, atomic_write_bytes
 from enfoldai.scrub import scrub_text
 
 _LIVE_SCHEME_RE = re.compile(r"(?i)\b(?:https?|ftp)://\S+")
@@ -42,8 +44,7 @@ def write_share_txt(pack: ContentPack, out_dir: Path) -> tuple[Path, str]:
     if _LIVE_SCHEME_RE.search(safe_text):
         raise ValueError("Live URL unexpectedly remained in share_text.")
     target = Path(out_dir) / "share.txt"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(safe_text + "\n", encoding="utf-8")
+    atomic_write_bytes(target, (safe_text + "\n").encode("utf-8"))
     return target, safe_text
 
 
@@ -63,16 +64,21 @@ def create_pack_zip(
     target = Path(zip_path)
     target.parent.mkdir(parents=True, exist_ok=True)
 
-    with zipfile.ZipFile(target, mode="w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+    tmp_target = target.with_name(f".{target.stem}.{uuid.uuid4().hex[:6]}.zip.tmp")
+    with zipfile.ZipFile(
+        tmp_target, mode="w", compression=zipfile.ZIP_DEFLATED, compresslevel=9
+    ) as zf:
         for item in sorted(base.rglob("*")):
             if not item.is_file():
                 continue
-            if item.suffix.lower() == ".zip":
+            if item.suffix.lower() in {".zip", ".tmp"}:
                 continue
             if not include_reel and item.name in {"reel.mp4"}:
                 continue
             arcname = item.relative_to(base).as_posix()
             zf.write(item, arcname=arcname)
+
+    atomic_replace(tmp_target, target)
 
     if not include_reel and target.stat().st_size > ZIP_NO_REEL_MAX_BYTES:
         raise ValueError(

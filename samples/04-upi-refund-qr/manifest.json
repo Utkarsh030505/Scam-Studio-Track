@@ -14,9 +14,9 @@
   "scam_type": "refund_qr",
   "confidence": 0.97,
   "timings_ms": {
-    "brain_and_safety": 744,
-    "render_and_package": 47041,
-    "total": 47788
+    "brain_and_safety": 749,
+    "render_and_package": 46654,
+    "total": 47408
   },
   "passed": true
 }

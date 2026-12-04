@@ -294,6 +294,7 @@ def create_app(
                                 lang_dir=out_dir / lg,
                                 formats=req_formats,
                                 brief=summary.brief,
+                                base_report=summary.languages[lg]["report"],
                                 renderer=renderer,
                                 llm_client=client,
                                 offline_tts=client.offline_demo,
