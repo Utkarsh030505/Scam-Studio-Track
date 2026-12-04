@@ -59,7 +59,9 @@ def _detect_faces_opencv(image_path: Path) -> list[tuple[int, int, int, int]]:
 
     cascade_cls = getattr(cv2, "CascadeClassifier", None)
     if cascade_cls is None:
-        logger.debug("cv2.CascadeClassifier unavailable in this OpenCV build; skipping Haar face detection")
+        logger.debug(
+            "cv2.CascadeClassifier unavailable in this OpenCV build; skipping Haar face detection"
+        )
         return []
 
     img = cv2.imread(str(image_path))
@@ -116,7 +118,9 @@ def _detect_and_decode_qr(
             with Image.open(image_path) as pil_img:
                 for obj in pyzbar_decode(pil_img):
                     rect = obj.rect
-                    boxes.append((rect.left, rect.top, rect.left + rect.width, rect.top + rect.height))
+                    boxes.append(
+                        (rect.left, rect.top, rect.left + rect.width, rect.top + rect.height)
+                    )
                     if obj.data:
                         payloads.append(obj.data.decode("utf-8", errors="replace"))
         except ImportError:

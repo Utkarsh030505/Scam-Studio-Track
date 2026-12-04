@@ -16,7 +16,9 @@ def _launch_chromium(pw: Playwright) -> Browser:
     """Launch bundled Playwright Chromium, falling back to system Chrome/Edge if needed."""
     args = [
         "--no-sandbox",
+        "--disable-setuid-sandbox",
         "--disable-dev-shm-usage",
+        "--disable-gpu",
         "--font-render-hinting=none",
     ]
     try:

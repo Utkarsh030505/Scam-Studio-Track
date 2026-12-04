@@ -72,6 +72,7 @@ class TestWebUiB6(unittest.TestCase):
             r_home = client.get("/")
             self.assertEqual(r_home.status_code, 200)
             self.assertEqual(client.get("/api/health").json()["brand"], "EnfoldAI")
+            self.assertEqual(client.head("/api/health").status_code, 200)
             self.assertEqual(client.get("/api/samples").json()["samples"], [])
 
             # Test text generation

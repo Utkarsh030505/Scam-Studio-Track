@@ -57,7 +57,7 @@ class LLMCallRecord:
 
 
 def _inline_json_schema_refs(schema: dict[str, Any]) -> dict[str, Any]:
-    """Inline Pydantic $defs/$ref so Gemini Interactions structured output accepts nested schemas."""
+    """Inline Pydantic $defs/$ref for nested Gemini Interactions structured output schemas."""
     defs = schema.get("$defs", {})
 
     def resolve(node: Any) -> Any:

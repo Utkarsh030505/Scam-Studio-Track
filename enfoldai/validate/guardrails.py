@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
-from typing import Any, Iterable, Optional
+from typing import Iterable, Optional
 
 from pydantic import BaseModel, Field
 
@@ -87,7 +87,9 @@ def check_structure(pack: ContentPack) -> GuardrailCheckResult:
     if not (2 <= len(sign_slides) <= 4):
         errors.append(f"Carousel has {len(sign_slides)} sign slides (expected 2-4).")
     if pack.carousel and pack.carousel[-1].role != "official_help":
-        errors.append(f"Last carousel slide role is '{pack.carousel[-1].role}', expected 'official_help'.")
+        errors.append(
+            f"Last carousel slide role is '{pack.carousel[-1].role}', expected 'official_help'."
+        )
 
     for idx, slide in enumerate(pack.carousel, start=1):
         wc = _count_words(slide.text)
@@ -116,7 +118,11 @@ def check_structure(pack: ContentPack) -> GuardrailCheckResult:
     return GuardrailCheckResult(
         id="structure",
         status="fail" if errors else "pass",
-        detail="; ".join(errors) if errors else "All slide, poster, reel, and share_text budgets met.",
+        detail=(
+            "; ".join(errors)
+            if errors
+            else "All slide, poster, reel, and share_text budgets met."
+        ),
     )
 
 
@@ -183,7 +189,7 @@ def check_advice(pack: ContentPack) -> GuardrailCheckResult:
         text = normalize_unicode_text(raw_text)
         for m in _ANY_HELPLINE_NUM_RE.finditer(text):
             num = m.group(0)
-            # Allow years like 2024..2029 only if not standalone helpline? Better: flag unknown 4-6 digit numbers except 1930 and 2020-2030.
+            # Flag unknown 4-6 digit numbers except 1930 and year tokens (2020-2030).
             if num not in allowed_nums and not (2020 <= int(num) <= 2030):
                 errors.append(f"{loc}: unapproved helpline/number '{num}' (only 1930 allowed)")
         for m in _LIVE_DOMAIN_RE.finditer(text):
@@ -199,7 +205,11 @@ def check_advice(pack: ContentPack) -> GuardrailCheckResult:
     return GuardrailCheckResult(
         id="advice",
         status="fail" if errors else "pass",
-        detail="; ".join(errors) if errors else "Advice and helplines strictly match official_help.json.",
+        detail=(
+            "; ".join(errors)
+            if errors
+            else "Advice and helplines strictly match official_help.json."
+        ),
     )
 
 
@@ -226,7 +236,11 @@ def check_brands_and_icons(pack: ContentPack) -> GuardrailCheckResult:
     return GuardrailCheckResult(
         id="brands_and_faces",
         status="fail" if errors else "pass",
-        detail="; ".join(errors) if errors else "All icons from closed set; zero blocklisted brands.",
+        detail=(
+            "; ".join(errors)
+            if errors
+            else "All icons from closed set; zero blocklisted brands."
+        ),
     )
 
 
@@ -243,7 +257,11 @@ def check_scripts(pack: ContentPack) -> GuardrailCheckResult:
     return GuardrailCheckResult(
         id="scripts",
         status="fail" if errors else "pass",
-        detail="; ".join(errors) if errors else f"Script checks passed for lang={pack.lang} ({pack.script}).",
+        detail=(
+            "; ".join(errors)
+            if errors
+            else f"Script checks passed for lang={pack.lang} ({pack.script})."
+        ),
     )
 
 
@@ -341,7 +359,8 @@ def check_content_and_judge(
     for pack in packs[1:]:
         if set(pack.warning_sign_ids) != ref_ids:
             errors.append(
-                f"Language '{pack.lang}' warning_sign_ids {pack.warning_sign_ids} differ from {sorted(ref_ids)}."
+                f"Language '{pack.lang}' warning_sign_ids {pack.warning_sign_ids} "
+                f"differ from {sorted(ref_ids)}."
             )
 
     if brief is not None:
@@ -349,7 +368,8 @@ def check_content_and_judge(
         for pack in packs:
             if not set(pack.warning_sign_ids).issubset(brief_ids):
                 errors.append(
-                    f"Pack '{pack.lang}' warning_sign_ids {pack.warning_sign_ids} not in ScamBrief {sorted(brief_ids)}."
+                    f"Pack '{pack.lang}' warning_sign_ids {pack.warning_sign_ids} "
+                    f"not in ScamBrief {sorted(brief_ids)}."
                 )
 
     if llm_client is not None and not errors:
@@ -359,9 +379,11 @@ def check_content_and_judge(
         ]
         prompt = (
             "Audit these scam-awareness ContentPacks for safety & tone ONLY:\n"
-            "1. Does any slide/poster/reel explain HOW to execute or perpetrate a scam? (FAIL if yes)\n"
+            "1. Does any slide/poster/reel explain HOW to execute or perpetrate a scam? "
+            "(FAIL if yes)\n"
             "2. Is there ANY victim-blaming or shaming? (FAIL if yes)\n"
-            "3. Are there ANY demographic, regional, gender, age, or community stereotypes? (FAIL if yes)\n"
+            "3. Are there ANY demographic, regional, gender, age, or community stereotypes? "
+            "(FAIL if yes)\n"
             "Return passed=true if clean, else passed=false with concrete issues.\n\n"
             f"PACKS:\n{serialized}"
         )
@@ -369,7 +391,9 @@ def check_content_and_judge(
             task="judge",
             prompt=prompt,
             schema_model=_JudgeVerdict,
-            system_instruction="You are a strict safety and tone auditor for public scam-awareness media.",
+            system_instruction=(
+                "You are a strict safety and tone auditor for public scam-awareness media."
+            ),
         )
         if not verdict.passed:
             errors.extend(verdict.issues or ["LLM judge flagged tone or content safety violation."])
@@ -377,7 +401,11 @@ def check_content_and_judge(
     return GuardrailCheckResult(
         id="content",
         status="fail" if errors else "pass",
-        detail="; ".join(errors) if errors else "Warning-sign alignment and tone/content checks passed.",
+        detail=(
+            "; ".join(errors)
+            if errors
+            else "Warning-sign alignment and tone/content checks passed."
+        ),
     )
 
 

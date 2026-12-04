@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+
 import yaml
 
 from contracts.models import ScamBrief, ScrubbedInput, WarningSign
@@ -21,14 +22,18 @@ def _build_analyzer_system_prompt() -> str:
     return (
         "You are EnfoldAI Scam Analyzer. Classify the scrubbed suspicious input into a ScamBrief.\n"
         "RULES:\n"
-        "1. Use ONLY a `scam_type` id from the Knowledge Base below, or `generic_unknown` if unsure "
+        "1. Use ONLY a `scam_type` id from the Knowledge Base below, "
+        "or `generic_unknown` if unsure "
         "or confidence < 0.6.\n"
         "2. `warning_signs` must contain 2-4 OBSERVABLE signs in the message/scenario itself "
-        "(using stable snake_case `id`s from the KB where applicable). NEVER explain how to run a scam.\n"
+        "(using stable snake_case `id`s from the KB where applicable). "
+        "NEVER explain how to run a scam.\n"
         "3. `what_to_do` MUST come strictly from Official Help below (1930, cybercrime.gov.in, "
-        "Chakshu on sancharsaathi.gov.in) plus safe_basics (do not click, call, reply, or share OTP/PIN).\n"
+        "Chakshu on sancharsaathi.gov.in) plus safe_basics "
+        "(do not click, call, reply, or share OTP/PIN).\n"
         "4. `targets` must be plain-language and free of demographic stereotypes.\n"
-        "5. Never include live URLs, unmasked phone numbers (except 1930), or blocklisted brands.\n\n"
+        "5. Never include live URLs, unmasked phone numbers (except 1930), "
+        "or blocklisted brands.\n\n"
         f"SCAM KNOWLEDGE BASE:\n{kb_yaml}\n"
         f"OFFICIAL HELP ALLOWLIST:\n{help_json}"
     )

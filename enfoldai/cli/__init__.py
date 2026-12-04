@@ -14,7 +14,7 @@ from typing import Any, Optional
 
 from contracts.models import AudienceType, ContentPack, InputKind, ScamBrief
 from enfoldai.carousel import render_carousel
-from enfoldai.config import REPO_ROOT, env_bool
+from enfoldai.config import REPO_ROOT, env_bool, env_int
 from enfoldai.design import ChromiumRenderer
 from enfoldai.design.media import atomic_write_bytes
 from enfoldai.ingest_article import strip_html
@@ -421,7 +421,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     serve_p = sub.add_parser("serve", help="Start the EnfoldAI Web UI server")
     serve_p.add_argument("--host", default="127.0.0.1")
-    serve_p.add_argument("--port", type=int, default=8000)
+    serve_p.add_argument("--port", type=int, default=env_int("PORT", 8000))
 
     return parser
 
@@ -453,7 +453,14 @@ def main(argv: Optional[list[str]] = None) -> int:
     if args.command == "serve":
         import uvicorn
 
-        uvicorn.run("enfoldai.web.app:app", host=args.host, port=args.port, reload=False)
+        uvicorn.run(
+            "enfoldai.web.app:app",
+            host=args.host,
+            port=args.port,
+            reload=False,
+            proxy_headers=True,
+            forwarded_allow_ips="*",
+        )
         return 0
 
     return 1

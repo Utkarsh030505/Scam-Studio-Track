@@ -16,7 +16,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 
 from contracts.models import AudienceType
 from enfoldai.cli import render_pack_outputs, run_pipeline_cli
-from enfoldai.config import REPO_ROOT, env_bool
+from enfoldai.config import REPO_ROOT, env_bool, env_int
 from enfoldai.design import ChromiumRenderer
 from enfoldai.llm import LLMClient
 
@@ -28,6 +28,19 @@ INDEX_HTML = STATIC_DIR / "index.html"
 
 def _default_jobs_root() -> Path:
     return REPO_ROOT / ".cache" / "web_jobs"
+
+
+def _prune_old_jobs(jobs_root: Path, *, keep: int = 50) -> None:
+    """Prune stale temporary uploads and cap retained job folders for ephemeral disks."""
+    if not jobs_root.exists():
+        return
+    dirs = [d for d in jobs_root.iterdir() if d.is_dir()]
+    for d in dirs:
+        shutil.rmtree(d / "upload_tmp", ignore_errors=True)
+    if keep >= 0 and len(dirs) > keep:
+        dirs.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+        for old in dirs[keep:]:
+            shutil.rmtree(old, ignore_errors=True)
 
 
 def _default_samples_root() -> Path:
@@ -93,6 +106,8 @@ def create_app(
     app = FastAPI(title="EnfoldAI Scam Studio", version="0.1.0")
     resolved_jobs = Path(jobs_root or _default_jobs_root())
     resolved_samples = Path(samples_root or _default_samples_root())
+    max_jobs = env_int("MAX_WEB_JOBS", 50)
+    _prune_old_jobs(resolved_jobs, keep=max_jobs)
     make_llm = llm_factory or _default_llm_factory
     jobs_state: dict[str, dict[str, Any]] = {}
     jobs_lock = threading.Lock()
@@ -103,7 +118,7 @@ def create_app(
             raise HTTPException(status_code=404, detail="UI page missing.")
         return HTMLResponse(INDEX_HTML.read_text(encoding="utf-8"))
 
-    @app.get("/api/health")
+    @app.api_route("/api/health", methods=["GET", "HEAD"])
     def health() -> dict[str, str]:
         return {"status": "ok", "brand": "EnfoldAI"}
 

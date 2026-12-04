@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: enfoldai-scam-studio
+    runtime: python
+    buildCommand: pip install --upgrade pip && pip install -e . && PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium
+    startCommand: uvicorn enfoldai.web.app:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips "*"
+    healthCheckPath: /api/health
+    envVars:
+      - key: PLAYWRIGHT_BROWSERS_PATH
+        value: "0"
+      - key: OFFLINE_DEMO
+        value: "0"
+      - key: THINKING_LEVEL
+        value: minimal
+      - key: GEMINI_API_KEY
+        sync: false

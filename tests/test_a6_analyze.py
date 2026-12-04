@@ -16,18 +16,90 @@ from enfoldai.scrub import scrub_input
 class TestAnalyzer(unittest.TestCase):
     def test_12_labelled_inputs_grounded_in_kb(self) -> None:
         labelled = [
-            ("digital_arrest", "call", "fear", "digital arrest", "Video call police says stay on camera for digital arrest."),
-            ("fake_kyc_apk", "sms", "urgency", "bankupdate.apk", "Update bank KYC via attached BankUpdate.apk today."),
-            ("utility_disconnection", "sms", "urgency", "electricity cut", "Electricity cut tonight unless you call 9000000001."),
-            ("upi_collect", "whatsapp", "greed", "upi collect", "Approve UPI collect request and enter PIN to get refund."),
-            ("refund_qr", "qr", "greed", "scan this qr", "Scan this QR code and enter PIN to receive Rs 2000 cashback."),
-            ("part_time_job", "job_offer", "greed", "liking hotel", "Earn 5000 daily liking hotel reviews, deposit 1000 first."),
-            ("investment_group", "whatsapp", "greed", "vip stock", "VIP stock trading group guarantees 20 percent weekly profit."),
-            ("courier_customs", "call", "fear", "customs seized", "Customs seized parcel with illegal items. Press 1 now."),
-            ("lottery_prize", "sms", "greed", "lucky draw", "You won a car lucky draw! Pay processing tax first."),
-            ("fake_customer_care", "website", "trust", "customer care", "Called customer care mobile number, asked to install AnyDesk."),
-            ("loan_app_threat", "whatsapp", "fear", "instant loan", "Instant loan app threatens to message all contacts."),
-            ("whatsapp_wedding_apk", "whatsapp", "trust", "wedding_invite.apk", "Friend sent Wedding_Invite.apk on WhatsApp, asks install."),
+            (
+                "digital_arrest",
+                "call",
+                "fear",
+                "digital arrest",
+                "Video call police says stay on camera for digital arrest.",
+            ),
+            (
+                "fake_kyc_apk",
+                "sms",
+                "urgency",
+                "bankupdate.apk",
+                "Update bank KYC via attached BankUpdate.apk today.",
+            ),
+            (
+                "utility_disconnection",
+                "sms",
+                "urgency",
+                "electricity cut",
+                "Electricity cut tonight unless you call 9000000001.",
+            ),
+            (
+                "upi_collect",
+                "whatsapp",
+                "greed",
+                "upi collect",
+                "Approve UPI collect request and enter PIN to get refund.",
+            ),
+            (
+                "refund_qr",
+                "qr",
+                "greed",
+                "scan this qr",
+                "Scan this QR code and enter PIN to receive Rs 2000 cashback.",
+            ),
+            (
+                "part_time_job",
+                "job_offer",
+                "greed",
+                "liking hotel",
+                "Earn 5000 daily liking hotel reviews, deposit 1000 first.",
+            ),
+            (
+                "investment_group",
+                "whatsapp",
+                "greed",
+                "vip stock",
+                "VIP stock trading group guarantees 20 percent weekly profit.",
+            ),
+            (
+                "courier_customs",
+                "call",
+                "fear",
+                "customs seized",
+                "Customs seized parcel with illegal items. Press 1 now.",
+            ),
+            (
+                "lottery_prize",
+                "sms",
+                "greed",
+                "lucky draw",
+                "You won a car lucky draw! Pay processing tax first.",
+            ),
+            (
+                "fake_customer_care",
+                "website",
+                "trust",
+                "customer care",
+                "Called customer care mobile number, asked to install AnyDesk.",
+            ),
+            (
+                "loan_app_threat",
+                "whatsapp",
+                "fear",
+                "instant loan",
+                "Instant loan app threatens to message all contacts.",
+            ),
+            (
+                "whatsapp_wedding_apk",
+                "whatsapp",
+                "trust",
+                "wedding_invite.apk",
+                "Friend sent Wedding_Invite.apk on WhatsApp, asks install.",
+            ),
         ]
         self.assertEqual(len(labelled), 12)
 
@@ -44,13 +116,22 @@ class TestAnalyzer(unittest.TestCase):
                             "hook": "Suspicious lure asking for urgent action.",
                             "lever": lever,
                             "warning_signs": [
-                                {"id": f"{scam_type}_sign_1", "label": "Observable urgent pressure"},
-                                {"id": f"{scam_type}_sign_2", "label": "Unverified contact or ask"},
+                                {
+                                    "id": f"{scam_type}_sign_1",
+                                    "label": "Observable urgent pressure",
+                                },
+                                {
+                                    "id": f"{scam_type}_sign_2",
+                                    "label": "Unverified contact or ask",
+                                },
                             ],
                             "targets": "General mobile and payment users",
                             "what_to_do": [
                                 "Do not click unknown links or download APK files.",
-                                "Call 1930 immediately if money is lost or an unauthorized transaction occurred.",
+                                (
+                                    "Call 1930 immediately if money is lost or an "
+                                    "unauthorized transaction occurred."
+                                ),
                                 "Visit http://fake-ignore.invalid",  # stripped by sanitizer!
                             ],
                             "confidence": 0.92,
@@ -96,7 +177,10 @@ class TestAnalyzer(unittest.TestCase):
                     "targets": "Mobile users",
                     "what_to_do": [
                         "Do not click unknown links or download APK files.",
-                        "Call 1930 immediately if money is lost or an unauthorized transaction occurred.",
+                        (
+                            "Call 1930 immediately if money is lost or an "
+                            "unauthorized transaction occurred."
+                        ),
                     ],
                     "confidence": 0.42,
                 })
@@ -108,7 +192,9 @@ class TestAnalyzer(unittest.TestCase):
                 transport=low_conf_transport,
                 sleeper=lambda _: None,
             )
-            brief = analyze_scam(scrub_input(ingest_text("Maybe suspicious ping")), llm_client=client)
+            brief = analyze_scam(
+                scrub_input(ingest_text("Maybe suspicious ping")), llm_client=client
+            )
             self.assertEqual(brief.scam_type, "generic_unknown")
 
 

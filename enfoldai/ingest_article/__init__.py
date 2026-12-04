@@ -76,8 +76,10 @@ def ingest_article(
     prompt = (
         "Summarize ONLY the scam pattern from this advisory or news article into short, "
         "original phrasing (do NOT copy sentences verbatim; never copy more than a short phrase). "
-        "Drop ALL victim names, ages, cities, case numbers, officer names, and identifying details. "
-        "Extract: scam_type_summary, hook_summary, 2-4 observable warning_signs, and advice_summary.\n\n"
+        "Drop ALL victim names, ages, cities, case numbers, officer names, "
+        "and identifying details. "
+        "Extract: scam_type_summary, hook_summary, 2-4 observable warning_signs, "
+        "and advice_summary.\n\n"
         f"ARTICLE TEXT:\n{excerpt}"
     )
     facts = llm_client.generate_structured(

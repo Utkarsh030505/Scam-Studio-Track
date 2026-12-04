@@ -5,7 +5,13 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from contracts.models import ContentPack, NormalizedInput, ScamBrief, ScrubbedInput, ValidationReport
+from contracts.models import (
+    ContentPack,
+    NormalizedInput,
+    ScamBrief,
+    ScrubbedInput,
+    ValidationReport,
+)
 
 CONTRACTS_DIR = Path(__file__).resolve().parent
 

@@ -27,7 +27,16 @@ def main() -> int:
     if importlib.util.find_spec("ruff") is not None:
         if (
             rc := _run(
-                [sys.executable, "-m", "ruff", "check", "enfoldai", "contracts", "tests", "scripts"],
+                [
+                    sys.executable,
+                    "-m",
+                    "ruff",
+                    "check",
+                    "enfoldai",
+                    "contracts",
+                    "tests",
+                    "scripts",
+                ],
                 "Ruff lint",
             )
         ) != 0:
@@ -35,7 +44,16 @@ def main() -> int:
     else:
         if (
             rc := _run(
-                [sys.executable, "-m", "compileall", "-q", "enfoldai", "contracts", "tests", "scripts"],
+                [
+                    sys.executable,
+                    "-m",
+                    "compileall",
+                    "-q",
+                    "enfoldai",
+                    "contracts",
+                    "tests",
+                    "scripts",
+                ],
                 "Bytecode syntax check (ruff not installed)",
             )
         ) != 0:

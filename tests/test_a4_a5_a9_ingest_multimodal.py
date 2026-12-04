@@ -33,11 +33,16 @@ class TestMultimodalIngest(unittest.TestCase):
             _make_synthetic_image(raw_img)
 
             def fake_vision(**kwargs: object) -> str:
-                return json.dumps({
-                    "ocr_text": "तुरंत KYC अपडेट करें वरना SBI खाता बंद होगा। कॉल +91 90000 00001 या sbi-kyc.in खोलें।",
-                    "visual_description": "Synthetic SMS screenshot with QR payment prompt.",
-                    "channel_hint": "sms",
-                })
+                return json.dumps(
+                    {
+                        "ocr_text": (
+                            "तुरंत KYC अपडेट करें वरना SBI खाता बंद होगा। "
+                            "कॉल +91 90000 00001 या sbi-kyc.in खोलें।"
+                        ),
+                        "visual_description": "Synthetic SMS screenshot with QR payment prompt.",
+                        "channel_hint": "sms",
+                    }
+                )
 
             client = LLMClient(
                 api_key="test",
@@ -81,7 +86,9 @@ class TestMultimodalIngest(unittest.TestCase):
                         "Insists victim stays on live video interrogation",
                         "Demands money transfer to verification account",
                     ],
-                    "advice_summary": "Hang up immediately and report on 1930 or cybercrime.gov.in.",
+                    "advice_summary": (
+                        "Hang up immediately and report on 1930 or cybercrime.gov.in."
+                    ),
                     "source_title": "Official Cyber Advisory",
                 })
 
@@ -94,9 +101,18 @@ class TestMultimodalIngest(unittest.TestCase):
             )
 
             inputs = [
-                ("https://pib.gov.in", "PIB Advisory: No law agency conducts digital arrest over video."),
-                ("https://cybercrime.gov.in", "I4C Alert: Beware malicious Wedding_Invite.apk forwards."),
-                ("https://example-news.invalid", "News: Mr. Ankit Sharma lost money to fake courier call."),
+                (
+                    "https://pib.gov.in",
+                    "PIB Advisory: No law agency conducts digital arrest over video.",
+                ),
+                (
+                    "https://cybercrime.gov.in",
+                    "I4C Alert: Beware malicious Wedding_Invite.apk forwards.",
+                ),
+                (
+                    "https://example-news.invalid",
+                    "News: Mr. Ankit Sharma lost money to fake courier call.",
+                ),
             ]
             for url, text in inputs:
                 norm = ingest_article(llm_client=client, text=text, url=url)
@@ -104,7 +120,9 @@ class TestMultimodalIngest(unittest.TestCase):
                 self.assertEqual(norm.source_url, url)
                 self.assertNotIn("Ankit Sharma", norm.raw_text)
 
-            plain, title = strip_html("<html><title>Alert</title><script>x=1</script><body>Beware!</body></html>")
+            plain, title = strip_html(
+                "<html><title>Alert</title><script>x=1</script><body>Beware!</body></html>"
+            )
             self.assertEqual(plain, "Beware!")
             self.assertEqual(title, "Alert")
 
@@ -115,11 +133,16 @@ class TestMultimodalIngest(unittest.TestCase):
             voice.write_bytes(b"RIFF\x00\x00\x00\x00WAVEfmt ")
 
             def fake_audio_llm(**kwargs: object) -> str:
-                return json.dumps({
-                    "transcript": "नमस्ते [NAME], आपका बिजली बिल आज रात ९ बजे कटेगा, ९००००००००१ पर कॉल करें।",
-                    "detected_language": "hi",
-                    "channel_hint": "call",
-                })
+                return json.dumps(
+                    {
+                        "transcript": (
+                            "नमस्ते [NAME], आपका बिजली बिल आज रात ९ बजे कटेगा, "
+                            "९००००००००१ पर कॉल करें।"
+                        ),
+                        "detected_language": "hi",
+                        "channel_hint": "call",
+                    }
+                )
 
             client = LLMClient(
                 api_key="test",

@@ -31,31 +31,43 @@ input -> INGEST (A2/A4/A5/A9) -> NormalizedInput -> SCRUB (A3) -> ANALYZE (A6) -
 
 ## Member A Feature Modules (Brain & Safety)
 
-- [A1 Contracts](file:///contracts/README.md) & [A1 Data / KB](file:///data/README.md)
-- [A0 LLM Client](file:///enfoldai/llm/README.md)
-- [A2 Text Ingest](file:///enfoldai/ingest_text/README.md)
-- [A3 Safety Scrubber](file:///enfoldai/scrub/README.md)
-- [A4 Image Ingest](file:///enfoldai/ingest_image/README.md)
-- [A5 Article Ingest](file:///enfoldai/ingest_article/README.md)
-- [A6 Analyzer](file:///enfoldai/analyze/README.md)
-- [A7 & A10 Writer and Localizer](file:///enfoldai/writer/README.md)
-- [A8 Validator and Guardrail Harness](file:///enfoldai/validate/README.md)
-- [A9 Voice-Note Ingest](file:///enfoldai/ingest_audio/README.md)
+- [A1 Contracts](contracts/README.md) & [A1 Data / KB](data/README.md)
+- [A0 LLM Client](enfoldai/llm/README.md)
+- [A2 Text Ingest](enfoldai/ingest_text/README.md)
+- [A3 Safety Scrubber](enfoldai/scrub/README.md)
+- [A4 Image Ingest](enfoldai/ingest_image/README.md)
+- [A5 Article Ingest](enfoldai/ingest_article/README.md)
+- [A6 Analyzer](enfoldai/analyze/README.md)
+- [A7 & A10 Writer and Localizer](enfoldai/writer/README.md)
+- [A8 Validator and Guardrail Harness](enfoldai/validate/README.md)
+- [A9 Voice-Note Ingest](enfoldai/ingest_audio/README.md)
 
 ## Member B Feature Modules (Render & Experience)
 
-- [B1 Design System](file:///enfoldai/design/README.md)
-- [B2 Carousel Renderer](file:///enfoldai/carousel/README.md)
-- [B3 Poster Renderer](file:///enfoldai/poster/README.md)
-- [B4 Render QA & Accessibility](file:///enfoldai/render_qa/README.md)
-- [B5 CLI & Packaging](file:///enfoldai/cli/README.md)
-- [B6 Web UI & Samples Gallery](file:///enfoldai/web/README.md)
-- [B7 One-Tap Share & ZIP](file:///enfoldai/share/README.md)
-- [B8 Reel Renderer](file:///enfoldai/reel/README.md)
+- [B1 Design System](enfoldai/design/README.md)
+- [B2 Carousel Renderer](enfoldai/carousel/README.md)
+- [B3 Poster Renderer](enfoldai/poster/README.md)
+- [B4 Render QA & Accessibility](enfoldai/render_qa/README.md)
+- [B5 CLI & Packaging](enfoldai/cli/README.md)
+- [B6 Web UI & Samples Gallery](enfoldai/web/README.md)
+- [B7 One-Tap Share & ZIP](enfoldai/share/README.md)
+- [B8 Reel Renderer](enfoldai/reel/README.md)
 
 ## Samples
 
-See [samples/index.html](file:///samples/index.html) for the 6 generated sample inputs (utility SMS, part-time job offer, fake KYC screenshot, UPI refund QR screenshot, digital-arrest advisory, and Hindi voice note).
+See [samples/index.html](samples/index.html) for the 6 generated sample inputs (utility SMS, part-time job offer, fake KYC screenshot, UPI refund QR screenshot, digital-arrest advisory, and Hindi voice note).
+
+## Deploy on Render (Native Python Web Service)
+
+This repo includes [render.yaml](render.yaml) and [.python-version](.python-version) (`3.11`) for deploying directly on Render without Docker:
+
+- **Runtime:** `Python` (`3.11`)
+- **Build Command:** `pip install --upgrade pip && pip install -e . && PLAYWRIGHT_BROWSERS_PATH=0 playwright install chromium`
+- **Start Command:** `uvicorn enfoldai.web.app:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips "*"`
+- **Health Check Path:** `/api/health`
+- **Environment Variables:** `PLAYWRIGHT_BROWSERS_PATH=0`, `OFFLINE_DEMO=0` (or `1` for cached samples only), and `GEMINI_API_KEY`
+
+> Note: Render native Python builds run as non-root and cannot install OS apt libraries via `playwright install --with-deps`. If headless Chromium fails to launch on Render due to missing OS shared libraries (`libnss3` / `libgbm1`), switch the service environment to Docker with a Playwright-ready base image.
 
 ## Safety Summary
 

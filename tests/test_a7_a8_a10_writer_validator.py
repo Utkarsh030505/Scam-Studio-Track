@@ -145,7 +145,9 @@ class TestWriterValidatorAndAudiences(unittest.TestCase):
         brief = ScamBrief.model_validate(
             json.loads((FIXTURES_DIR / "brief_utility_sms.json").read_text(encoding="utf-8"))
         )
-        always_bad = (FIXTURES_DIR / "broken" / "pack_wrong_helpline.json").read_text(encoding="utf-8")
+        always_bad = (FIXTURES_DIR / "broken" / "pack_wrong_helpline.json").read_text(
+            encoding="utf-8"
+        )
         calls = {"n": 0}
 
         def failing_transport(**kwargs: object) -> str:

@@ -17,7 +17,9 @@ def main() -> int:
         return subprocess.call(cmd, cwd=REPO_ROOT)
 
     loader = unittest.TestLoader()
-    suite = loader.discover(str(REPO_ROOT / "tests"), pattern="test_*.py", top_level_dir=str(REPO_ROOT))
+    suite = loader.discover(
+        str(REPO_ROOT / "tests"), pattern="test_*.py", top_level_dir=str(REPO_ROOT)
+    )
     runner = unittest.TextTestRunner(verbosity=2)
     result = runner.run(suite)
     return 0 if result.wasSuccessful() else 1
