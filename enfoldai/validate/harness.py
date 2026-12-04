@@ -5,7 +5,15 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Optional
 
-from contracts.models import AudienceType, ContentPack, ScamBrief, ValidationReport
+from pydantic import ValidationError
+
+from contracts.models import (
+    AudienceType,
+    ContentPack,
+    GuardrailCheckResult,
+    ScamBrief,
+    ValidationReport,
+)
 from enfoldai.llm.client import LLMClient
 from enfoldai.validate.guardrails import validate_pack_set
 from enfoldai.writer import write_content_pack
@@ -39,19 +47,42 @@ def generate_validated_packs(
     report_path: Optional[Path] = None,
 ) -> tuple[dict[str, ContentPack], ValidationReport]:
     """Generate native ContentPacks and retry failed languages up to max_retries."""
-    packs: dict[str, ContentPack] = {
-        lang: write_content_pack(brief, lang=lang, llm_client=llm_client, audience=audience)
-        for lang in langs
-    }
+    packs: dict[str, ContentPack] = {}
+    schema_errors: dict[str, str] = {}
+    for lang in langs:
+        try:
+            packs[lang] = write_content_pack(
+                brief, lang=lang, llm_client=llm_client, audience=audience
+            )
+        except ValidationError as exc:
+            schema_errors[lang] = f"Schema validation error: {exc}"
 
     last_report: Optional[ValidationReport] = None
     for attempt in range(max_retries + 1):
-        ordered = [packs[lang] for lang in langs]
-        report = validate_pack_set(
-            ordered,
-            brief=brief,
-            llm_client=llm_client if run_judge else None,
-        )
+        if schema_errors:
+            checks = [
+                GuardrailCheckResult(
+                    id=f"{lang}:schema",
+                    status="fail",
+                    detail=err,
+                )
+                for lang, err in schema_errors.items()
+            ]
+            report = ValidationReport(
+                passed=False,
+                checks=checks,
+                llm_calls=llm_client.export_run_log(),
+                sources=[brief.source_url] if brief.source_url else [],
+                pii_removed=brief.pii_removed,
+            )
+        else:
+            ordered = [packs[lang] for lang in langs]
+            report = validate_pack_set(
+                ordered,
+                brief=brief,
+                llm_client=llm_client if run_judge else None,
+            )
+
         last_report = report
         if report.passed:
             if report_path is not None:
@@ -67,6 +98,7 @@ def generate_validated_packs(
             for c in report.checks
             if c.status == "fail" and ":" not in c.id
         ]
+        next_schema_errors: dict[str, str] = {}
         for lang in langs:
             lang_errors = [
                 f"{c.id}: {c.detail}"
@@ -76,13 +108,17 @@ def generate_validated_packs(
             combined = lang_errors + global_errors
             if combined:
                 feedback = f"Retry {attempt + 1}/{max_retries}:\n" + "\n".join(combined)
-                packs[lang] = write_content_pack(
-                    brief,
-                    lang=lang,
-                    llm_client=llm_client,
-                    audience=audience,
-                    retry_feedback=feedback,
-                )
+                try:
+                    packs[lang] = write_content_pack(
+                        brief,
+                        lang=lang,
+                        llm_client=llm_client,
+                        audience=audience,
+                        retry_feedback=feedback,
+                    )
+                except ValidationError as exc:
+                    next_schema_errors[lang] = f"Schema validation error: {exc}"
+        schema_errors = next_schema_errors
 
     assert last_report is not None
     if report_path is not None:

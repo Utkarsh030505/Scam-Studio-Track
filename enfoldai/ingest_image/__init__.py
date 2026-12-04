@@ -57,12 +57,17 @@ def _detect_faces_opencv(image_path: Path) -> list[tuple[int, int, int, int]]:
         logger.debug("opencv-python not installed; skipping Haar face detection")
         return []
 
+    cascade_cls = getattr(cv2, "CascadeClassifier", None)
+    if cascade_cls is None:
+        logger.debug("cv2.CascadeClassifier unavailable in this OpenCV build; skipping Haar face detection")
+        return []
+
     img = cv2.imread(str(image_path))
     if img is None:
         return []
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     cascade_path = getattr(cv2.data, "haarcascades", "") + "haarcascade_frontalface_default.xml"
-    cascade = cv2.CascadeClassifier(cascade_path)
+    cascade = cascade_cls(cascade_path)
     if cascade.empty():
         return []
     faces = cascade.detectMultiScale(gray, scaleFactor=1.1, minNeighbors=5, minSize=(24, 24))

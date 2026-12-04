@@ -19,7 +19,7 @@ dependencies = [
 
 [project.optional-dependencies]
 llm = ["google-genai>=2.30.1"]
-vision = ["opencv-python-headless>=4.9", "pyzbar>=0.1.9"]
+vision = ["opencv-python-headless>=4.9,<5.0", "pyzbar>=0.1.9", "qrcode>=7.4"]
 dev = ["pytest>=8.0", "ruff>=0.4"]
 
 [tool.setuptools.packages.find]

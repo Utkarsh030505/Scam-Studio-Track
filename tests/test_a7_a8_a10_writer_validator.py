@@ -104,6 +104,43 @@ class TestWriterValidatorAndAudiences(unittest.TestCase):
             self.assertEqual(packs["hi"].audience, "shop_counter")
             self.assertEqual(attempts["en"], 2)
 
+    def test_retry_loop_recovers_from_pydantic_share_text_too_long(self) -> None:
+        brief = ScamBrief.model_validate(
+            json.loads((FIXTURES_DIR / "brief_utility_sms.json").read_text(encoding="utf-8"))
+        )
+        good_hi = json.loads((FIXTURES_DIR / "pack_utility_hi.json").read_text(encoding="utf-8"))
+        too_long_hi = dict(good_hi)
+        too_long_hi["share_text"] = "अ" * 320
+
+        attempts = {"hi": 0}
+
+        def transport(*, task: str, prompt: str, **kwargs: object) -> str:
+            if task == "judge":
+                return '{"passed": true, "issues": []}'
+            attempts["hi"] += 1
+            if attempts["hi"] == 1:
+                return json.dumps(too_long_hi, ensure_ascii=False)
+            self.assertIn("share_text", prompt)
+            return json.dumps(good_hi, ensure_ascii=False)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            client = LLMClient(
+                api_key="test",
+                cache_dir=tmp_path / "cache",
+                usage_file=tmp_path / "usage.json",
+                transport=transport,
+                sleeper=lambda _: None,
+            )
+            packs, report = generate_validated_packs(
+                brief,
+                langs=["hi"],
+                llm_client=client,
+            )
+            self.assertTrue(report.passed)
+            self.assertLessEqual(len(packs["hi"].share_text), 300)
+            self.assertEqual(attempts["hi"], 2)
+
     def test_retry_loop_fails_loudly_after_max_retries(self) -> None:
         brief = ScamBrief.model_validate(
             json.loads((FIXTURES_DIR / "brief_utility_sms.json").read_text(encoding="utf-8"))

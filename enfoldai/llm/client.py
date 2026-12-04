@@ -56,6 +56,33 @@ class LLMCallRecord:
     status: str
 
 
+def _inline_json_schema_refs(schema: dict[str, Any]) -> dict[str, Any]:
+    """Inline Pydantic $defs/$ref so Gemini Interactions structured output accepts nested schemas."""
+    defs = schema.get("$defs", {})
+
+    def resolve(node: Any) -> Any:
+        if isinstance(node, list):
+            return [resolve(item) for item in node]
+        if not isinstance(node, dict):
+            return node
+        if "$ref" in node:
+            ref_name = node["$ref"].split("/")[-1]
+            target = defs.get(ref_name, {})
+            merged = dict(target)
+            for k, v in node.items():
+                if k != "$ref":
+                    merged[k] = v
+            return resolve(merged)
+        out: dict[str, Any] = {}
+        for k, v in node.items():
+            if k == "$defs":
+                continue
+            out[k] = resolve(v)
+        return out
+
+    return resolve(schema)
+
+
 def _is_retryable_error(exc: Exception) -> bool:
     msg = str(exc).lower()
     code = getattr(exc, "status_code", None) or getattr(exc, "code", None)
@@ -154,8 +181,9 @@ class LLMClient:
             kwargs["system_instruction"] = system_instruction
         if response_schema is not None:
             kwargs["response_format"] = {
-                "type": "json_object",
-                "schema": response_schema,
+                "type": "text",
+                "mime_type": "application/json",
+                "schema": _inline_json_schema_refs(response_schema),
             }
 
         interaction = client.interactions.create(**kwargs)
