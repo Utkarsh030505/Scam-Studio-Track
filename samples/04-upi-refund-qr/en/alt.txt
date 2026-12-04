@@ -1,0 +1,9 @@
+EnfoldAI (en) — Alt Text
+carousel/01.webp: QR code icon warning that scanning sends money out.
+carousel/02.webp: Scan line icon explaining QR payment trap.
+carousel/03.webp: QR warning icon for fake refund scan request.
+carousel/04.webp: Key icon warning against entering UPI PIN to receive.
+carousel/05.webp: Rupee icon highlighting disguised debit amount.
+carousel/06.webp: Shield check advising never to enter UPI PIN for refunds.
+carousel/07.webp: Help icon listing 1930, cybercrime.gov.in, and Chakshu sancharsaathi.gov.in.
+poster_phone.webp: Poster warning against fake UPI refund QR scans with 1930, cybercrime.gov.in, and Chakshu.

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" data-theme="print" data-script="{{ script }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="author" content="EnfoldAI" />
+  <title>EnfoldAI Poster — {{ lang }}</title>
+  <style>
+    {{ font_face_css }}
+    {{ base_css }}
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-canvas);
+    }
+    .poster-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: var(--space-lg);
+      border-bottom: 4px solid var(--fg-ink);
+    }
+    .poster-headline {
+      font-size: 54px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--fg-ink);
+      margin-top: var(--space-sm);
+    }
+    .poster-signs {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .poster-row-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .poster-row-text {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: var(--script-line-height);
+      color: var(--fg-ink);
+    }
+    .poster-do-band {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-lg);
+      padding: var(--space-xl);
+      background: var(--bg-canvas);
+      border: 3px solid var(--safe-fg);
+      border-radius: var(--radius-sm);
+    }
+    .poster-do-text {
+      font-size: 23px;
+      font-weight: 700;
+      line-height: var(--script-line-height);
+      color: var(--fg-ink);
+    }
+    .poster-help-primary {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 3px solid var(--hairline);
+      padding-right: var(--space-lg);
+    }
+    .poster-help-number {
+      color: var(--danger-fg);
+      font-size: 108px;
+      font-weight: 700;
+      line-height: 1.0;
+    }
+    .poster-help-portals {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-md);
+    }
+    .poster-portal-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--fg-ink);
+    }
+    .poster-portal-icon {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--fg-ink);
+      flex-shrink: 0;
+    }
+    .poster-portal-icon svg {
+      width: 30px;
+      height: 30px;
+    }
+    .poster-help-tag {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--fg-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .poster-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: var(--space-md);
+      border-top: 3px solid var(--fg-ink);
+    }
+    .poster-footer-note {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--fg-muted);
+    }
+    @media print {
+      html,
+      body {
+        width: 210mm;
+        height: 297mm;
+        overflow: hidden;
+      }
+      .poster-sheet {
+        zoom: 0.7348;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster-sheet" id="enfold-poster">
+    <header class="poster-header">
+      <div class="section-eyebrow-lockup">
+        <span class="section-eyebrow-bar" aria-hidden="true"></span>
+        <span class="section-eyebrow-text">{{ eyebrow_label }}</span>
+      </div>
+      <span class="brand-pill">EnfoldAI</span>
+    </header>
+
+    <h1 class="poster-headline">{{ headline }}</h1>
+
+    <section class="poster-signs" aria-label="Warning signs">
+      {% for row in signs %}
+      <div class="poster-row">
+        <div class="poster-row-icon" aria-hidden="true">{{ row.icon_svg | safe }}</div>
+        <div class="poster-row-content">
+          <span class="tag tag-dont">{{ dont_icon_svg | safe }}<span>{{ dont_label }}</span></span>
+          <p class="poster-row-text">{{ row.text }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </section>
+
+    <section class="poster-do-band" aria-label="Safe action">
+      <span class="tag tag-do">{{ do_icon_svg | safe }}<span>{{ do_label }}</span></span>
+      <p class="poster-do-text">{{ action }}</p>
+    </section>
+
+    <section class="poster-help-grid" aria-label="Official help">
+      <div class="poster-help-primary">
+        <span class="poster-help-tag">{{ official_help_label }}</span>
+        <div class="big-number poster-help-number">{{ helpline_number }}</div>
+      </div>
+      <div class="poster-help-portals">
+        <div class="poster-portal-item">
+          <span class="poster-portal-icon" aria-hidden="true">{{ globe_icon_svg | safe }}</span>
+          <span>{{ helpline_portal }}</span>
+        </div>
+        <div class="poster-portal-item">
+          <span class="poster-portal-icon" aria-hidden="true">{{ flag_icon_svg | safe }}</span>
+          <span>{{ helpline_chakshu }}</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="poster-footer">
+      <span class="brand-pill">EnfoldAI</span>
+      <span class="poster-footer-note">{{ official_help_label }}</span>
+    </footer>
+  </main>
+</body>
+</html>

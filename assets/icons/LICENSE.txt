@@ -1,0 +1,8 @@
+Icons in this directory are clean geometric 24x24 stroke SVGs compatible with
+Lucide (ISC/MIT License) icon identifiers defined in data/icons.json.
+No brand logos, proprietary marks, or photographic/facial imagery are included.
+
+MIT / ISC License Notice:
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.

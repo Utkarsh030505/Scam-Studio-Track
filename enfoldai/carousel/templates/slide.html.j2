@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" data-theme="bright" data-script="{{ script }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="author" content="EnfoldAI" />
+  <title>EnfoldAI Carousel</title>
+  <style>
+    {{ font_face_css }}
+    {{ base_css }}
+    @page {
+      size: 1080px 1350px;
+      margin: 0;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-canvas);
+    }
+    .slide-page {
+      page-break-after: always;
+      break-after: page;
+    }
+    .slide-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+  </style>
+</head>
+<body>
+  {% for item in slides %}
+  <article class="slide-frame {{ item.role_class }} slide-page" data-slide-index="{{ loop.index }}">
+    <header class="slide-topbar">
+      <div class="slide-role-mark" style="color: {{ item.role_color }};" aria-label="{{ item.role_aria }}">
+        {{ item.role_icon_svg | safe }}
+      </div>
+      <div class="slide-segments" role="progressbar" aria-valuenow="{{ loop.index }}" aria-valuemin="1" aria-valuemax="{{ slides | length }}" aria-label="Slide {{ loop.index }} of {{ slides | length }}">
+        {% for _ in slides %}
+        <span class="slide-segment {% if loop.index == item.index %}is-active{% elif loop.index < item.index %}is-passed{% endif %}"></span>
+        {% endfor %}
+      </div>
+    </header>
+
+    <div class="slide-body">
+      <div class="slide-hero-icon-wrap" aria-hidden="true">
+        {{ item.hero_icon_svg | safe }}
+      </div>
+      <h1 class="slide-headline">{{ item.text }}</h1>
+    </div>
+
+    <footer class="enfold-footer">
+      <span class="brand-pill">EnfoldAI</span>
+      <div class="progress-pips" aria-hidden="true">
+        {% for _ in slides %}
+        <span class="progress-pip {% if loop.index == item.index %}is-active{% endif %}"></span>
+        {% endfor %}
+      </div>
+      <span class="swipe-cue-icon" aria-label="{{ swipe_aria }}">
+        {{ swipe_icon_svg | safe }}
+      </span>
+    </footer>
+  </article>
+  {% endfor %}
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "lang": "hi",
+  "script": "Deva",
+  "audience": "family",
+  "brand": "EnfoldAI",
+  "scam_type": "fake_kyc_apk",
+  "warning_sign_ids": [
+    "urgent_kyc_block_threat",
+    "sideload_apk_file",
+    "lookalike_short_link"
+  ],
+  "carousel": [
+    { "role": "hook", "icon": "smartphone", "text": "आज खाता बंद होगा? रुकिए, यह नकली KYC है।", "alt": "नकली बैंक केवाईसी बंद होने के मैसेज से सावधान करने वाला आइकन।" },
+    { "role": "what_it_is", "icon": "message-square-warning", "text": "ठग नकली लिंक और APK से फोन हैक करते हैं।", "alt": "फर्जी केवाईसी लिंक और ऐप ठगी समझाने वाला आइकन।" },
+    { "role": "sign", "icon": "clock-alert", "text": "संकेत 1: आज रात खाता बंद करने की धमकी।", "alt": "तुरंत खाता बंद होने की धमकी दिखाने वाला घड़ी आइकन।", "sign_id": "urgent_kyc_block_threat" },
+    { "role": "sign", "icon": "download", "text": "संकेत 2: मैसेज से APK फाइल डाउनलोड करने को कहना।", "alt": "संदिग्ध एपीके डाउनलोड चेतावनी आइकन।", "sign_id": "sideload_apk_file" },
+    { "role": "sign", "icon": "link-2-off", "text": "संकेत 3: बैंक जैसा दिखने वाला अनजान नकली लिंक।", "alt": "नकली लिंक पर क्लिक न करने का चेतावनी आइकन।", "sign_id": "lookalike_short_link" },
+    { "role": "what_to_do", "icon": "shield-check", "text": "APK कभी न खोलें। सिर्फ असली बैंक ऐप जांचें।", "alt": "आधिकारिक बैंक ऐप से जांचने की सलाह देने वाला आइकन।" },
+    { "role": "official_help", "icon": "life-buoy", "text": "पैसे गए? 1930 कॉल करें, cybercrime.gov.in और चक्षु पर बताएं।", "alt": "1930 हेल्पलाइन, cybercrime.gov.in और चक्षु sancharsaathi.gov.in सहायता आइकन।" }
+  ],
+  "poster": {
+    "headline": "फर्जी बैंक KYC से बचें",
+    "signs": [
+      { "icon": "clock-alert", "text": "खाता बंद धमकी", "sign_id": "urgent_kyc_block_threat" },
+      { "icon": "download", "text": "APK फाइल डाउनलोड", "sign_id": "sideload_apk_file" },
+      { "icon": "link-2-off", "text": "नकली KYC लिंक", "sign_id": "lookalike_short_link" }
+    ],
+    "action": "कोई लिंक या APK न खोलें। पैसे गए तो 1930 कॉल करें या cybercrime.gov.in व चक्षु (sancharsaathi.gov.in) पर बताएं।",
+    "alt": "फर्जी बैंक केवाईसी और एपीके से बचाव का हिंदी पोस्टर, 1930 व cybercrime.gov.in सहित।"
+  },
+  "reel": {
+    "scenes": [
+      { "voiceover": "KYC अपडेट वरना खाता बंद? रुकिए!", "caption": "नकली KYC मैसेज? रुकिए!", "icon": "smartphone", "max_seconds": 2 },
+      { "voiceover": "कोई भी इंसान खाता बंद होने की धमकी से घबरा सकता है।", "caption": "खाता बंद होने की धमकी", "icon": "clock-alert", "max_seconds": 5, "sign_id": "urgent_kyc_block_threat" },
+      { "voiceover": "चैट या एसएमएस से आई कोई भी एपीके फाइल कभी इंस्टॉल न करें।", "caption": "APK कभी इंस्टॉल न करें", "icon": "download", "max_seconds": 5, "sign_id": "sideload_apk_file" },
+      { "voiceover": "हमेशा बैंक की असली ऐप या ब्रांच से ही जांच करें।", "caption": "सिर्फ असली बैंक ऐप जांचें", "icon": "shield-check", "max_seconds": 5, "sign_id": "lookalike_short_link" }
+    ],
+    "cta": "संदिग्ध मैसेज चक्षु (sancharsaathi.gov.in) पर बताएं। पैसे जाने पर 1930 पर कॉल करें।"
+  },
+  "share_text": "सावधान: खाता बंद होने वाले नकली KYC मैसेज के लिंक या APK पर क्लिक न करें। संदिग्ध मैसेज चक्षु (sancharsaathi.gov.in) पर बताएं। पैसे कटने पर तुरंत 1930 कॉल करें या cybercrime.gov.in पर जाएं। - EnfoldAI"
+}

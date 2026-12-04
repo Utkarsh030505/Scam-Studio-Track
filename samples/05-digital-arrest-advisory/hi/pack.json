@@ -1,0 +1,119 @@
+{
+  "lang": "hi",
+  "script": "Deva",
+  "audience": "family",
+  "brand": "EnfoldAI",
+  "scam_type": "digital_arrest",
+  "warning_sign_ids": [
+    "fake_video_interrogation",
+    "isolation_and_secrecy",
+    "verification_transfer_demand"
+  ],
+  "carousel": [
+    {
+      "role": "hook",
+      "icon": "video",
+      "text": "वीडियो कॉल पर डिजिटल अरेस्ट? रुकिए, यह नकली है।",
+      "alt": "वीडियो कॉल पर नकली डिजिटल गिरफ्तारी से सावधान करने वाला आइकन।",
+      "sign_id": null
+    },
+    {
+      "role": "what_it_is",
+      "icon": "badge-alert",
+      "text": "ठग नकली वर्दी और वारंट से डराकर पैसे मांगते हैं।",
+      "alt": "नकली पुलिस अधिकारी कॉल ठगी समझाने वाला आइकन।",
+      "sign_id": null
+    },
+    {
+      "role": "sign",
+      "icon": "video-off",
+      "text": "संकेत 1: वीडियो कॉल पर बने रहने का दबाव डालना।",
+      "alt": "लगातार वीडियो कॉल पर रखने की धमकी वाला आइकन।",
+      "sign_id": "fake_video_interrogation"
+    },
+    {
+      "role": "sign",
+      "icon": "eye-off",
+      "text": "संकेत 2: परिवार या पुलिस को बताने से मना करना।",
+      "alt": "परिवार से बात छिपाने के दबाव वाला आइकन।",
+      "sign_id": "isolation_and_secrecy"
+    },
+    {
+      "role": "sign",
+      "icon": "indian-rupee",
+      "text": "संकेत 3: जांच के नाम पर पैसे ट्रांसफर करवाना।",
+      "alt": "जांच खाते में पैसे मांगने वाला रुपया आइकन।",
+      "sign_id": "verification_transfer_demand"
+    },
+    {
+      "role": "what_to_do",
+      "icon": "shield-check",
+      "text": "कॉल तुरंत काटें। परिवार और असली पुलिस से बात करें।",
+      "alt": "कॉल काटकर परिवार से बात करने की सलाह देने वाला आइकन।",
+      "sign_id": null
+    },
+    {
+      "role": "official_help",
+      "icon": "life-buoy",
+      "text": "पैसे गए? 1930 कॉल करें, cybercrime.gov.in और चक्षु पर बताएं।",
+      "alt": "1930 हेल्पलाइन, cybercrime.gov.in और चक्षु sancharsaathi.gov.in सहायता आइकन।",
+      "sign_id": null
+    }
+  ],
+  "poster": {
+    "headline": "फर्जी डिजिटल अरेस्ट से बचें",
+    "signs": [
+      {
+        "icon": "video-off",
+        "text": "वीडियो कॉल गिरफ्तारी",
+        "sign_id": "fake_video_interrogation"
+      },
+      {
+        "icon": "eye-off",
+        "text": "परिवार से छिपाना",
+        "sign_id": "isolation_and_secrecy"
+      },
+      {
+        "icon": "indian-rupee",
+        "text": "जांच पैसे ट्रांसफर",
+        "sign_id": "verification_transfer_demand"
+      }
+    ],
+    "action": "भारत में कोई डिजिटल अरेस्ट नहीं होता। कॉल काटें। पैसे गए तो 1930 कॉल करें या cybercrime.gov.in व चक्षु (sancharsaathi.gov.in) पर बताएं।",
+    "alt": "फर्जी डिजिटल अरेस्ट वीडियो कॉल से बचाव का हिंदी पोस्टर, 1930 और cybercrime.gov.in सहित।"
+  },
+  "reel": {
+    "scenes": [
+      {
+        "voiceover": "वीडियो कॉल पर डिजिटल अरेस्ट? यह नकली है!",
+        "caption": "डिजिटल अरेस्ट नकली है!",
+        "icon": "video-off",
+        "max_seconds": 2,
+        "sign_id": null
+      },
+      {
+        "voiceover": "नकली वर्दी और वारंट देखकर कोई भी डर सकता है।",
+        "caption": "नकली वर्दी से डराते हैं",
+        "icon": "badge-alert",
+        "max_seconds": 5,
+        "sign_id": "fake_video_interrogation"
+      },
+      {
+        "voiceover": "वे परिवार से बात करने से रोकते हैं और जांच पैसे मांगते हैं।",
+        "caption": "बात छिपाने और पैसे का दबाव",
+        "icon": "eye-off",
+        "max_seconds": 5,
+        "sign_id": "isolation_and_secrecy"
+      },
+      {
+        "voiceover": "असली पुलिस वीडियो पर अरेस्ट नहीं करती। तुरंत कॉल काटें।",
+        "caption": "कॉल काटें, परिवार को बताएं",
+        "icon": "shield-check",
+        "max_seconds": 5,
+        "sign_id": "verification_transfer_demand"
+      }
+    ],
+    "cta": "संदिग्ध कॉल चक्षु (sancharsaathi.gov.in) पर बताएं। ठगी पर तुरंत 1930 कॉल करें।"
+  },
+  "share_text": "सावधान: कानून में कोई 'डिजिटल अरेस्ट' नहीं होता। वीडियो कॉल पर डराने और पैसे मांगने पर तुरंत कॉल काटें व परिवार को बताएं। चक्षु (sancharsaathi.gov.in) या 1930 व cybercrime.gov.in पर रिपोर्ट करें। - EnfoldAI"
+}

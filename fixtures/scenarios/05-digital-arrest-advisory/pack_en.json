@@ -1,0 +1,41 @@
+{
+  "lang": "en",
+  "script": "Latn",
+  "audience": "family",
+  "brand": "EnfoldAI",
+  "scam_type": "digital_arrest",
+  "warning_sign_ids": [
+    "fake_video_interrogation",
+    "isolation_and_secrecy",
+    "verification_transfer_demand"
+  ],
+  "carousel": [
+    { "role": "hook", "icon": "video", "text": "Police video call arrest? Stop. Digital arrest is fake.", "alt": "Video icon warning that digital arrest over video call is fake." },
+    { "role": "what_it_is", "icon": "badge-alert", "text": "Impostors use fake uniforms and forged warrants to scare callers.", "alt": "Badge alert explaining fake agency video call scam." },
+    { "role": "sign", "icon": "video-off", "text": "Sign 1: Orders you to stay on live video.", "alt": "Video-off icon flagging forced live video interrogation.", "sign_id": "fake_video_interrogation" },
+    { "role": "sign", "icon": "eye-off", "text": "Sign 2: Warns not to talk to family or police.", "alt": "Eye-off icon warning against isolation and secrecy orders.", "sign_id": "isolation_and_secrecy" },
+    { "role": "sign", "icon": "indian-rupee", "text": "Sign 3: Demands money transfer for verification check.", "alt": "Rupee icon flagging fake verification transfer demand.", "sign_id": "verification_transfer_demand" },
+    { "role": "what_to_do", "icon": "shield-check", "text": "Hang up right away. Tell family and real local police.", "alt": "Shield check advising to disconnect and talk to family." },
+    { "role": "official_help", "icon": "life-buoy", "text": "Lost money? Call 1930 or cybercrime.gov.in. Report on Chakshu.", "alt": "Help icon listing 1930, cybercrime.gov.in, and Chakshu sancharsaathi.gov.in." }
+  ],
+  "poster": {
+    "headline": "Fake Digital Arrest Call Alert",
+    "signs": [
+      { "icon": "video-off", "text": "Live video arrest claim", "sign_id": "fake_video_interrogation" },
+      { "icon": "eye-off", "text": "Isolation from family", "sign_id": "isolation_and_secrecy" },
+      { "icon": "indian-rupee", "text": "Verification transfer demand", "sign_id": "verification_transfer_demand" }
+    ],
+    "action": "Real police never arrest on video. Hang up immediately. Call 1930 or cybercrime.gov.in. Report calls on Chakshu (sancharsaathi.gov.in).",
+    "alt": "Poster warning against fake digital arrest video calls with 1930, cybercrime.gov.in, and Chakshu."
+  },
+  "reel": {
+    "scenes": [
+      { "voiceover": "Digital arrest on video call? Fake!", "caption": "Digital arrest? It is fake!", "icon": "video-off", "max_seconds": 2 },
+      { "voiceover": "Anyone can freeze when an impostor shows a fake badge.", "caption": "Fake badges and forged warrants", "icon": "badge-alert", "max_seconds": 5, "sign_id": "fake_video_interrogation" },
+      { "voiceover": "They forbid talking to family and demand verification transfers.", "caption": "Never stay silent or transfer money", "icon": "eye-off", "max_seconds": 5, "sign_id": "isolation_and_secrecy" },
+      { "voiceover": "Indian agencies never arrest over video calls. Hang up now.", "caption": "Hang up and talk to family", "icon": "shield-check", "max_seconds": 5, "sign_id": "verification_transfer_demand" }
+    ],
+    "cta": "Report fake video calls on Chakshu at sancharsaathi.gov.in. Call 1930 or cybercrime.gov.in."
+  },
+  "share_text": "Warning: There is NO 'digital arrest' under Indian law. Fake officers on video calls demand secrecy and money transfers. Hang up and verify with family! Report on Chakshu (sancharsaathi.gov.in) or call 1930 / cybercrime.gov.in. - EnfoldAI"
+}

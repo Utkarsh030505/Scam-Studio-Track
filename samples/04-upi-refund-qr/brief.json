@@ -1,0 +1,44 @@
+{
+  "scam_type": "refund_qr",
+  "channel": "qr",
+  "hook": "Sends a QR code claiming scanning it and entering your UPI PIN will credit a Rs 4999 refund.",
+  "lever": "greed",
+  "warning_signs": [
+    {
+      "id": "scan_qr_to_receive",
+      "label": "Asks you to scan a QR code to receive a cashback or refund."
+    },
+    {
+      "id": "asks_upi_pin_on_scan",
+      "label": "Asks for your UPI PIN while promising an incoming payment."
+    },
+    {
+      "id": "blurred_or_edited_amount",
+      "label": "Displays a pre-filled debit amount disguised as a refund voucher."
+    }
+  ],
+  "targets": "Online shoppers, sellers, and UPI users",
+  "what_to_do": [
+    "Never scan a QR code or enter your UPI PIN to receive money.",
+    "Do not trust edited refund screenshots; verify directly in your bank app.",
+    "Call 1930 immediately if money is lost or an unauthorized transaction occurred.",
+    "Report financial cybercrime, digital arrest threats, or online fraud on cybercrime.gov.in when money is lost or formal complaint is needed.",
+    "Report suspected fraud calls, SMS, or [BRAND] messages on Chakshu (sancharsaathi.gov.in) before losing money."
+  ],
+  "pii_removed": {
+    "phones": 0,
+    "upi": 1,
+    "accounts": 0,
+    "names": 0,
+    "links": 0,
+    "faces": 0,
+    "qr": 1,
+    "ifsc": 0,
+    "aadhaar": 0,
+    "pan": 0,
+    "emails": 0,
+    "brands": 0
+  },
+  "confidence": 0.97,
+  "source_url": "https://www.rbi.org.in"
+}

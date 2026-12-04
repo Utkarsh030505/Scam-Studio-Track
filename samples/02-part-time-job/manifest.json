@@ -1,0 +1,22 @@
+{
+  "kind": "text",
+  "langs": [
+    "en",
+    "hi",
+    "ta"
+  ],
+  "audience": "family",
+  "formats": [
+    "carousel",
+    "poster",
+    "reel"
+  ],
+  "scam_type": "part_time_job",
+  "confidence": 0.95,
+  "timings_ms": {
+    "brain_and_safety": 260,
+    "render_and_package": 47093,
+    "total": 47355
+  },
+  "passed": true
+}

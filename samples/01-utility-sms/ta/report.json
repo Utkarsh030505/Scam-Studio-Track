@@ -1,0 +1,170 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "id": "structure",
+      "status": "pass",
+      "detail": "All slide, poster, reel, and share_text budgets met."
+    },
+    {
+      "id": "personal_data",
+      "status": "pass",
+      "detail": "Zero PII patterns detected in pack."
+    },
+    {
+      "id": "links",
+      "status": "pass",
+      "detail": "No live URLs; only defanged scam domains or allowlisted portals present."
+    },
+    {
+      "id": "advice",
+      "status": "pass",
+      "detail": "Advice and helplines strictly match official_help.json."
+    },
+    {
+      "id": "brands_and_faces",
+      "status": "pass",
+      "detail": "All icons from closed set; zero blocklisted brands."
+    },
+    {
+      "id": "scripts",
+      "status": "pass",
+      "detail": "Script checks passed for lang=ta (Taml)."
+    },
+    {
+      "id": "accessibility",
+      "status": "pass",
+      "detail": "Same-language alt text and reel captions present."
+    },
+    {
+      "id": "size",
+      "status": "pass",
+      "detail": "Pack-level validation passed (no rendered files supplied to check)."
+    },
+    {
+      "id": "branding",
+      "status": "pass",
+      "detail": "EnfoldAI brand set on ContentPack (renderers stamp footer and metadata)."
+    },
+    {
+      "id": "content",
+      "status": "pass",
+      "detail": "Warning-sign alignment and tone/content checks passed."
+    },
+    {
+      "id": "render_dom_words",
+      "status": "pass",
+      "detail": "Rendered DOM <= 12 words/slide."
+    },
+    {
+      "id": "render_contrast_grayscale",
+      "status": "pass",
+      "detail": "DOM and grayscale pixel contrast >= 4.5:1."
+    },
+    {
+      "id": "render_glyph_coverage",
+      "status": "pass",
+      "detail": "All glyphs covered by bundled Noto Sans fonts; zero tofu."
+    },
+    {
+      "id": "render_non_color_meaning",
+      "status": "pass",
+      "detail": "All semantic markers pair distinct icons/shapes with labels."
+    },
+    {
+      "id": "render_alt_text",
+      "status": "pass",
+      "detail": "Alt text present for all outputs."
+    },
+    {
+      "id": "render_branding_metadata",
+      "status": "pass",
+      "detail": "EnfoldAI visible in DOM and stamped in image metadata."
+    },
+    {
+      "id": "render_size",
+      "status": "pass",
+      "detail": "All rendered artifacts within byte budgets."
+    }
+  ],
+  "llm_calls": [
+    {
+      "task": "scrub",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "55aeb94b9b81d19f3f9567d24015053c0c39b79a41d8df6551094e8a65fa0621",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 16,
+      "attempts": 1,
+      "status": "live"
+    },
+    {
+      "task": "analyze",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "0f1077bec2b7acdc8bf2b738c3d014df31cc04bd4fcc4dcc9d997264fb0815f1",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 19,
+      "attempts": 1,
+      "status": "live"
+    },
+    {
+      "task": "writer",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "3c0ae619f63cfbefbd48a912a1acb06cfe146b5c362164e936e4c3d092847aeb",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 17,
+      "attempts": 1,
+      "status": "live"
+    },
+    {
+      "task": "writer",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "3f0a1fe6c5ad3a0602ece78197b6556b7477f0b9e43da47fe154f73d987b9c45",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 158,
+      "attempts": 1,
+      "status": "live"
+    },
+    {
+      "task": "writer",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "b4999c7ecc7b144cbff5ea2d2c9e884a6a25e9d0fef5f7f22ab2a84a8e0137b4",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 18,
+      "attempts": 1,
+      "status": "live"
+    },
+    {
+      "task": "judge",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "190f80ec85fa37b353bc66c914288f76515cdc3167f3119217fb3e54dfb4a7a4",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 16,
+      "attempts": 1,
+      "status": "live"
+    }
+  ],
+  "sources": [
+    "https://sancharsaathi.gov.in"
+  ],
+  "pii_removed": {
+    "phones": 1,
+    "upi": 0,
+    "accounts": 0,
+    "names": 0,
+    "links": 0,
+    "faces": 0,
+    "qr": 0,
+    "ifsc": 0,
+    "aadhaar": 0,
+    "pan": 0,
+    "emails": 0,
+    "brands": 1
+  },
+  "created_at": "2026-12-04T09:03:26.897680+00:00"
+}

@@ -1,0 +1,5 @@
+{
+  "task": "audio",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\"transcript\": \"नमस्ते [NAME], कस्टम्स विभाग से कॉल है। आपके नाम अवैध पार्सल पकड़ा गया है, तुरंत 1 दबाएं और क्लीयरेंस फीस भेजें।\", \"detected_language\": \"hi\", \"channel_hint\": \"call\"}"
+}

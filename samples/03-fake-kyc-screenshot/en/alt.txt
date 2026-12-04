@@ -1,0 +1,9 @@
+EnfoldAI (en) — Alt Text
+carousel/01.webp: Smartphone icon warning against fake KYC block alert.
+carousel/02.webp: Warning icon explaining fake KYC APK fraud.
+carousel/03.webp: Clock icon warning about fake urgent KYC deadline.
+carousel/04.webp: Download icon highlighting risky APK attachment.
+carousel/05.webp: Broken link icon warning against fake KYC URLs.
+carousel/06.webp: Shield check advising only official bank apps for KYC.
+carousel/07.webp: Help icon listing 1930, cybercrime.gov.in, and Chakshu sancharsaathi.gov.in.
+poster_phone.webp: Poster warning against fake bank KYC SMS and APK files with 1930, cybercrime.gov.in, and Chakshu.

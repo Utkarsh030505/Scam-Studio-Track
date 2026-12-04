@@ -1,0 +1,170 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "id": "structure",
+      "status": "pass",
+      "detail": "All slide, poster, reel, and share_text budgets met."
+    },
+    {
+      "id": "personal_data",
+      "status": "pass",
+      "detail": "Zero PII patterns detected in pack."
+    },
+    {
+      "id": "links",
+      "status": "pass",
+      "detail": "No live URLs; only defanged scam domains or allowlisted portals present."
+    },
+    {
+      "id": "advice",
+      "status": "pass",
+      "detail": "Advice and helplines strictly match official_help.json."
+    },
+    {
+      "id": "brands_and_faces",
+      "status": "pass",
+      "detail": "All icons from closed set; zero blocklisted brands."
+    },
+    {
+      "id": "scripts",
+      "status": "pass",
+      "detail": "Script checks passed for lang=hi (Deva)."
+    },
+    {
+      "id": "accessibility",
+      "status": "pass",
+      "detail": "Same-language alt text and reel captions present."
+    },
+    {
+      "id": "size",
+      "status": "pass",
+      "detail": "Pack-level validation passed (no rendered files supplied to check)."
+    },
+    {
+      "id": "branding",
+      "status": "pass",
+      "detail": "EnfoldAI brand set on ContentPack (renderers stamp footer and metadata)."
+    },
+    {
+      "id": "content",
+      "status": "pass",
+      "detail": "Warning-sign alignment and tone/content checks passed."
+    },
+    {
+      "id": "render_dom_words",
+      "status": "pass",
+      "detail": "Rendered DOM <= 12 words/slide."
+    },
+    {
+      "id": "render_contrast_grayscale",
+      "status": "pass",
+      "detail": "DOM and grayscale pixel contrast >= 4.5:1."
+    },
+    {
+      "id": "render_glyph_coverage",
+      "status": "pass",
+      "detail": "All glyphs covered by bundled Noto Sans fonts; zero tofu."
+    },
+    {
+      "id": "render_non_color_meaning",
+      "status": "pass",
+      "detail": "All semantic markers pair distinct icons/shapes with labels."
+    },
+    {
+      "id": "render_alt_text",
+      "status": "pass",
+      "detail": "Alt text present for all outputs."
+    },
+    {
+      "id": "render_branding_metadata",
+      "status": "pass",
+      "detail": "EnfoldAI visible in DOM and stamped in image metadata."
+    },
+    {
+      "id": "render_size",
+      "status": "pass",
+      "detail": "All rendered artifacts within byte budgets."
+    }
+  ],
+  "llm_calls": [
+    {
+      "task": "vision",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "d360d3fbb1569b47b6b865c71c9152a574c49e05a4a8592e8e9e50066a4c93d3",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 144,
+      "attempts": 1,
+      "status": "live"
+    },
+    {
+      "task": "analyze",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "1e27b725651f8010eba91bf5345187d2910888a700f9e2824e2c8d00b01f734c",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 18,
+      "attempts": 1,
+      "status": "live"
+    },
+    {
+      "task": "writer",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "f000064d833a0ff0f19816c7a857aa2bec7a10684adf4780cbbf37fa69ae66df",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 15,
+      "attempts": 1,
+      "status": "live"
+    },
+    {
+      "task": "writer",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "7d6f716d5074b25cbe6d3323d2f014000acf2a4e798d2936b500a6ccce9a10a4",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 18,
+      "attempts": 1,
+      "status": "live"
+    },
+    {
+      "task": "writer",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "6669bacb5f4d72951b4ac208de4bde7a26b3bc5310722784be124e3b593a1308",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 20,
+      "attempts": 1,
+      "status": "live"
+    },
+    {
+      "task": "judge",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "4effa787e1da595239e642b89af1bad75616b5533de9a88c3d8a3c47a6d3f9b1",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 17,
+      "attempts": 1,
+      "status": "live"
+    }
+  ],
+  "sources": [
+    "https://www.rbi.org.in"
+  ],
+  "pii_removed": {
+    "phones": 0,
+    "upi": 1,
+    "accounts": 0,
+    "names": 0,
+    "links": 0,
+    "faces": 0,
+    "qr": 1,
+    "ifsc": 0,
+    "aadhaar": 0,
+    "pan": 0,
+    "emails": 0,
+    "brands": 0
+  },
+  "created_at": "2026-12-04T09:05:09.229638+00:00"
+}

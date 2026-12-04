@@ -1,0 +1,41 @@
+{
+  "lang": "hi",
+  "script": "Deva",
+  "audience": "family",
+  "brand": "EnfoldAI",
+  "scam_type": "part_time_job",
+  "warning_sign_ids": [
+    "unsolicited_high_daily_pay",
+    "telegram_group_onboarding",
+    "prepaid_task_deposit"
+  ],
+  "carousel": [
+    { "role": "hook", "icon": "briefcase", "text": "घर बैठे रोज़ हजारों कमाएं? रुकिए, यह ठगी है।", "alt": "घर बैठे आसान कमाई वाले फर्जी जॉब मैसेज से सावधान करने वाला आइकन।" },
+    { "role": "what_it_is", "icon": "message-square-warning", "text": "ठग पहले छोटे पैसे देकर फिर बड़ा डिपॉजिट फंसाते हैं।", "alt": "टास्क जॉब ठगी का तरीका समझाने वाला चेतावनी आइकन।" },
+    { "role": "sign", "icon": "trending-up", "text": "संकेत 1: मामूली लाइक पर बहुत ज्यादा रोज़ाना कमाई।", "alt": "अवास्तविक रोजाना कमाई का वादा दिखाने वाला चार्ट आइकन।", "sign_id": "unsolicited_high_daily_pay" },
+    { "role": "sign", "icon": "users", "text": "संकेत 2: अनजान चैट ग्रुप में जोड़कर स्क्रीनशॉट दिखाना।", "alt": "अनजान चैट ग्रुप के खतरे वाला आइकन।", "sign_id": "telegram_group_onboarding" },
+    { "role": "sign", "icon": "indian-rupee", "text": "संकेत 3: ज्यादा कमाई के लिए पहले पैसे मांगना।", "alt": "पहले पैसे जमा करने की मांग वाला रुपया आइकन।", "sign_id": "prepaid_task_deposit" },
+    { "role": "what_to_do", "icon": "shield-check", "text": "सच्ची नौकरी पैसे देती है, पहले पैसे नहीं मांगती।", "alt": "काम के लिए पैसे न देने की सलाह वाला सुरक्षा आइकन।" },
+    { "role": "official_help", "icon": "life-buoy", "text": "पैसे गए? 1930 कॉल करें, cybercrime.gov.in और चक्षु पर बताएं।", "alt": "1930 हेल्पलाइन, cybercrime.gov.in और चक्षु sancharsaathi.gov.in सहायता आइकन।" }
+  ],
+  "poster": {
+    "headline": "फर्जी पार्ट-टाइम जॉब से बचें",
+    "signs": [
+      { "icon": "trending-up", "text": "बहुत ज्यादा कमाई वादा", "sign_id": "unsolicited_high_daily_pay" },
+      { "icon": "users", "text": "अनजान चैट ग्रुप", "sign_id": "telegram_group_onboarding" },
+      { "icon": "indian-rupee", "text": "पहले जमा की मांग", "sign_id": "prepaid_task_deposit" }
+    ],
+    "action": "नौकरी के नाम पर कभी पैसे जमा न करें। पैसे गए तो 1930 पर कॉल करें या cybercrime.gov.in व चक्षु (sancharsaathi.gov.in) पर बताएं।",
+    "alt": "फर्जी पार्ट-टाइम जॉब से बचाव का हिंदी पोस्टर, जिसमें 1930, cybercrime.gov.in और चक्षु शामिल हैं।"
+  },
+  "reel": {
+    "scenes": [
+      { "voiceover": "रोज़ हजारों कमाने का मैसेज आया? रुकिए!", "caption": "आसान कमाई मैसेज? रुकिए!", "icon": "briefcase", "max_seconds": 2 },
+      { "voiceover": "कोई भी व्यक्ति छोटे शुरुआती इनाम देखकर भरोसा कर सकता है।", "caption": "छोटे इनाम से भरोसा जीतते हैं", "icon": "trending-up", "max_seconds": 5, "sign_id": "unsolicited_high_daily_pay" },
+      { "voiceover": "बाद में ग्रुप में जोड़कर बड़े टास्क के लिए पहले पैसे मांगते हैं।", "caption": "पहले डिपॉजिट कभी न दें", "icon": "indian-rupee", "max_seconds": 5, "sign_id": "prepaid_task_deposit" },
+      { "voiceover": "याद रखें, असली नौकरी काम के पैसे देती है, फीस नहीं लेती।", "caption": "असली नौकरी फीस नहीं लेती", "icon": "shield-check", "max_seconds": 5, "sign_id": "telegram_group_onboarding" }
+    ],
+    "cta": "संदिग्ध जॉब मैसेज चक्षु (sancharsaathi.gov.in) पर बताएं। पैसे कटने पर 1930 पर कॉल करें।"
+  },
+  "share_text": "सावधान: वीडियो लाइक कर रोज़ कमाई वाले फर्जी जॉब से बचें। असली नौकरी पहले पैसे नहीं मांगती। संदिग्ध ऑफर चक्षु (sancharsaathi.gov.in) पर बताएं। ठगी होने पर तुरंत 1930 कॉल करें या cybercrime.gov.in पर जाएं। - EnfoldAI"
+}

@@ -1,0 +1,41 @@
+{
+  "lang": "en",
+  "script": "Latn",
+  "audience": "family",
+  "brand": "EnfoldAI",
+  "scam_type": "fake_kyc_apk",
+  "warning_sign_ids": [
+    "urgent_kyc_block_threat",
+    "sideload_apk_file",
+    "lookalike_short_link"
+  ],
+  "carousel": [
+    { "role": "hook", "icon": "smartphone", "text": "Bank KYC blocked today SMS? Stop. Do not click.", "alt": "Smartphone icon warning against fake KYC block alert." },
+    { "role": "what_it_is", "icon": "message-square-warning", "text": "Scam screenshots hide malicious APK files or fake login links.", "alt": "Warning icon explaining fake KYC APK fraud." },
+    { "role": "sign", "icon": "clock-alert", "text": "Sign 1: Threatens instant bank account block tonight.", "alt": "Clock icon warning about fake urgent KYC deadline.", "sign_id": "urgent_kyc_block_threat" },
+    { "role": "sign", "icon": "download", "text": "Sign 2: Asks you to install an APK file.", "alt": "Download icon highlighting risky APK attachment.", "sign_id": "sideload_apk_file" },
+    { "role": "sign", "icon": "link-2-off", "text": "Sign 3: Uses an unfamiliar lookalike KYC link.", "alt": "Broken link icon warning against fake KYC URLs.", "sign_id": "lookalike_short_link" },
+    { "role": "what_to_do", "icon": "shield-check", "text": "Never install chat APKs. Use your official bank app.", "alt": "Shield check advising only official bank apps for KYC." },
+    { "role": "official_help", "icon": "life-buoy", "text": "Lost money? Call 1930 or cybercrime.gov.in. Report on Chakshu.", "alt": "Help icon listing 1930, cybercrime.gov.in, and Chakshu sancharsaathi.gov.in." }
+  ],
+  "poster": {
+    "headline": "Fake Bank KYC Alert",
+    "signs": [
+      { "icon": "clock-alert", "text": "Account block threat", "sign_id": "urgent_kyc_block_threat" },
+      { "icon": "download", "text": "Asks APK install", "sign_id": "sideload_apk_file" },
+      { "icon": "link-2-off", "text": "Unfamiliar KYC link", "sign_id": "lookalike_short_link" }
+    ],
+    "action": "Never install APK files or click SMS links. Lost money? Call 1930 or cybercrime.gov.in. Report SMS on Chakshu (sancharsaathi.gov.in).",
+    "alt": "Poster warning against fake bank KYC SMS and APK files with 1930, cybercrime.gov.in, and Chakshu."
+  },
+  "reel": {
+    "scenes": [
+      { "voiceover": "Bank KYC blocked today? Stop!", "caption": "KYC blocked SMS? Stop!", "icon": "smartphone", "max_seconds": 2 },
+      { "voiceover": "Anyone can feel worried by an urgent account block SMS.", "caption": "Urgent KYC block threat", "icon": "clock-alert", "max_seconds": 5, "sign_id": "urgent_kyc_block_threat" },
+      { "voiceover": "Never click unknown links or install APK files sent in chats.", "caption": "Never install chat APKs", "icon": "download", "max_seconds": 5, "sign_id": "sideload_apk_file" },
+      { "voiceover": "Always verify KYC directly inside your official bank app.", "caption": "Use official bank app only", "icon": "shield-check", "max_seconds": 5, "sign_id": "lookalike_short_link" }
+    ],
+    "cta": "Report fake KYC SMS on Chakshu at sancharsaathi.gov.in. Lost money? Call 1930."
+  },
+  "share_text": "Warning: Fake KYC SMS warns your account will close tonight and pushes an APK or lookalike link. Never install APKs from SMS. Report on Chakshu (sancharsaathi.gov.in) or call 1930 / cybercrime.gov.in. - EnfoldAI"
+}

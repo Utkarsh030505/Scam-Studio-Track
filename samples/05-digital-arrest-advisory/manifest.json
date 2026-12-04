@@ -1,0 +1,20 @@
+{
+  "kind": "article",
+  "langs": [
+    "en",
+    "hi"
+  ],
+  "audience": "family",
+  "formats": [
+    "carousel",
+    "poster"
+  ],
+  "scam_type": "digital_arrest",
+  "confidence": 0.96,
+  "timings_ms": {
+    "brain_and_safety": 363,
+    "render_and_package": 21356,
+    "total": 21735
+  },
+  "passed": true
+}

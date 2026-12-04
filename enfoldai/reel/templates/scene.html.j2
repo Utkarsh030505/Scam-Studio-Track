@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" data-theme="bright" data-script="{{ script }}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="author" content="EnfoldAI" />
+  <title>EnfoldAI Reel Scene {{ index }}</title>
+  <style>
+    {{ font_face_css }}
+    {{ base_css }}
+    body {
+      margin: 0;
+      padding: 0;
+      width: 720px;
+      height: 1280px;
+      background: var(--bg-canvas);
+      overflow: hidden;
+    }
+    .reel-frame {
+      width: 720px;
+      height: 1280px;
+      padding: 48px 44px;
+      background: var(--bg-canvas);
+      color: var(--fg-ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--hairline);
+    }
+    .reel-progress {
+      display: grid;
+      grid-template-columns: repeat({{ total_scenes }}, 1fr);
+      gap: 8px;
+    }
+    .reel-seg {
+      height: 8px;
+      border-radius: 9999px;
+      background: var(--hairline);
+    }
+    .reel-seg.is-done { background: var(--fg-muted); }
+    .reel-seg.is-active { background: var(--accent); }
+    .reel-top {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .reel-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 36px;
+    }
+    .reel-icon-box {
+      width: 184px;
+      height: 184px;
+      border-radius: 28px;
+      background: var(--bg-surface);
+      border: 3px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    .reel-icon-box svg {
+      width: 108px;
+      height: 108px;
+    }
+    .reel-hook .reel-icon-box {
+      background: var(--danger-bg);
+      color: var(--on-danger);
+    }
+    .reel-cta .reel-icon-box {
+      background: var(--safe-bg);
+      border-color: var(--safe-fg);
+      color: var(--on-safe);
+      border-radius: 9999px;
+    }
+    .reel-caption-box {
+      width: 100%;
+      padding: 28px;
+      background: var(--bg-surface);
+      border-left: 10px solid var(--accent);
+      border-radius: 14px;
+    }
+    .reel-hook .reel-caption-box {
+      background: var(--danger-bg);
+      border-left-color: var(--accent);
+    }
+    .reel-caption-text {
+      font-size: 46px;
+      font-weight: 700;
+      line-height: var(--script-line-height);
+      color: var(--fg-ink);
+    }
+    .reel-cta-number {
+      font-size: 116px;
+      font-weight: 700;
+      line-height: 1.0;
+      color: var(--accent);
+    }
+    .reel-endcard {
+      align-items: center;
+      text-align: center;
+    }
+    .reel-end-brand {
+      font-size: 74px;
+      font-weight: 700;
+      padding: 18px 36px;
+      background: var(--accent);
+      color: var(--on-accent);
+      border-radius: 16px;
+    }
+    .reel-end-links {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--fg-muted);
+      line-height: 1.5;
+    }
+    .reel-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      border-top: 2px solid var(--hairline);
+    }
+  </style>
+</head>
+<body>
+  <article class="reel-frame {{ role_class }}">
+    <header class="reel-top">
+      <div class="reel-progress">
+        {% for i in range(1, total_scenes + 1) %}
+        <span class="reel-seg {% if i == index %}is-active{% elif i < index %}is-done{% endif %}"></span>
+        {% endfor %}
+      </div>
+      <div class="section-eyebrow-lockup">
+        <span class="section-eyebrow-bar" aria-hidden="true"></span>
+        <span class="section-eyebrow-text">{{ eyebrow }}</span>
+      </div>
+    </header>
+
+    {% if is_endcard %}
+    <div class="reel-center reel-endcard">
+      <div class="reel-end-brand">EnfoldAI</div>
+      <p class="reel-caption-text" style="text-align:center;">{{ caption }}</p>
+      <p class="reel-end-links">{{ helpline_portal }}<br/>{{ helpline_chakshu }}</p>
+    </div>
+    {% else %}
+    <div class="reel-center">
+      <div class="reel-icon-box" aria-hidden="true">{{ icon_svg | safe }}</div>
+      {% if is_cta %}
+      <div class="reel-cta-number">{{ helpline_number }}</div>
+      {% endif %}
+      <div class="reel-caption-box">
+        <p class="reel-caption-text">{{ caption }}</p>
+      </div>
+    </div>
+    {% endif %}
+
+    <footer class="reel-footer">
+      <span class="brand-pill">EnfoldAI</span>
+      <span class="section-eyebrow-text" style="font-size:20px;">{{ index }}/{{ total_scenes }}</span>
+    </footer>
+  </article>
+</body>
+</html>

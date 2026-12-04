@@ -1,0 +1,22 @@
+{
+  "kind": "text",
+  "langs": [
+    "en",
+    "hi",
+    "ta"
+  ],
+  "audience": "family",
+  "formats": [
+    "carousel",
+    "poster",
+    "reel"
+  ],
+  "scam_type": "utility_disconnection",
+  "confidence": 0.94,
+  "timings_ms": {
+    "brain_and_safety": 528,
+    "render_and_package": 48226,
+    "total": 48758
+  },
+  "passed": true
+}

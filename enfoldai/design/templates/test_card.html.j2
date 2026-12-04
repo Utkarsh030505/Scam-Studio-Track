@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" data-theme="{{ theme }}" data-script="{{ script }}">
+<head>
+  <meta charset="utf-8" />
+  <title>EnfoldAI Design Card — {{ lang }}</title>
+  <style>
+    {{ font_face_css }}
+    {{ base_css }}
+    .card-grid {
+      width: 1080px;
+      padding: 48px;
+      background: var(--bg-canvas);
+      color: var(--fg-ink);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .sample-panel {
+      padding: 28px;
+      background: var(--bg-surface);
+      border: 2px solid var(--hairline);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .tag-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .sample-title {
+      font-size: 40px;
+      font-weight: 700;
+      line-height: var(--script-line-height);
+    }
+    .sample-sub {
+      font-size: 24px;
+      color: var(--fg-muted);
+      line-height: var(--script-line-height);
+    }
+  </style>
+</head>
+<body>
+  <main class="card-grid" id="design-test-card">
+    <div class="section-eyebrow-lockup">
+      <span class="section-eyebrow-bar" aria-hidden="true"></span>
+      <span class="section-eyebrow-text">{{ eyebrow }}</span>
+    </div>
+
+    <section class="sample-panel hook-slide">
+      <div class="tag-row">
+        <span class="tag tag-dont">{{ dont_icon | safe }}<span>{{ dont_label }}</span></span>
+        <span class="tag tag-do">{{ do_icon | safe }}<span>{{ do_label }}</span></span>
+      </div>
+      <h1 class="sample-title">{{ headline }}</h1>
+      <p class="sample-sub">{{ body }}</p>
+    </section>
+
+    <section class="sample-panel official-help-slide">
+      <div class="big-number">1930</div>
+      <p class="sample-sub">{{ help_line }}</p>
+    </section>
+
+    <footer class="enfold-footer">
+      <span class="brand-pill">EnfoldAI</span>
+      <span class="sample-sub">{{ script_note }}</span>
+    </footer>
+  </main>
+</body>
+</html>

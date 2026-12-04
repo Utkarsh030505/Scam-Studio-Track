@@ -1,0 +1,119 @@
+{
+  "lang": "en",
+  "script": "Latn",
+  "audience": "family",
+  "brand": "EnfoldAI",
+  "scam_type": "part_time_job",
+  "warning_sign_ids": [
+    "unsolicited_high_daily_pay",
+    "telegram_group_onboarding",
+    "prepaid_task_deposit"
+  ],
+  "carousel": [
+    {
+      "role": "hook",
+      "icon": "briefcase",
+      "text": "Earn daily from home? Pause. Check before paying.",
+      "alt": "Briefcase icon warning about fake work from home task offers.",
+      "sign_id": null
+    },
+    {
+      "role": "what_it_is",
+      "icon": "message-square-warning",
+      "text": "Fake task recruiters pay tiny rewards, then trap big deposits.",
+      "alt": "Warning icon explaining prepaid task job fraud.",
+      "sign_id": null
+    },
+    {
+      "role": "sign",
+      "icon": "trending-up",
+      "text": "Sign 1: Promises huge daily pay for simple clicks.",
+      "alt": "Chart icon showing unrealistic daily pay promise.",
+      "sign_id": "unsolicited_high_daily_pay"
+    },
+    {
+      "role": "sign",
+      "icon": "users",
+      "text": "Sign 2: Moves you into an unverified chat group.",
+      "alt": "Group icon highlighting unverified task chat group.",
+      "sign_id": "telegram_group_onboarding"
+    },
+    {
+      "role": "sign",
+      "icon": "indian-rupee",
+      "text": "Sign 3: Asks for prepaid deposit to unlock tasks.",
+      "alt": "Rupee icon warning against upfront task deposit.",
+      "sign_id": "prepaid_task_deposit"
+    },
+    {
+      "role": "what_to_do",
+      "icon": "shield-check",
+      "text": "Real jobs pay you. Never pay to start working.",
+      "alt": "Shield check advising never to pay upfront job fees.",
+      "sign_id": null
+    },
+    {
+      "role": "official_help",
+      "icon": "life-buoy",
+      "text": "Lost money? Call 1930 or cybercrime.gov.in. Report on Chakshu.",
+      "alt": "Help icon listing 1930, cybercrime.gov.in, and Chakshu sancharsaathi.gov.in.",
+      "sign_id": null
+    }
+  ],
+  "poster": {
+    "headline": "Fake Task Job Offer Alert",
+    "signs": [
+      {
+        "icon": "trending-up",
+        "text": "Huge daily pay promise",
+        "sign_id": "unsolicited_high_daily_pay"
+      },
+      {
+        "icon": "users",
+        "text": "Unverified chat group",
+        "sign_id": "telegram_group_onboarding"
+      },
+      {
+        "icon": "indian-rupee",
+        "text": "Upfront deposit demand",
+        "sign_id": "prepaid_task_deposit"
+      }
+    ],
+    "action": "Never pay to get a job. Lost money? Call 1930 or visit cybercrime.gov.in. Report on Chakshu at sancharsaathi.gov.in.",
+    "alt": "Poster warning against fake part-time task jobs with 1930, cybercrime.gov.in, and Chakshu."
+  },
+  "reel": {
+    "scenes": [
+      {
+        "voiceover": "Easy daily task pay? Stop!",
+        "caption": "Easy task pay? Stop!",
+        "icon": "briefcase",
+        "max_seconds": 2,
+        "sign_id": null
+      },
+      {
+        "voiceover": "Anyone can get hooked when small starter payouts feel real.",
+        "caption": "Tiny starter rewards hook you",
+        "icon": "trending-up",
+        "max_seconds": 5,
+        "sign_id": "unsolicited_high_daily_pay"
+      },
+      {
+        "voiceover": "Soon they move you to a private group and demand a prepaid deposit.",
+        "caption": "Never pay task deposits",
+        "icon": "indian-rupee",
+        "max_seconds": 5,
+        "sign_id": "prepaid_task_deposit"
+      },
+      {
+        "voiceover": "Real employers never charge fees to unlock your salary.",
+        "caption": "Real jobs never charge fees",
+        "icon": "shield-check",
+        "max_seconds": 5,
+        "sign_id": "telegram_group_onboarding"
+      }
+    ],
+    "cta": "Report fraud messages on Chakshu at sancharsaathi.gov.in. Lost money? Call 1930 or cybercrime.gov.in."
+  },
+  "share_text": "Warning: Fake part-time task jobs promise huge daily pay for clicks, then steal prepaid deposits. Real jobs never ask for fees. Report scam offers on Chakshu (sancharsaathi.gov.in) or call 1930 / cybercrime.gov.in. - EnfoldAI"
+}

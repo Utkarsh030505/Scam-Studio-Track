@@ -1,0 +1,41 @@
+{
+  "lang": "en",
+  "script": "Latn",
+  "audience": "family",
+  "brand": "EnfoldAI",
+  "scam_type": "refund_qr",
+  "warning_sign_ids": [
+    "scan_qr_to_receive",
+    "asks_upi_pin_on_scan",
+    "blurred_or_edited_amount"
+  ],
+  "carousel": [
+    { "role": "hook", "icon": "qr-code", "text": "Scan QR to get a refund? Stop. Money goes out.", "alt": "QR code icon warning that scanning sends money out." },
+    { "role": "what_it_is", "icon": "scan-line", "text": "QR codes only pay money. You never scan to receive.", "alt": "Scan line icon explaining QR payment trap." },
+    { "role": "sign", "icon": "qr-code", "text": "Sign 1: Asks you to scan QR for refund.", "alt": "QR warning icon for fake refund scan request.", "sign_id": "scan_qr_to_receive" },
+    { "role": "sign", "icon": "key-round", "text": "Sign 2: Claims entering UPI PIN receives money.", "alt": "Key icon warning against entering UPI PIN to receive.", "sign_id": "asks_upi_pin_on_scan" },
+    { "role": "sign", "icon": "indian-rupee", "text": "Sign 3: Pre-filled debit disguised as cashback refund.", "alt": "Rupee icon highlighting disguised debit amount.", "sign_id": "blurred_or_edited_amount" },
+    { "role": "what_to_do", "icon": "shield-check", "text": "Never enter UPI PIN to receive. Close the screen.", "alt": "Shield check advising never to enter UPI PIN for refunds." },
+    { "role": "official_help", "icon": "life-buoy", "text": "Lost money? Call 1930 or cybercrime.gov.in. Report on Chakshu.", "alt": "Help icon listing 1930, cybercrime.gov.in, and Chakshu sancharsaathi.gov.in." }
+  ],
+  "poster": {
+    "headline": "Fake Refund QR Scam Alert",
+    "signs": [
+      { "icon": "scan-line", "text": "Scan QR for refund", "sign_id": "scan_qr_to_receive" },
+      { "icon": "key-round", "text": "PIN to receive claim", "sign_id": "asks_upi_pin_on_scan" },
+      { "icon": "indian-rupee", "text": "Disguised debit amount", "sign_id": "blurred_or_edited_amount" }
+    ],
+    "action": "Never scan a QR or enter UPI PIN to receive money. Lost money? Call 1930 or cybercrime.gov.in. Report on Chakshu (sancharsaathi.gov.in).",
+    "alt": "Poster warning against fake UPI refund QR scans with 1930, cybercrime.gov.in, and Chakshu."
+  },
+  "reel": {
+    "scenes": [
+      { "voiceover": "Scan QR to receive refund? Stop!", "caption": "Scan for refund? Stop!", "icon": "qr-code", "max_seconds": 2 },
+      { "voiceover": "Anyone can get confused by fake cashback or refund screenshots.", "caption": "QR only sends money out", "icon": "scan-line", "max_seconds": 5, "sign_id": "scan_qr_to_receive" },
+      { "voiceover": "You never scan a QR code or enter your UPI PIN to receive money.", "caption": "Never enter PIN to receive", "icon": "key-round", "max_seconds": 5, "sign_id": "asks_upi_pin_on_scan" },
+      { "voiceover": "Check your own bank app directly instead of scanning.", "caption": "Check your own bank app", "icon": "shield-check", "max_seconds": 5, "sign_id": "blurred_or_edited_amount" }
+    ],
+    "cta": "Report QR scam contacts on Chakshu at sancharsaathi.gov.in. Lost money? Call 1930."
+  },
+  "share_text": "Warning: Never scan a QR code or enter your UPI PIN to receive a refund or prize — QR codes only pay money out! Report fraud contacts on Chakshu (sancharsaathi.gov.in) or call 1930 / cybercrime.gov.in. - EnfoldAI"
+}

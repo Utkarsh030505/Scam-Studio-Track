@@ -13,6 +13,14 @@
 - [A7 & A10 Writer & Localizer](file:///enfoldai/writer/TRADEOFFS.md)
 - [A8 Validator & Harness](file:///enfoldai/validate/TRADEOFFS.md)
 - [A9 Voice-Note Ingest](file:///enfoldai/ingest_audio/TRADEOFFS.md)
+- [B1 Design System](file:///enfoldai/design/TRADEOFFS.md)
+- [B2 Carousel Renderer](file:///enfoldai/carousel/TRADEOFFS.md)
+- [B3 Poster Renderer](file:///enfoldai/poster/TRADEOFFS.md)
+- [B4 Render QA & Accessibility](file:///enfoldai/render_qa/TRADEOFFS.md)
+- [B5 CLI & Packaging](file:///enfoldai/cli/TRADEOFFS.md)
+- [B6 Web UI & Samples Gallery](file:///enfoldai/web/TRADEOFFS.md)
+- [B7 One-Tap Share & ZIP](file:///enfoldai/share/TRADEOFFS.md)
+- [B8 Reel Renderer](file:///enfoldai/reel/TRADEOFFS.md)
 
 ## Project-Level Architectural Decisions
 

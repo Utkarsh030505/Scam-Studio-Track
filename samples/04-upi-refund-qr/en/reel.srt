@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:02,000
+Scan for refund? Stop!
+
+2
+00:00:02,000 --> 00:00:06,767
+QR only sends money out
+
+3
+00:00:06,767 --> 00:00:11,767
+Never enter PIN to receive
+
+4
+00:00:11,767 --> 00:00:16,117
+Check your own bank app
+
+5
+00:00:16,117 --> 00:00:21,117
+Report QR scam contacts on Chakshu at sancharsaathi.gov.in. Lost money? Call 1930.
+
+6
+00:00:21,117 --> 00:00:22,517
+Share this warning safely.

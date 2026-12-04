@@ -1,0 +1,9 @@
+EnfoldAI (ta) — Alt Text
+carousel/01.webp: பணம் திரும்பப் பெற QR ஸ்கேன் செய்ய வேண்டாம் என எச்சரிக்கும் சின்னம்.
+carousel/02.webp: QR கோடு மோசடியை விளக்கும் சின்னம்.
+carousel/03.webp: போலி ரீஃபண்ட் QR ஸ்கேன் எச்சரிக்கை சின்னம்.
+carousel/04.webp: UPI பின் கேட்கும் சாவி சின்னம்.
+carousel/05.webp: மறைக்கப்பட்ட தொகையைக் காட்டும் ரூபாய் சின்னம்.
+carousel/06.webp: பணம் பெற பின் போட வேண்டாம் என்ற பாதுகாப்பு சின்னம்.
+carousel/07.webp: 1930, cybercrime.gov.in மற்றும் சக்ஷு sancharsaathi.gov.in உதவி சின்னம்.
+poster_phone.webp: 1930, cybercrime.gov.in மற்றும் சக்ஷு தகவல்களுடன் போலி QR எச்சரிக்கை சுவரொட்டி.

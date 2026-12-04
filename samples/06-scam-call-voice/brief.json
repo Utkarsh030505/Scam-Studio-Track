@@ -1,0 +1,42 @@
+{
+  "scam_type": "courier_customs",
+  "channel": "call",
+  "hook": "Fake customs call claims an illegal parcel in your name and demands clearance transfer.",
+  "lever": "fear",
+  "warning_signs": [
+    {
+      "id": "unexpected_seized_parcel",
+      "label": "Claims a parcel you never sent was caught with illegal items."
+    },
+    {
+      "id": "press_digit_ivr_escalation",
+      "label": "Automated call tells you to press a key to speak to an officer."
+    },
+    {
+      "id": "immediate_fine_or_escrow",
+      "label": "Demands instant money transfer for customs clearance."
+    }
+  ],
+  "targets": "Mobile phone users receiving unexpected parcel calls",
+  "what_to_do": [
+    "Call 1930 immediately if money is lost or an unauthorized transaction occurred.",
+    "Report financial cybercrime, digital arrest threats, or online fraud on cybercrime.gov.in when money is lost or formal complaint is needed.",
+    "Report suspected fraud calls, SMS, or [BRAND] messages on Chakshu (sancharsaathi.gov.in) before losing money."
+  ],
+  "pii_removed": {
+    "phones": 0,
+    "upi": 0,
+    "accounts": 0,
+    "names": 0,
+    "links": 0,
+    "faces": 0,
+    "qr": 0,
+    "ifsc": 0,
+    "aadhaar": 0,
+    "pan": 0,
+    "emails": 0,
+    "brands": 0
+  },
+  "confidence": 0.94,
+  "source_url": "https://pib.gov.in"
+}

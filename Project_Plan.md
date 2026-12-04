@@ -1,6 +1,6 @@
 # EnfoldAI Scam Studio: 1-Day Hackathon Project Plan
 
-Track: Scam Studio · Name on every output: EnfoldAI · Team: Member A + Member B · Time box: 1 day · Handoff: Antigravity
+Track: Scam Studio · Name on every output: EnfoldAI · Team: Member A + Member B · Time box: 6 hours · Handoff: Antigravity
 
 ## 0. How to use this plan with Antigravity
 
@@ -135,7 +135,7 @@ Git workflow:
 
 Estimates are agent-assisted hours: Antigravity drafts the code, humans review and test.
 
-Member A: Brain and Safety (about 3 h)
+Member A: Brain and Safety (about 11 h)
 
 | ID | Feature | Priority | Est |
 | --- | --- | --- | --- |
@@ -150,6 +150,19 @@ Member A: Brain and Safety (about 3 h)
 | A8 | Validator and guardrail harness | P0 | 1.5 |
 | A9 | Voice-note ingest | P1 | 0.75 |
 | A10 | Tamil and audience versions | P1 | 0.75 |
+
+Member B: Render and Experience (about 11 h)
+
+| ID | Feature | Priority | Est |
+| --- | --- | --- | --- |
+| B1 | Design system (tokens, fonts, icons, base templates) | P0 | 1.5 |
+| B2 | Carousel renderer | P0 | 1.5 |
+| B3 | Poster renderer (phone, A4 PDF, black-and-white proof) | P0 | 1.5 |
+| B4 | Render QA and accessibility checks | P0 | 1.0 |
+| B5 | CLI, orchestrator, packaging, offline cache | P0 | 1.0 |
+| B6 | Web UI and samples gallery | P0 | 1.5 |
+| B7 | One-tap share and ZIP | P1 | 0.5 |
+| B8 | Reel renderer | P1 | 2.5 |
 
 If A finishes early, A helps B with reel voice and script timing, then reviews Hindi and Tamil output.
 
@@ -177,7 +190,8 @@ A9 Voice-note ingest (P1). Transcribe (Gemini audio or faster-whisper), scrub th
 
 A10 Tamil and audience versions (P1). A new language is config only (font, TTS voice, style line, digits). Audiences: family group (default), students and job seekers, shop counter. An audience changes examples, wording level and which sign leads, never the facts, and never leans on demographic stereotypes. Done when: Tamil renders with no broken glyphs and passes the validator.
 
-B1 Design system. Two themes: bright for carousel (near-black background, white text, hazard-yellow accent) and print for poster (white background, black text). Every text and background pair at least 4.5:1. Colour-blind-safe palette, and meaning is never carried by colour alone: Don't = triangle icon + label, Do = shield-tick icon + label, with different shapes. Per-script line height (Devanagari 1.4 or more, Tamil 1.5 or more). Done when: a Hindi, Tamil and English test card renders correctly in Chromium.
+B1 Design system. Two themes: bright for carousel and print for poster. Colour-blind-safe palette, and meaning is never carried by colour alone: Don't = triangle icon + label, Do = shield-tick icon + label, with different shapes. Per-script line height (Devanagari 1.4 or more, Tamil 1.5 or more). Done when: a Hindi, Tamil and English test card renders correctly in Chromium.
+Read DESIGN-aljazeera.md, docs/PLAN.md (B1, sections 7 and 10) and AGENTS.md. Build enfoldai/design as the EnfoldAI design system, using the DESIGN file only as a style reference for type hierarchy, spacing rhythm and component patterns. Do not use any Al Jazeera name, logo, wordmark, or photo. Output: tokens.json and base.css with two themes (bright for carousel, print for poster); a type scale mapped to bundled Noto Sans Devanagari, Tamil and Latin; components for hook slide, sign slide, official-help slide, tag and big-number. Add tests that every text and background pair is 4.5:1 or better, that the grayscale render keeps that contrast, and that no meaning depends on colour alone. Write README.md and TRADEOFFS.md; record the reference-vs-original decision in TRADEOFFS.md.
 
 B2 Carousel. 1080 x 1350, 5-8 slides: hook, what it is, 2-4 signs, what to do, and a final official-help slide (1930, cybercrime.gov.in, Chakshu on Sanchar Saathi). Big icon on top, text at 64 px or larger below, slide counter and swipe cue, EnfoldAI footer on every slide. WebP at most 150 KB per slide, plus carousel.pdf for LinkedIn. Done when: all fixtures render in 3 languages.
 
@@ -278,12 +292,6 @@ Root README.md: what it is, 3-command quickstart, architecture diagram, links to
 12. If unsure about a scam fact, mark it TODO-VERIFY and cite an official source instead of guessing.
 
 ## 11. Kickoff prompts for Antigravity
-
-Member A:
-
-```
-You are building Member A's part of EnfoldAI Scam Studio. Read docs/PLAN.md and AGENTS.md first. You own contracts/, data/, enfoldai/ingest_*, scrub, analyze, writer, validate, llm. Build in this order: A1, A0, A2, A3, A6, A4, A5, A7, A8 (P0), then A9, A10 (P1). Every Gemini call goes through the A0 client in enfoldai/llm (limits: 15 requests a minute, 500 a day); tests never call Gemini live. One branch per feature (feat/A3-scrub). For each feature: implement, add tests, write README.md and TRADEOFFS.md from the templates, run make check, open a PR. Publish the Pydantic contracts in the first 30 minutes so Member B is unblocked.
-```
 
 Member B:
 

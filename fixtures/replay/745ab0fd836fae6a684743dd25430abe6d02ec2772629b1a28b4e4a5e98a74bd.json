@@ -1,0 +1,5 @@
+{
+  "task": "analyze",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\"scam_type_summary\": \"Digital arrest video call impersonation\", \"hook_summary\": \"Impostors pose as officers on video call claiming parcel or ID misuse.\", \"warning_signs\": [\"Orders target to stay on live video call under digital arrest\", \"Forbids speaking to family or local police\", \"Demands money transfer to a verification account\"], \"advice_summary\": \"Hang up immediately and report on 1930 or cybercrime.gov.in.\", \"source_title\": \"Public Cyber Awareness Advisory\"}"
+}

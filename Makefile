@@ -18,4 +18,4 @@ check:
 	$(PYTHON) scripts/check.py
 
 samples:
-	@echo "Sample regeneration requires Member B CLI/renderers (B5). Member A pipeline ready."
+	$(PYTHON) -m enfoldai samples --out samples --with-reels

@@ -1,0 +1,31 @@
+{
+  "scam_type": "part_time_job",
+  "channel": "job_offer",
+  "hook": "Promises high daily pay for liking videos, then demands a prepaid deposit.",
+  "lever": "greed",
+  "warning_signs": [
+    {
+      "id": "unsolicited_high_daily_pay",
+      "label": "Promises Rs 3000 to 5000 daily for simple clicks or ratings."
+    },
+    {
+      "id": "telegram_group_onboarding",
+      "label": "Moves chat to an unverified messaging group with fake payout screenshots."
+    },
+    {
+      "id": "prepaid_task_deposit",
+      "label": "Demands an upfront deposit to unlock bigger task earnings."
+    }
+  ],
+  "targets": "Job seekers, students, and home earners",
+  "what_to_do": [
+    "Do not click unknown links or download APK files.",
+    "Do not pay any registration or task deposit to earn salary.",
+    "Call 1930 immediately if money is lost or an unauthorized transaction occurred.",
+    "Report financial cybercrime, digital arrest threats, or online fraud on cybercrime.gov.in when money is lost or formal complaint is needed.",
+    "Report suspected fraud calls, SMS, or WhatsApp messages on Chakshu (sancharsaathi.gov.in) before losing money."
+  ],
+  "pii_removed": { "phones": 0, "upi": 0, "accounts": 0, "names": 0, "links": 0, "faces": 0, "qr": 0, "ifsc": 0, "aadhaar": 0, "pan": 0, "emails": 0, "brands": 2 },
+  "confidence": 0.95,
+  "source_url": "https://cybercrime.gov.in"
+}

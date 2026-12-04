@@ -1,0 +1,119 @@
+{
+  "lang": "hi",
+  "script": "Deva",
+  "audience": "family",
+  "brand": "EnfoldAI",
+  "scam_type": "utility_disconnection",
+  "warning_sign_ids": [
+    "tonight_disconnection_threat",
+    "personal_mobile_callback",
+    "missing_consumer_details"
+  ],
+  "carousel": [
+    {
+      "role": "hook",
+      "icon": "zap",
+      "text": "आज रात बिजली कटने का मैसेज? रुकिए, यह ठगी है।",
+      "alt": "आज रात बिजली कटने के फर्जी मैसेज से सावधान करने वाला आइकन।",
+      "sign_id": null
+    },
+    {
+      "role": "what_it_is",
+      "icon": "message-square-warning",
+      "text": "ठग नकली बिल मैसेज भेजकर पैसे या ओटीपी चुराते हैं।",
+      "alt": "नकली बिजली बिल मैसेज ठगी समझाने वाला चेतावनी आइकन।",
+      "sign_id": null
+    },
+    {
+      "role": "sign",
+      "icon": "clock-alert",
+      "text": "संकेत 1: आज रात ही बिजली काटने की धमकी देना।",
+      "alt": "तुरंत बिजली काटने की समय-सीमा का डर दिखाने वाला आइकन।",
+      "sign_id": "tonight_disconnection_threat"
+    },
+    {
+      "role": "sign",
+      "icon": "phone-call",
+      "text": "संकेत 2: किसी आम मोबाइल नंबर पर कॉल करने को कहना।",
+      "alt": "अनजान मोबाइल नंबर पर कॉल न करने का चेतावनी आइकन।",
+      "sign_id": "personal_mobile_callback"
+    },
+    {
+      "role": "sign",
+      "icon": "file-warning",
+      "text": "संकेत 3: मैसेज में आपका सही मीटर नंबर नहीं होना।",
+      "alt": "अधूरे बिल और गायब मीटर नंबर दिखाने वाला आइकन।",
+      "sign_id": "missing_consumer_details"
+    },
+    {
+      "role": "what_to_do",
+      "icon": "shield-check",
+      "text": "कॉल न करें। हमेशा आधिकारिक ऐप या बिल से जांचें।",
+      "alt": "आधिकारिक ऐप से जांच करने की सलाह देने वाला सुरक्षा आइकन।",
+      "sign_id": null
+    },
+    {
+      "role": "official_help",
+      "icon": "life-buoy",
+      "text": "पैसे गए? 1930 पर कॉल करें, cybercrime.gov.in और चक्षु पर बताएं।",
+      "alt": "1930 हेल्पलाइन, cybercrime.gov.in और चक्षु sancharsaathi.gov.in सहायता आइकन।",
+      "sign_id": null
+    }
+  ],
+  "poster": {
+    "headline": "नकली बिजली बिल मैसेज से बचें",
+    "signs": [
+      {
+        "icon": "clock-alert",
+        "text": "आज रात की धमकी",
+        "sign_id": "tonight_disconnection_threat"
+      },
+      {
+        "icon": "phone-off",
+        "text": "निजी नंबर पर कॉल",
+        "sign_id": "personal_mobile_callback"
+      },
+      {
+        "icon": "file-warning",
+        "text": "मीटर नंबर गायब",
+        "sign_id": "missing_consumer_details"
+      }
+    ],
+    "action": "कॉल या क्लिक न करें। पैसे गए तो 1930 पर कॉल करें या cybercrime.gov.in पर जाएं। संदिग्ध मैसेज की शिकायत चक्षु (sancharsaathi.gov.in) पर करें।",
+    "alt": "नकली बिजली बिल मैसेज से बचाव का हिंदी पोस्टर, जिसमें 1930, cybercrime.gov.in और चक्षु की जानकारी है।"
+  },
+  "reel": {
+    "scenes": [
+      {
+        "voiceover": "आज रात बिजली कटने का मैसेज आया? रुकिए!",
+        "caption": "बिजली कटने का मैसेज? रुकिए!",
+        "icon": "zap",
+        "max_seconds": 2,
+        "sign_id": null
+      },
+      {
+        "voiceover": "कोई भी ऐसे अचानक डर वाले मैसेज में फंस सकता है।",
+        "caption": "अचानक बिजली कटने की धमकी",
+        "icon": "clock-alert",
+        "max_seconds": 5,
+        "sign_id": "tonight_disconnection_threat"
+      },
+      {
+        "voiceover": "बिजली विभाग कभी आम मोबाइल नंबर पर कॉल करने को नहीं कहता।",
+        "caption": "निजी मोबाइल नंबर से सावधान",
+        "icon": "phone-off",
+        "max_seconds": 5,
+        "sign_id": "personal_mobile_callback"
+      },
+      {
+        "voiceover": "अपना असली मीटर नंबर देखें और आधिकारिक ऐप से जांच करें।",
+        "caption": "मीटर नंबर और असली ऐप जांचें",
+        "icon": "shield-check",
+        "max_seconds": 5,
+        "sign_id": "missing_consumer_details"
+      }
+    ],
+    "cta": "संदिग्ध मैसेज चक्षु (sancharsaathi.gov.in) पर बताएं। पैसे कटने पर तुरंत 1930 पर कॉल करें।"
+  },
+  "share_text": "सावधान: आज रात बिजली कटने के नकली मैसेज से बचें। अनजान नंबर पर कॉल या ओटीपी साझा न करें। संदिग्ध मैसेज चक्षु (sancharsaathi.gov.in) पर बताएं। पैसे जाने पर तुरंत 1930 पर कॉल करें या cybercrime.gov.in पर रिपोर्ट करें। - EnfoldAI"
+}

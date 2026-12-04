@@ -1,0 +1,5 @@
+{
+  "task": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\"ocr_text\": \"तुरंत आपका SBI KYC अपडेट करें वरना आज रात खाता बंद हो जाएगा। नीचे दिए लिंक hxxp://fake-sbi-kyc[.]example[.]invalid या apk डाउनलोड करें। मदद के लिए +91 90000 00001 पर कॉल करें।\", \"visual_description\": \"Synthetic SMS screenshot urging KYC update with APK link.\", \"channel_hint\": \"sms\"}"
+}

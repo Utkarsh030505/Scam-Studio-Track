@@ -1,0 +1,41 @@
+{
+  "lang": "ta",
+  "script": "Taml",
+  "audience": "family",
+  "brand": "EnfoldAI",
+  "scam_type": "part_time_job",
+  "warning_sign_ids": [
+    "unsolicited_high_daily_pay",
+    "telegram_group_onboarding",
+    "prepaid_task_deposit"
+  ],
+  "carousel": [
+    { "role": "hook", "icon": "briefcase", "text": "வீட்டிலிருந்தே தினமும் ஆயிரம் சம்பாதிக்கலாம்? நில்லுங்கள், மோசடி!", "alt": "போலி பகுதி நேர வேலை செய்தி பற்றி எச்சரிக்கும் சின்னம்." },
+    { "role": "what_it_is", "icon": "message-square-warning", "text": "முதலில் சிறிய பணம் தந்து பின் பெரிய வைப்புத் தொகை கேட்பார்கள்.", "alt": "பகுதி நேர வேலை மோசடியை விளக்கும் எச்சரிக்கை சின்னம்." },
+    { "role": "sign", "icon": "trending-up", "text": "அறிகுறி 1: எளிய கிளிக்குகளுக்கு அதிக தினசரி வருமானம்.", "alt": "அதிக வருமானம் காட்டும் போலி ஆசை சின்னம்.", "sign_id": "unsolicited_high_daily_pay" },
+    { "role": "sign", "icon": "users", "text": "அறிகுறி 2: தெரியாத குழுவில் சேர்த்து நம்ப வைத்தல்.", "alt": "தெரியாத குழுவின் ஆபத்தைக் காட்டும் சின்னம்.", "sign_id": "telegram_group_onboarding" },
+    { "role": "sign", "icon": "indian-rupee", "text": "அறிகுறி 3: டாஸ்க் திறக்க முன்பணம் செலுத்தக் கோருதல்.", "alt": "முன்பணம் கேட்கும் மோசடியைக் காட்டும் ரூபாய் சின்னம்.", "sign_id": "prepaid_task_deposit" },
+    { "role": "what_to_do", "icon": "shield-check", "text": "உண்மையான வேலை சம்பளம் தரும்; முன்பணம் கேட்காது.", "alt": "வேலைக்கு முன்பணம் கட்ட வேண்டாம் என்ற பாதுகாப்பு சின்னம்." },
+    { "role": "official_help", "icon": "life-buoy", "text": "பணம் இழந்தால் 1930 அல்லது cybercrime.gov.in. சக்ஷுவில் புகார்.", "alt": "1930, cybercrime.gov.in மற்றும் சக்ஷு sancharsaathi.gov.in உதவி சின்னம்." }
+  ],
+  "poster": {
+    "headline": "போலி டாஸ்க் வேலை எச்சரிக்கை",
+    "signs": [
+      { "icon": "trending-up", "text": "அதிக தினசரி வருமானம்", "sign_id": "unsolicited_high_daily_pay" },
+      { "icon": "users", "text": "தெரியாத சாட் குழு", "sign_id": "telegram_group_onboarding" },
+      { "icon": "indian-rupee", "text": "முன்பணம் செலுத்தக் கோருதல்", "sign_id": "prepaid_task_deposit" }
+    ],
+    "action": "வேலைக்காக முன்பணம் கட்டாதீர்கள். பணம் இழந்தால் 1930 அழைக்கவும் அல்லது cybercrime.gov.in மற்றும் சக்ஷுவில் (sancharsaathi.gov.in) புகார் செய்யவும்.",
+    "alt": "1930, cybercrime.gov.in மற்றும் சக்ஷு தகவல்களுடன் போலி வேலை எச்சரிக்கை சுவரொட்டி."
+  },
+  "reel": {
+    "scenes": [
+      { "voiceover": "தினமும் ஈஸி வருமானம் என்ற செய்தியா? நில்லுங்கள்!", "caption": "ஈஸி வருமான செய்தியா? நில்லுங்கள்!", "icon": "briefcase", "max_seconds": 2 },
+      { "voiceover": "சிறிய ஆரம்பப் பணத்தைக் கண்டு யார் வேண்டுமானாலும் நம்பலாம்.", "caption": "சிறிய பரிசில் நம்பிக்கை தூண்டல்", "icon": "trending-up", "max_seconds": 5, "sign_id": "unsolicited_high_daily_pay" },
+      { "voiceover": "பிறகு பெரிய பணம் பெற முன்பணம் கட்டச் சொல்லி ஏமாற்றுவார்கள்.", "caption": "வேலைக்கு முன்பணம் கட்டாதீர்கள்", "icon": "indian-rupee", "max_seconds": 5, "sign_id": "prepaid_task_deposit" },
+      { "voiceover": "உண்மையான நிறுவனங்கள் வேலைக்குப் பணம் கேட்காது.", "caption": "உண்மை வேலை பணம் கேட்காது", "icon": "shield-check", "max_seconds": 5, "sign_id": "telegram_group_onboarding" }
+    ],
+    "cta": "சந்தேக செய்திகளை சக்ஷுவில் (sancharsaathi.gov.in) புகார் செய்யவும். பணம் இழந்தால் 1930 அழைக்கவும்."
+  },
+  "share_text": "எச்சரிக்கை: எளிய டாஸ்க் மூலம் தினசரி வருமானம் தரும் போலி வேலைகளில் முன்பணம் கட்டாதீர்கள். சக்ஷு (sancharsaathi.gov.in) மூலம் புகார் செய்யவும். பணம் இழந்தால் 1930 அழைக்கவும் அல்லது cybercrime.gov.in பார்க்கவும். - EnfoldAI"
+}

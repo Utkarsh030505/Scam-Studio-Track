@@ -1,0 +1,9 @@
+EnfoldAI (en) — Alt Text
+carousel/01.webp: Package icon warning against fake seized parcel scam call.
+carousel/02.webp: Audio icon explaining fake customs parcel call scam.
+carousel/03.webp: Package icon flagging unexpected parcel seizure claim.
+carousel/04.webp: Phone icon showing fake press-1 IVR escalation.
+carousel/05.webp: Rupee icon warning against fake customs fee transfer.
+carousel/06.webp: Shield check advising to disconnect fake parcel calls.
+carousel/07.webp: Help icon listing 1930, cybercrime.gov.in, and Chakshu sancharsaathi.gov.in.
+poster_phone.webp: Poster warning against fake courier customs parcel calls with 1930, cybercrime.gov.in, and Chakshu.

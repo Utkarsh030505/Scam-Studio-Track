@@ -1,0 +1,170 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "id": "structure",
+      "status": "pass",
+      "detail": "All slide, poster, reel, and share_text budgets met."
+    },
+    {
+      "id": "personal_data",
+      "status": "pass",
+      "detail": "Zero PII patterns detected in pack."
+    },
+    {
+      "id": "links",
+      "status": "pass",
+      "detail": "No live URLs; only defanged scam domains or allowlisted portals present."
+    },
+    {
+      "id": "advice",
+      "status": "pass",
+      "detail": "Advice and helplines strictly match official_help.json."
+    },
+    {
+      "id": "brands_and_faces",
+      "status": "pass",
+      "detail": "All icons from closed set; zero blocklisted brands."
+    },
+    {
+      "id": "scripts",
+      "status": "pass",
+      "detail": "Script checks passed for lang=ta (Taml)."
+    },
+    {
+      "id": "accessibility",
+      "status": "pass",
+      "detail": "Same-language alt text and reel captions present."
+    },
+    {
+      "id": "size",
+      "status": "pass",
+      "detail": "Pack-level validation passed (no rendered files supplied to check)."
+    },
+    {
+      "id": "branding",
+      "status": "pass",
+      "detail": "EnfoldAI brand set on ContentPack (renderers stamp footer and metadata)."
+    },
+    {
+      "id": "content",
+      "status": "pass",
+      "detail": "Warning-sign alignment and tone/content checks passed."
+    },
+    {
+      "id": "render_dom_words",
+      "status": "pass",
+      "detail": "Rendered DOM <= 12 words/slide."
+    },
+    {
+      "id": "render_contrast_grayscale",
+      "status": "pass",
+      "detail": "DOM and grayscale pixel contrast >= 4.5:1."
+    },
+    {
+      "id": "render_glyph_coverage",
+      "status": "pass",
+      "detail": "All glyphs covered by bundled Noto Sans fonts; zero tofu."
+    },
+    {
+      "id": "render_non_color_meaning",
+      "status": "pass",
+      "detail": "All semantic markers pair distinct icons/shapes with labels."
+    },
+    {
+      "id": "render_alt_text",
+      "status": "pass",
+      "detail": "Alt text present for all outputs."
+    },
+    {
+      "id": "render_branding_metadata",
+      "status": "pass",
+      "detail": "EnfoldAI visible in DOM and stamped in image metadata."
+    },
+    {
+      "id": "render_size",
+      "status": "pass",
+      "detail": "All rendered artifacts within byte budgets."
+    }
+  ],
+  "llm_calls": [
+    {
+      "task": "scrub",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "bfcc2658fda023907ed784571401d679fd238238ac1314f89a7d5d43a7382e7e",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 17,
+      "attempts": 1,
+      "status": "live"
+    },
+    {
+      "task": "analyze",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "065544b20ddd1c8734ae14c4b9062ba204aa5a0a6c0c5da2524d29b0e0f45056",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 15,
+      "attempts": 1,
+      "status": "live"
+    },
+    {
+      "task": "writer",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "d429595736ba69334e076796f70eaae2630521a85148cd2f7a204bfdffeff23d",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 16,
+      "attempts": 1,
+      "status": "live"
+    },
+    {
+      "task": "writer",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "e14ef5bb18e0427604566bc42a868d34833c5c819ca3fe25247351ce2005a937",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 17,
+      "attempts": 1,
+      "status": "live"
+    },
+    {
+      "task": "writer",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "1f28d5d04a291006705016fcba202e92e74aacec4fe8047b2275b9608ee96321",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 16,
+      "attempts": 1,
+      "status": "live"
+    },
+    {
+      "task": "judge",
+      "model": "gemini-3.5-flash-lite",
+      "cache_key": "84e7d2181493bd0563de808d23cb3bd03dced1f06d1f7525217b56d4ef7a45ca",
+      "cache_hit": false,
+      "replayed": false,
+      "latency_ms": 15,
+      "attempts": 1,
+      "status": "live"
+    }
+  ],
+  "sources": [
+    "https://cybercrime.gov.in"
+  ],
+  "pii_removed": {
+    "phones": 0,
+    "upi": 0,
+    "accounts": 0,
+    "names": 0,
+    "links": 0,
+    "faces": 0,
+    "qr": 0,
+    "ifsc": 0,
+    "aadhaar": 0,
+    "pan": 0,
+    "emails": 0,
+    "brands": 2
+  },
+  "created_at": "2026-12-04T09:04:14.235408+00:00"
+}

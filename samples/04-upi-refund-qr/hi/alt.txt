@@ -1,0 +1,9 @@
+EnfoldAI (hi) — Alt Text
+carousel/01.webp: रिफंड के लिए क्यूआर कोड स्कैन करने से रोकने वाला आइकन।
+carousel/02.webp: क्यूआर स्कैन पेमेंट जाल समझाने वाला आइकन।
+carousel/03.webp: रिफंड के नाम पर क्यूआर भेजने का चेतावनी आइकन।
+carousel/04.webp: पैसे पाने के लिए पिन मांगने का चाबी आइकन।
+carousel/05.webp: नकली रिफंड रकम दिखाने वाला रुपया आइकन।
+carousel/06.webp: यूपीआई पिन न डालने की सलाह देने वाला सुरक्षा आइकन।
+carousel/07.webp: 1930 हेल्पलाइन, cybercrime.gov.in और चक्षु sancharsaathi.gov.in सहायता आइकन।
+poster_phone.webp: फर्जी रिफंड क्यूआर से बचाव का हिंदी पोस्टर, 1930, cybercrime.gov.in और चक्षु सहित।

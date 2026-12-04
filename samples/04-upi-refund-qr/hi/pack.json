@@ -1,0 +1,119 @@
+{
+  "lang": "hi",
+  "script": "Deva",
+  "audience": "family",
+  "brand": "EnfoldAI",
+  "scam_type": "refund_qr",
+  "warning_sign_ids": [
+    "scan_qr_to_receive",
+    "asks_upi_pin_on_scan",
+    "blurred_or_edited_amount"
+  ],
+  "carousel": [
+    {
+      "role": "hook",
+      "icon": "qr-code",
+      "text": "पैसे पाने को QR स्कैन करें? रुकिए, यह ठगी है।",
+      "alt": "रिफंड के लिए क्यूआर कोड स्कैन करने से रोकने वाला आइकन।",
+      "sign_id": null
+    },
+    {
+      "role": "what_it_is",
+      "icon": "scan-line",
+      "text": "QR कोड सिर्फ पैसे भेजता है, पैसे लाता नहीं है।",
+      "alt": "क्यूआर स्कैन पेमेंट जाल समझाने वाला आइकन।",
+      "sign_id": null
+    },
+    {
+      "role": "sign",
+      "icon": "qr-code",
+      "text": "संकेत 1: रिफंड या इनाम के लिए QR स्कैन करना।",
+      "alt": "रिफंड के नाम पर क्यूआर भेजने का चेतावनी आइकन।",
+      "sign_id": "scan_qr_to_receive"
+    },
+    {
+      "role": "sign",
+      "icon": "key-round",
+      "text": "संकेत 2: पैसे आने के लिए UPI पिन डालना कहना।",
+      "alt": "पैसे पाने के लिए पिन मांगने का चाबी आइकन।",
+      "sign_id": "asks_upi_pin_on_scan"
+    },
+    {
+      "role": "sign",
+      "icon": "indian-rupee",
+      "text": "संकेत 3: रिफंड स्क्रीन पर कटने वाली रकम छुपाना।",
+      "alt": "नकली रिफंड रकम दिखाने वाला रुपया आइकन।",
+      "sign_id": "blurred_or_edited_amount"
+    },
+    {
+      "role": "what_to_do",
+      "icon": "shield-check",
+      "text": "पैसे लेने को पिन कभी न डालें, ऐप बंद करें।",
+      "alt": "यूपीआई पिन न डालने की सलाह देने वाला सुरक्षा आइकन।",
+      "sign_id": null
+    },
+    {
+      "role": "official_help",
+      "icon": "life-buoy",
+      "text": "पैसे गए? 1930 कॉल करें, cybercrime.gov.in और चक्षु पर बताएं।",
+      "alt": "1930 हेल्पलाइन, cybercrime.gov.in और चक्षु sancharsaathi.gov.in सहायता आइकन।",
+      "sign_id": null
+    }
+  ],
+  "poster": {
+    "headline": "फर्जी रिफंड QR से बचें",
+    "signs": [
+      {
+        "icon": "scan-line",
+        "text": "रिफंड को QR स्कैन",
+        "sign_id": "scan_qr_to_receive"
+      },
+      {
+        "icon": "key-round",
+        "text": "पैसे पाने को पिन",
+        "sign_id": "asks_upi_pin_on_scan"
+      },
+      {
+        "icon": "indian-rupee",
+        "text": "कटने वाली रकम छुपी",
+        "sign_id": "blurred_or_edited_amount"
+      }
+    ],
+    "action": "पैसे लेने के लिए QR स्कैन या UPI पिन कभी न डालें। पैसे गए तो 1930 कॉल करें या cybercrime.gov.in व चक्षु (sancharsaathi.gov.in) पर बताएं।",
+    "alt": "फर्जी रिफंड क्यूआर से बचाव का हिंदी पोस्टर, 1930, cybercrime.gov.in और चक्षु सहित।"
+  },
+  "reel": {
+    "scenes": [
+      {
+        "voiceover": "रिफंड के लिए QR स्कैन करें? रुकिए!",
+        "caption": "रिफंड को QR स्कैन? रुकिए!",
+        "icon": "qr-code",
+        "max_seconds": 2,
+        "sign_id": null
+      },
+      {
+        "voiceover": "कोई भी कैशबैक या रिफंड के स्क्रीनशॉट देखकर धोखा खा सकता है।",
+        "caption": "QR से पैसे सिर्फ जाते हैं",
+        "icon": "scan-line",
+        "max_seconds": 5,
+        "sign_id": "scan_qr_to_receive"
+      },
+      {
+        "voiceover": "पैसे लेने के लिए कभी क्यूआर स्कैन या यूपीआई पिन नहीं डालना होता।",
+        "caption": "पैसे लेने को पिन नहीं लगता",
+        "icon": "key-round",
+        "max_seconds": 5,
+        "sign_id": "asks_upi_pin_on_scan"
+      },
+      {
+        "voiceover": "हमेशा सीधे अपनी असली बैंक ऐप में बैलेंस चेक करें।",
+        "caption": "असली बैंक ऐप में जांचें",
+        "icon": "shield-check",
+        "max_seconds": 5,
+        "sign_id": "blurred_or_edited_amount"
+      }
+    ],
+    "cta": "संदिग्ध नंबर चक्षु (sancharsaathi.gov.in) पर बताएं। पैसे जाने पर 1930 पर कॉल करें।"
+  },
+  "share_text": "सावधान: पैसे या रिफंड पाने के लिए कभी QR कोड स्कैन या UPI पिन न डालें — QR सिर्फ पैसे भेजता है। चक्षु (sancharsaathi.gov.in) पर बताएं। ठगी होने पर 1930 कॉल करें या cybercrime.gov.in पर जाएं। - EnfoldAI"
+}

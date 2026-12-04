@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Optional
 
@@ -34,6 +35,36 @@ def write_report(report: ValidationReport, out_path: Path) -> Path:
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(report.model_dump_json(indent=2) + "\n", encoding="utf-8")
     return target
+
+
+def _write_with_schema_retry(
+    brief: ScamBrief,
+    *,
+    lang: str,
+    llm_client: LLMClient,
+    audience: AudienceType,
+    max_retries: int,
+    retry_feedback: Optional[str] = None,
+) -> ContentPack:
+    """Call writer and retry on Pydantic/JSON schema errors before guardrail checks."""
+    feedback = retry_feedback
+    last_exc: Optional[Exception] = None
+    for attempt in range(max_retries + 1):
+        try:
+            return write_content_pack(
+                brief,
+                lang=lang,
+                llm_client=llm_client,
+                audience=audience,
+                retry_feedback=feedback,
+            )
+        except (ValidationError, ValueError, json.JSONDecodeError) as exc:
+            last_exc = exc
+            if attempt >= max_retries:
+                break
+            feedback = f"Schema error on previous output:\n{exc}"
+    assert last_exc is not None
+    raise last_exc
 
 
 def generate_validated_packs(

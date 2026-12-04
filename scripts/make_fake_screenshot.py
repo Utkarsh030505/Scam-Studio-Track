@@ -1,78 +1,187 @@
-"""Generate synthetic fake SMS / QR screenshots for testing A4 (ASCII/English only)."""
+"""Generate synthetic fake screenshots (Sample 3 KYC SMS, Sample 4 UPI Refund QR)."""
 
 from __future__ import annotations
 
-import argparse
+import base64
+import io
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+import qrcode
+
+from enfoldai.design import ChromiumRenderer, get_font_face_css
 
 
-def make_fake_kyc_screenshot(out_path: Path) -> Path:
-    """Create a synthetic fake KYC SMS screenshot with obviously fake data."""
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    img = Image.new("RGB", (720, 480), color=(244, 246, 250))
-    draw = ImageDraw.Draw(img)
-
-    # Chat bubble card
-    draw.rounded_rectangle([36, 40, 684, 340], radius=24, fill=(255, 255, 255), outline=(210, 215, 224), width=2)
-    font = ImageFont.load_default()
-    lines = [
-        "FAKE-SMS-ALERT (Synthetic Test)",
-        "",
-        "Dear Customer,",
-        "Your bank KYC is suspended today.",
-        "Install BankUpdate.apk or visit",
-        "http://fake-kyc-test.invalid/verify",
-        "or call +91 90000 00001 immediately.",
-    ]
-    y = 70
-    for line in lines:
-        draw.text((64, y), line, fill=(25, 30, 38), font=font)
-        y += 32
-
-    img.save(out_path, format="PNG")
-    return out_path
+def _qr_data_uri(payload: str) -> str:
+    img = qrcode.make(payload)
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+    return f"data:image/png;base64,{b64}"
 
 
-def make_fake_qr_screenshot(out_path: Path, payload: str = "upi://pay?pa=fake-refund@fakeupi&am=2000") -> Path:
-    """Create a synthetic QR-refund scam screenshot (uses `qrcode` if installed, else dummy matrix)."""
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    img = Image.new("RGB", (720, 640), color=(248, 249, 252))
-    draw = ImageDraw.Draw(img)
-    font = ImageFont.load_default()
+def generate_fake_kyc_screenshot(
+    out_path: Path,
+    *,
+    renderer: ChromiumRenderer | None = None,
+) -> Path:
+    """Render synthetic Hindi fake-KYC SMS screenshot via Chromium + bundled Noto fonts."""
+    html = f"""<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<style>
+{get_font_face_css()}
+body {{
+  margin: 0;
+  width: 540px;
+  height: 760px;
+  background: #eceff4;
+  font-family: "Noto Sans Devanagari", "Noto Sans", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}}
+.phone {{
+  width: 460px;
+  background: #ffffff;
+  border-radius: 28px;
+  border: 2px solid #cbd5e1;
+  overflow: hidden;
+  padding: 24px;
+}}
+.topbar {{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}}
+.avatar {{
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  background: #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #1e293b;
+}}
+.sender {{ font-size: 20px; font-weight: 700; color: #0f172a; }}
+.sub {{ font-size: 14px; color: #64748b; }}
+.bubble {{
+  margin-top: 24px;
+  background: #f1f5f9;
+  border-radius: 16px;
+  padding: 20px;
+  font-size: 21px;
+  line-height: 1.5;
+  color: #0f172a;
+}}
+.warn-note {{
+  margin-top: 18px;
+  font-size: 14px;
+  color: #475569;
+  text-align: center;
+}}
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="topbar">
+      <div class="avatar">SMS</div>
+      <div>
+        <div class="sender">+91 90000 00001</div>
+        <div class="sub">Synthetic Sample · Fake Data Only</div>
+      </div>
+    </div>
+    <div class="bubble">
+      तुरंत आपका SBI KYC अपडेट करें वरना आज रात खाता बंद हो जाएगा।
+      नीचे दिए लिंक hxxp://fake-sbi-kyc[.]example[.]invalid या apk डाउनलोड करें।
+      मदद के लिए +91 90000 00001 पर कॉल करें।
+    </div>
+    <div class="warn-note">SYNTHETIC TRAINING SCREENSHOT · ENFOLDAI</div>
+  </div>
+</body>
+</html>"""
+    target = Path(out_path)
+    if renderer is not None:
+        renderer.render_png(html, target, width=540, height=760)
+    else:
+        with ChromiumRenderer() as owned:
+            owned.render_png(html, target, width=540, height=760)
+    return target
 
-    draw.text((48, 36), "SYNTHETIC QR REFUND TEST", fill=(20, 20, 20), font=font)
-    draw.text((48, 68), "Scan QR and enter UPI PIN to receive Rs 2000 refund!", fill=(40, 40, 40), font=font)
 
-    try:
-        import qrcode  # type: ignore import-not-found
-
-        qr_img = qrcode.make(payload).convert("RGB").resize((300, 300))
-        img.paste(qr_img, (210, 140))
-    except ImportError:
-        # Fallback synthetic finder-pattern grid when qrcode package is absent.
-        x0, y0, size = 210, 140, 300
-        draw.rectangle([x0, y0, x0 + size, y0 + size], fill=(255, 255, 255), outline=(0, 0, 0), width=4)
-        for bx, by in [(x0 + 20, y0 + 20), (x0 + 210, y0 + 20), (x0 + 20, y0 + 210)]:
-            draw.rectangle([bx, by, bx + 70, by + 70], fill=(0, 0, 0))
-            draw.rectangle([bx + 15, by + 15, bx + 55, by + 55], fill=(255, 255, 255))
-            draw.rectangle([bx + 25, by + 25, bx + 45, by + 45], fill=(0, 0, 0))
-
-    draw.text((48, 480), "Contact fake-help@fakeupi or +91 90000 00002", fill=(60, 60, 60), font=font)
-    img.save(out_path, format="PNG")
-    return out_path
+def generate_fake_qr_screenshot(
+    out_path: Path,
+    *,
+    renderer: ChromiumRenderer | None = None,
+) -> Path:
+    """Render synthetic UPI refund QR screenshot with a real scannable fake QR payload."""
+    qr_uri = _qr_data_uri("upi://pay?pa=refund@fakeupi&pn=FakeRefund&am=4999&cu=INR")
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+{get_font_face_css()}
+body {{
+  margin: 0;
+  width: 540px;
+  height: 760px;
+  background: #eef2f7;
+  font-family: "Noto Sans", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}}
+.card {{
+  width: 440px;
+  background: #ffffff;
+  border-radius: 24px;
+  border: 2px solid #cbd5e1;
+  padding: 28px;
+  text-align: center;
+}}
+.title {{ font-size: 24px; font-weight: 700; color: #0f172a; }}
+.amount {{ font-size: 32px; font-weight: 700; color: #0f766e; margin: 10px 0 18px; }}
+.qr {{ width: 260px; height: 260px; border: 2px solid #e2e8f0; border-radius: 12px; }}
+.caption {{ margin-top: 18px; font-size: 18px; color: #1e293b; line-height: 1.45; }}
+.note {{ margin-top: 14px; font-size: 13px; color: #64748b; }}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="title">Instant Cashback Refund</div>
+    <div class="amount">Rs. 4,999</div>
+    <img class="qr" src="{qr_uri}" alt="Synthetic test QR" />
+    <div class="caption">
+      Scan this QR code and enter your UPI PIN to receive Rs. 4,999 refund now.
+    </div>
+    <div class="note">SYNTHETIC QR SAMPLE · FAKE DATA ONLY · ENFOLDAI</div>
+  </div>
+</body>
+</html>"""
+    target = Path(out_path)
+    if renderer is not None:
+        renderer.render_png(html, target, width=540, height=760)
+    else:
+        with ChromiumRenderer() as owned:
+            owned.render_png(html, target, width=540, height=760)
+    return target
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate synthetic scam screenshots for A4 testing.")
-    parser.add_argument("--out-dir", type=Path, default=Path("out/synthetic_inputs"))
-    args = parser.parse_args()
-
-    kyc_path = make_fake_kyc_screenshot(args.out_dir / "fake_kyc_sms.png")
-    qr_path = make_fake_qr_screenshot(args.out_dir / "fake_qr_refund.png")
-    print(f"Generated: {kyc_path}")
-    print(f"Generated: {qr_path}")
+    out_root = Path("samples")
+    with ChromiumRenderer() as renderer:
+        p3 = generate_fake_kyc_screenshot(
+            out_root / "03-fake-kyc-screenshot" / "input.png", renderer=renderer
+        )
+        p4 = generate_fake_qr_screenshot(
+            out_root / "04-upi-refund-qr" / "input.png", renderer=renderer
+        )
+    print(f"Generated {p3} and {p4}")
     return 0
 
 

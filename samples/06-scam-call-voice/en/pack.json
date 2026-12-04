@@ -1,0 +1,119 @@
+{
+  "lang": "en",
+  "script": "Latn",
+  "audience": "family",
+  "brand": "EnfoldAI",
+  "scam_type": "courier_customs",
+  "warning_sign_ids": [
+    "unexpected_seized_parcel",
+    "press_digit_ivr_escalation",
+    "immediate_fine_or_escrow"
+  ],
+  "carousel": [
+    {
+      "role": "hook",
+      "icon": "package",
+      "text": "Illegal parcel caught in your name? Stop. Verify first.",
+      "alt": "Package icon warning against fake seized parcel scam call.",
+      "sign_id": null
+    },
+    {
+      "role": "what_it_is",
+      "icon": "volume-2",
+      "text": "Fake courier calls scare people into paying fake fines.",
+      "alt": "Audio icon explaining fake customs parcel call scam.",
+      "sign_id": null
+    },
+    {
+      "role": "sign",
+      "icon": "package",
+      "text": "Sign 1: Claims a parcel you never sent.",
+      "alt": "Package icon flagging unexpected parcel seizure claim.",
+      "sign_id": "unexpected_seized_parcel"
+    },
+    {
+      "role": "sign",
+      "icon": "phone-call",
+      "text": "Sign 2: Automated IVR connects to fake officer.",
+      "alt": "Phone icon showing fake press-1 IVR escalation.",
+      "sign_id": "press_digit_ivr_escalation"
+    },
+    {
+      "role": "sign",
+      "icon": "indian-rupee",
+      "text": "Sign 3: Demands instant transfer for customs fee.",
+      "alt": "Rupee icon warning against fake customs fee transfer.",
+      "sign_id": "immediate_fine_or_escrow"
+    },
+    {
+      "role": "what_to_do",
+      "icon": "shield-check",
+      "text": "Hang up immediately. Never pay or share IDs.",
+      "alt": "Shield check advising to disconnect fake parcel calls.",
+      "sign_id": null
+    },
+    {
+      "role": "official_help",
+      "icon": "life-buoy",
+      "text": "Lost money? Call 1930 or cybercrime.gov.in. Report on Chakshu.",
+      "alt": "Help icon listing 1930, cybercrime.gov.in, and Chakshu sancharsaathi.gov.in.",
+      "sign_id": null
+    }
+  ],
+  "poster": {
+    "headline": "Fake Customs Parcel Call Alert",
+    "signs": [
+      {
+        "icon": "package",
+        "text": "Parcel never sent",
+        "sign_id": "unexpected_seized_parcel"
+      },
+      {
+        "icon": "phone-off",
+        "text": "Press key IVR call",
+        "sign_id": "press_digit_ivr_escalation"
+      },
+      {
+        "icon": "indian-rupee",
+        "text": "Instant clearance fee",
+        "sign_id": "immediate_fine_or_escrow"
+      }
+    ],
+    "action": "Never pay fake customs fees or share Aadhaar on call. Lost money? Call 1930 or cybercrime.gov.in. Report on Chakshu (sancharsaathi.gov.in).",
+    "alt": "Poster warning against fake courier customs parcel calls with 1930, cybercrime.gov.in, and Chakshu."
+  },
+  "reel": {
+    "scenes": [
+      {
+        "voiceover": "Illegal parcel call? Hang up!",
+        "caption": "Seized parcel call? Stop!",
+        "icon": "package",
+        "max_seconds": 2,
+        "sign_id": null
+      },
+      {
+        "voiceover": "Anyone can feel panicked when a recorded voice says customs.",
+        "caption": "Fake seized parcel claim",
+        "icon": "volume-2",
+        "max_seconds": 5,
+        "sign_id": "unexpected_seized_parcel"
+      },
+      {
+        "voiceover": "Pressing 1 connects to impostors demanding money for clearance.",
+        "caption": "Never pay clearance fees",
+        "icon": "indian-rupee",
+        "max_seconds": 5,
+        "sign_id": "immediate_fine_or_escrow"
+      },
+      {
+        "voiceover": "Disconnect immediately and check with family.",
+        "caption": "Hang up and report",
+        "icon": "shield-check",
+        "max_seconds": 5,
+        "sign_id": "press_digit_ivr_escalation"
+      }
+    ],
+    "cta": "Report fraud calls on Chakshu at sancharsaathi.gov.in. Lost money? Call 1930."
+  },
+  "share_text": "Warning: Fake courier & customs calls claim an illegal parcel in your name and demand clearance fees. Hang up and never share IDs! Report on Chakshu (sancharsaathi.gov.in) or call 1930 / cybercrime.gov.in. - EnfoldAI"
+}

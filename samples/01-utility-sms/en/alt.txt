@@ -1,0 +1,9 @@
+EnfoldAI (en) — Alt Text
+carousel/01.webp: Lightning alert icon warning about fake electricity cut SMS.
+carousel/02.webp: Warning message icon explaining fake utility bill scam.
+carousel/03.webp: Clock alert icon showing urgent tonight deadline trick.
+carousel/04.webp: Phone icon warning against calling personal mobile numbers.
+carousel/05.webp: Document warning icon for missing consumer meter details.
+carousel/06.webp: Shield check icon advising to verify in official app.
+carousel/07.webp: Help icon listing 1930, cybercrime.gov.in, and Chakshu sancharsaathi.gov.in.
+poster_phone.webp: Poster warning against fake electricity disconnection SMS with 1930, cybercrime.gov.in, and Chakshu.

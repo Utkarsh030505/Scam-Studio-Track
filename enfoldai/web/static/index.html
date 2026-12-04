@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>EnfoldAI Scam Studio</title>
+<style>
+:root{--bg:#12141c;--card:#1d2130;--line:#363d54;--ink:#fff;--muted:#d1d5db;--accent:#ffd000;--on-accent:#000;--safe:#45e0d0;--danger:#ff8a80;--danger-bg:#b8142c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding:14px;max-width:860px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 0 16px;border-bottom:2px solid var(--line);margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.bar{width:8px;height:26px;background:var(--accent);border-radius:2px}
+.pill{background:var(--accent);color:var(--on-accent);padding:3px 10px;border-radius:4px;font-size:13px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.tab,.chip,.btn{min-height:44px;border-radius:8px;border:1px solid var(--line);background:#151824;color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;padding:8px 10px}
+.tab.active,.chip.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+textarea,input[type=text],input[type=file]{width:100%;background:#12141c;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:15px;margin-bottom:10px}
+label.lbl{display:block;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.btn-primary{width:100%;background:var(--accent);color:var(--on-accent);border:none;font-size:16px;min-height:48px}
+.btn-safe{background:var(--safe);color:#000;border:none}
+.hidden{display:none}
+.status{margin-top:10px;font-size:14px;color:var(--accent);font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:800}
+.badge.pass{background:var(--safe);color:#000}.badge.fail{background:var(--danger-bg);color:#fff}
+.carousel-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0}
+.carousel-track img{width:260px;height:325px;object-fit:cover;border-radius:8px;border:1px solid var(--line);scroll-snap-align:start;flex-shrink:0}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+.poster-img{width:100%;max-width:300px;border-radius:6px;border:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.sample-btn{margin:4px 6px 4px 0;min-height:38px;font-size:13px}
+video{width:100%;max-width:320px;border-radius:10px;border:1px solid var(--line);margin-top:8px}
+details{margin-top:8px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="bar"></span><span>EnfoldAI Scam Studio</span></div>
+  <span class="pill">Safe · Offline-Ready</span>
+</header>
+
+<section class="card">
+  <div class="tabs" id="kindTabs">
+    <button type="button" class="tab active" data-kind="text">Text</button>
+    <button type="button" class="tab" data-kind="image">Screenshot</button>
+    <button type="button" class="tab" data-kind="article">Article/URL</button>
+    <button type="button" class="tab" data-kind="audio">Voice Note</button>
+  </div>
+
+  <div id="paneText">
+    <label class="lbl" for="inText">Paste suspicious SMS, WhatsApp, or job offer</label>
+    <textarea id="inText" rows="4" placeholder="Electricity power cut tonight. Call +91 90000 00001 immediately."></textarea>
+  </div>
+  <div id="paneImage" class="hidden">
+    <label class="lbl" for="inImage">Upload screenshot (auto-blurred; raw image deleted)</label>
+    <input id="inImage" type="file" accept="image/*" />
+  </div>
+  <div id="paneArticle" class="hidden">
+    <label class="lbl" for="inUrl">Official advisory URL or pasted article text</label>
+    <input id="inUrl" type="text" placeholder="https://cybercrime.gov.in" />
+    <textarea id="inArticleText" rows="3" placeholder="Or paste advisory / news summary text here..."></textarea>
+  </div>
+  <div id="paneAudio" class="hidden">
+    <label class="lbl" for="inAudio">Upload voice note (.wav, .mp3, .m4a)</label>
+    <input id="inAudio" type="file" accept="audio/*" />
+  </div>
+
+  <label class="lbl">Languages</label>
+  <div class="chips" id="langChips">
+    <button type="button" class="chip active" data-val="hi">हिन्दी</button>
+    <button type="button" class="chip active" data-val="en">English</button>
+    <button type="button" class="chip" data-val="ta">தமிழ்</button>
+  </div>
+
+  <label class="lbl">Audience</label>
+  <div class="chips" id="audChips">
+    <button type="button" class="chip active" data-val="family">Family Group</button>
+    <button type="button" class="chip" data-val="students_jobs">Students &amp; Jobs</button>
+    <button type="button" class="chip" data-val="shop_counter">Shop Counter</button>
+  </div>
+
+  <label class="lbl">Formats</label>
+  <div class="chips" id="fmtChips">
+    <button type="button" class="chip active" data-val="carousel">Carousel</button>
+    <button type="button" class="chip active" data-val="poster">Poster</button>
+    <button type="button" class="chip" data-val="reel">Reel (Video)</button>
+  </div>
+
+  <button type="button" class="btn btn-primary" id="genBtn">Generate Warning Pack</button>
+  <div id="statusMsg" class="status"></div>
+</section>
+
+<section id="resultsSec" class="card hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+    <h2 id="resTitle" style="font-size:18px">Generated Pack</h2>
+    <span id="resBadge" class="badge pass">PASS</span>
+  </div>
+  <div id="blurredCard" class="hidden" style="margin-bottom:12px">
+    <label class="lbl">Blurred Safe Preview (raw upload deleted)</label>
+    <img id="blurredImg" class="poster-img" alt="Blurred uploaded screenshot preview" />
+  </div>
+  <div class="chips" id="resLangTabs"></div>
+  <div id="langBody"></div>
+</section>
+
+<section class="card">
+  <label class="lbl">Pre-generated Samples Gallery</label>
+  <div id="samplesList" style="font-size:14px;color:var(--muted)">Loading samples...</div>
+</section>
+
+<script>
+let curKind = 'text', curAud = 'family', curJob = null, curData = null, curLang = null;
+const qs = s => document.querySelector(s), qsa = s => Array.from(document.querySelectorAll(s));
+qsa('#kindTabs .tab').forEach(b => b.onclick = () => {
+  qsa('#kindTabs .tab').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); curKind = b.dataset.kind;
+  ['Text','Image','Article','Audio'].forEach(p => qs('#pane'+p).classList.toggle('hidden', p.toLowerCase() !== curKind));
+});
+qsa('#langChips .chip, #fmtChips .chip').forEach(c => c.onclick = () => {
+  c.classList.toggle('active');
+  if (!c.parentElement.querySelector('.active')) c.classList.add('active');
+});
+qsa('#audChips .chip').forEach(c => c.onclick = () => {
+  qsa('#audChips .chip').forEach(x => x.classList.remove('active'));
+  c.classList.add('active'); curAud = c.dataset.val;
+});
+
+async function sharePack(langPack) {
+  const txt = langPack.share_text || '';
+  if (navigator.share && langPack.carousel && langPack.carousel.length) {
+    try {
+      const files = [];
+      for (let i = 0; i < Math.min(langPack.carousel.length, 4); i++) {
+        const resp = await fetch(langPack.carousel[i]);
+        const blob = await resp.blob();
+        files.push(new File([blob], `enfoldai_slide_${i+1}.webp`, { type: 'image/webp' }));
+      }
+      if (!navigator.canShare || navigator.canShare({ files })) {
+        await navigator.share({ title: 'EnfoldAI Scam Alert', text: txt, files });
+        return;
+      }
+    } catch (e) { console.log('Web Share fallback', e); }
+  }
+  const wa = langPack.wa_me_url || ('https://wa.me/?text=' + encodeURIComponent(txt));
+  window.open(wa, '_blank', 'noopener');
+}
+
+function renderLangView(lang) {
+  curLang = lang;
+  const d = curData.languages[lang];
+  const badge = qs('#resBadge');
+  badge.textContent = d.passed ? 'GUARDRAILS PASS' : 'GUARDRAILS FAIL';
+  badge.className = 'badge ' + (d.passed ? 'pass' : 'fail');
+  qsa('#resLangTabs .chip').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+
+  const slides = (d.carousel || []).map((u,i) => `<img src="${u}" alt="Slide ${i+1}" loading="lazy" />`).join('');
+  let reelHtml = '';
+  if (d.reel_mp4) {
+    reelHtml = `<div><label class="lbl">9:16 Awareness Reel</label><video controls playsinline src="${d.reel_mp4}"></video></div>`;
+  } else if (curData.reel_status === 'pending' || curData.reel_status === 'running') {
+    reelHtml = `<div class="status">Rendering 9:16 reel in background...</div>`;
+  } else if (curData.reel_status === 'error') {
+    reelHtml = `<div style="color:var(--danger)">Reel failed: ${curData.reel_error || 'unknown'}</div>`;
+  }
+
+  const checksList = (d.checks || []).map(c => `<li><strong>${c.id}</strong>: ${c.status} — ${c.detail}</li>`).join('');
+  qs('#langBody').innerHTML = `
+    <label class="lbl">Swipeable Carousel (${(d.carousel||[]).length} slides)</label>
+    <div class="carousel-track">${slides}</div>
+    <div class="grid-2">
+      ${d.poster_phone ? `<div><label class="lbl">Poster (Phone WebP)</label><img class="poster-img" src="${d.poster_phone}" alt="Poster"/></div>` : ''}
+      ${d.poster_bw ? `<div><label class="lbl">B/W Print Proof</label><img class="poster-img" src="${d.poster_bw}" alt="B/W proof"/></div>` : ''}
+    </div>
+    ${reelHtml}
+    <div class="actions">
+      <button type="button" class="btn btn-safe" id="oneTapShareBtn">One-Tap Share (WhatsApp)</button>
+      ${d.carousel_pdf ? `<a class="btn" href="${d.carousel_pdf}" download>Carousel PDF</a>` : ''}
+      ${d.poster_a4 ? `<a class="btn" href="${d.poster_a4}" download>A4 Poster PDF</a>` : ''}
+      ${d.zip_share ? `<a class="btn" href="${d.zip_share}" download>Download Share ZIP</a>` : ''}
+      ${d.report_json ? `<a class="btn" href="${d.report_json}" target="_blank">report.json</a>` : ''}
+    </div>
+    <details><summary>Audit Report Checks (${(d.checks||[]).length})</summary><ul>${checksList}</ul></details>
+  `;
+  qs('#oneTapShareBtn').onclick = () => sharePack(d);
+}
+
+function showResult(data) {
+  curData = data;
+  qs('#resultsSec').classList.remove('hidden');
+  qs('#resTitle').textContent = data.scam_type ? `Result: ${data.scam_type}` : `Sample: ${data.id}`;
+  const bCard = qs('#blurredCard');
+  if (data.preview_blurred) { qs('#blurredImg').src = data.preview_blurred; bCard.classList.remove('hidden'); }
+  else { bCard.classList.add('hidden'); }
+
+  const langs = Object.keys(data.languages || {});
+  qs('#resLangTabs').innerHTML = langs.map(l => `<button type="button" class="chip" data-lang="${l}">${l.toUpperCase()}</button>`).join('');
+  qsa('#resLangTabs .chip').forEach(b => b.onclick = () => renderLangView(b.dataset.lang));
+  if (langs.length) renderLangView(langs.includes(curLang) ? curLang : langs[0]);
+}
+
+async function pollReel(jobId) {
+  for (let i = 0; i < 60; i++) {
+    await new Promise(r => setTimeout(r, 2500));
+    const res = await fetch(`/api/jobs/${jobId}`);
+    if (!res.ok) break;
+    const j = await res.json();
+    if (curJob === jobId) showResult(j);
+    if (j.reel_status === 'done' || j.reel_status === 'error') break;
+  }
+}
+
+qs('#genBtn').onclick = async () => {
+  const fd = new FormData();
+  const langs = qsa('#langChips .chip.active').map(x => x.dataset.val).join(',');
+  const fmts = qsa('#fmtChips .chip.active').map(x => x.dataset.val).join(',');
+  fd.append('kind', curKind); fd.append('langs', langs); fd.append('audience', curAud); fd.append('formats', fmts);
+  if (curKind === 'text') fd.append('text', qs('#inText').value);
+  else if (curKind === 'article') { fd.append('url', qs('#inUrl').value); fd.append('text', qs('#inArticleText').value); }
+  else if (curKind === 'image' && qs('#inImage').files[0]) fd.append('file', qs('#inImage').files[0]);
+  else if (curKind === 'audio' && qs('#inAudio').files[0]) fd.append('file', qs('#inAudio').files[0]);
+
+  qs('#statusMsg').textContent = 'Generating carousel and poster...';
+  qs('#genBtn').disabled = true;
+  try {
+    const resp = await fetch('/api/generate', { method: 'POST', body: fd });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.detail || 'Generation failed');
+    curJob = data.job_id;
+    showResult(data);
+    qs('#statusMsg').textContent = `Ready in ${data.timings_ms.total} ms.`;
+    if (data.reel_status === 'pending' || data.reel_status === 'running') pollReel(data.job_id);
+  } catch (err) {
+    qs('#statusMsg').textContent = 'Error: ' + err.message;
+  } finally {
+    qs('#genBtn').disabled = false;
+  }
+};
+
+(async () => {
+  try {
+    const r = await fetch('/api/samples');
+    const data = await r.json();
+    const el = qs('#samplesList');
+    if (!data.samples.length) { el.textContent = 'Run `make samples` to populate the 6 built-in samples.'; return; }
+    el.innerHTML = '';
+    data.samples.forEach(s => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn sample-btn'; b.textContent = s.id;
+      b.onclick = () => { curJob = null; showResult(s); };
+      el.appendChild(b);
+    });
+  } catch { qs('#samplesList').textContent = 'Samples unavailable.'; }
+})();
+</script>
+</body>
+</html>

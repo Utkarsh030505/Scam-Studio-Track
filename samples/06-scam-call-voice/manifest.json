@@ -1,0 +1,20 @@
+{
+  "kind": "audio",
+  "langs": [
+    "en",
+    "hi"
+  ],
+  "audience": "family",
+  "formats": [
+    "carousel",
+    "poster"
+  ],
+  "scam_type": "courier_customs",
+  "confidence": 0.94,
+  "timings_ms": {
+    "brain_and_safety": 206,
+    "render_and_package": 21201,
+    "total": 21409
+  },
+  "passed": true
+}

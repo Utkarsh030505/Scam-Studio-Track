@@ -89,6 +89,32 @@ def _build_writer_prompt(
     return system_instruction, "\n\n".join(prompt_parts)
 
 
+def _parse_json_payload(raw_text: str) -> dict:
+    cleaned = raw_text.strip()
+    if cleaned.startswith("```"):
+        lines = cleaned.splitlines()
+        if lines[0].startswith("```"):
+            lines = lines[1:]
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
+        cleaned = "\n".join(lines).strip()
+    return json.loads(cleaned)
+
+
+def _clamp_share_text(text: str, limit: int = 300) -> str:
+    stripped = " ".join(text.split())
+    if len(stripped) <= limit:
+        return stripped
+    # Prefer keeping "- EnfoldAI" suffix if present while fitting <= 300 chars.
+    suffix = " - EnfoldAI"
+    has_brand = "enfoldai" in stripped.lower()
+    budget = limit - (len(suffix) if has_brand else 0)
+    cut = stripped[:budget].rsplit(" ", 1)[0].rstrip(" ,;:")
+    if not cut:
+        cut = stripped[:budget]
+    return f"{cut}{suffix}" if has_brand and "enfoldai" not in cut.lower() else cut[:limit]
+
+
 def write_content_pack(
     brief: ScamBrief,
     *,
@@ -106,25 +132,33 @@ def write_content_pack(
         retry_feedback=retry_feedback,
     )
 
-    pack = llm_client.generate_structured(
+    raw_text = llm_client.generate_text(
         task="writer",
         prompt=prompt,
-        schema_model=ContentPack,
         system_instruction=system_instruction,
+        response_schema=ContentPack.model_json_schema(),
     )
+    data = _parse_json_payload(raw_text)
 
     brief_sign_ids = [s.id for s in brief.warning_signs]
-    normalized = pack.model_copy(
-        update={
-            "lang": lang,
-            "script": lang_cfg["script"],
-            "audience": audience,
-            "brand": "EnfoldAI",
-            "scam_type": brief.scam_type,
-            "warning_sign_ids": brief_sign_ids,
-        }
-    )
-    scrubbed_pack, _ = scrub_content_pack(normalized)
+    data["lang"] = lang
+    data["script"] = lang_cfg["script"]
+    data["audience"] = audience
+    data["brand"] = "EnfoldAI"
+    data["scam_type"] = brief.scam_type
+    data["warning_sign_ids"] = brief_sign_ids
+    if isinstance(data.get("share_text"), str):
+        data["share_text"] = _clamp_share_text(data["share_text"], 300)
+    if isinstance(data.get("poster"), dict) and isinstance(data["poster"].get("signs"), list):
+        data["poster"]["signs"] = data["poster"]["signs"][:3]
+    if isinstance(data.get("reel"), dict) and isinstance(data["reel"].get("scenes"), list):
+        data["reel"]["scenes"] = data["reel"]["scenes"][:8]
+    if isinstance(data.get("carousel"), list) and len(data["carousel"]) > 8:
+        slides = data["carousel"]
+        data["carousel"] = slides[:7] + [slides[-1]]
+
+    pack = ContentPack.model_validate(data)
+    scrubbed_pack, _ = scrub_content_pack(pack)
     return scrubbed_pack
 
 

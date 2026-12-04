@@ -1,0 +1,5 @@
+{
+  "task": "vision",
+  "model": "gemini-3.5-flash-lite",
+  "text": "{\"ocr_text\": \"Instant Cashback Refund Rs. 4,999. Scan this QR code and enter your UPI PIN to receive Rs. 4,999 refund now.\", \"visual_description\": \"Synthetic payment card showing a blurred refund QR prompt.\", \"channel_hint\": \"qr\"}"
+}

@@ -1,0 +1,22 @@
+{
+  "kind": "image",
+  "langs": [
+    "en",
+    "hi",
+    "ta"
+  ],
+  "audience": "family",
+  "formats": [
+    "carousel",
+    "poster",
+    "reel"
+  ],
+  "scam_type": "refund_qr",
+  "confidence": 0.97,
+  "timings_ms": {
+    "brain_and_safety": 744,
+    "render_and_package": 47041,
+    "total": 47788
+  },
+  "passed": true
+}
