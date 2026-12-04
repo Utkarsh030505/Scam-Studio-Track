@@ -3,129 +3,1025 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>EnfoldAI Scam Studio</title>
+<meta name="color-scheme" content="light dark" />
+<script>
+try{var s=localStorage.getItem('color-scheme');if(s==='light'||s==='dark')document.querySelector('meta[name="color-scheme"]').content=s;}catch(e){}
+</script>
+<title>EnfoldAI Scam Studio — Multilingual Scam Awareness Generator</title>
 <style>
-:root{--bg:#12141c;--card:#1d2130;--line:#363d54;--ink:#fff;--muted:#d1d5db;--accent:#ffd000;--on-accent:#000;--safe:#45e0d0;--danger:#ff8a80;--danger-bg:#b8142c}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding:14px;max-width:860px;margin:0 auto}
-header{display:flex;align-items:center;justify-content:space-between;padding:12px 0 16px;border-bottom:2px solid var(--line);margin-bottom:16px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
-.bar{width:8px;height:26px;background:var(--accent);border-radius:2px}
-.pill{background:var(--accent);color:var(--on-accent);padding:3px 10px;border-radius:4px;font-size:13px;font-weight:700}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
-.tab,.chip,.btn{min-height:44px;border-radius:8px;border:1px solid var(--line);background:#151824;color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;padding:8px 10px}
-.tab.active,.chip.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
-textarea,input[type=text],input[type=file]{width:100%;background:#12141c;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:15px;margin-bottom:10px}
-label.lbl{display:block;font-size:13px;color:var(--muted);font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
-.btn-primary{width:100%;background:var(--accent);color:var(--on-accent);border:none;font-size:16px;min-height:48px}
-.btn-safe{background:var(--safe);color:#000;border:none}
-.hidden{display:none}
-.status{margin-top:10px;font-size:14px;color:var(--accent);font-weight:600}
-.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:800}
-.badge.pass{background:var(--safe);color:#000}.badge.fail{background:var(--danger-bg);color:#fff}
-.carousel-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0}
-.carousel-track img{width:260px;height:325px;object-fit:cover;border-radius:8px;border:1px solid var(--line);scroll-snap-align:start;flex-shrink:0}
-.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
-.poster-img{width:100%;max-width:300px;border-radius:6px;border:1px solid var(--line)}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-.sample-btn{margin:4px 6px 4px 0;min-height:38px;font-size:13px}
-video{width:100%;max-width:320px;border-radius:10px;border:1px solid var(--line);margin-top:8px}
-details{margin-top:8px;font-size:13px;color:var(--muted)}
+:root {
+  color-scheme: light dark;
+  interpolate-size: allow-keywords;
+
+  --bg-light: #f4f6fb;
+  --bg-dark: #0b0d13;
+  --surface-light: #ffffff;
+  --surface-dark: #151923;
+  --surface-alt-light: #ebeff6;
+  --surface-alt-dark: #1f2535;
+  --ink-light: #10131a;
+  --ink-dark: #f8fafc;
+  --muted-light: #475065;
+  --muted-dark: #c5cde0;
+  --line-light: #d5dce9;
+  --line-dark: #2b3348;
+  --ctrl-line-light: #76839c;
+  --ctrl-line-dark: #63708c;
+  --accent: #ffd000;
+  --accent-hover: #ecc000;
+  --accent-ink: #0a0b10;
+  --accent-fg-light: #734d00;
+  --accent-fg-dark: #ffd000;
+  --safe-bg-light: #0a6b62;
+  --safe-bg-dark: #45e0d0;
+  --safe-ink-light: #ffffff;
+  --safe-ink-dark: #071413;
+  --danger-bg-light: #b8142c;
+  --danger-bg-dark: #d1223d;
+  --danger-ink: #ffffff;
+  --danger-fg-light: #a10e24;
+  --danger-fg-dark: #ff948b;
+  --scroll-track-light: #e5eaf3;
+  --scroll-track-dark: #151923;
+  --scroll-thumb-light: #6a748b;
+  --scroll-thumb-dark: #68738d;
+
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-alt: var(--surface-alt-light);
+  --ink: var(--ink-light);
+  --muted: var(--muted-light);
+  --line: var(--line-light);
+  --ctrl-line: var(--ctrl-line-light);
+  --accent-fg: var(--accent-fg-light);
+  --safe-bg: var(--safe-bg-light);
+  --safe-ink: var(--safe-ink-light);
+  --danger-bg: var(--danger-bg-light);
+  --danger-fg: var(--danger-fg-light);
+  --shadow-sm: 0 1px 2px rgba(16, 19, 26, 0.05), 0 4px 12px rgba(16, 19, 26, 0.04);
+  --shadow-md: 0 10px 28px rgba(16, 19, 26, 0.08);
+  --scroll-track: var(--scroll-track-light);
+  --scroll-thumb: var(--scroll-thumb-light);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+  --bg: var(--bg-dark);
+  --surface: var(--surface-dark);
+  --surface-alt: var(--surface-alt-dark);
+  --ink: var(--ink-dark);
+  --muted: var(--muted-dark);
+  --line: var(--line-dark);
+  --ctrl-line: var(--ctrl-line-dark);
+  --accent-fg: var(--accent-fg-dark);
+  --safe-bg: var(--safe-bg-dark);
+  --safe-ink: var(--safe-ink-dark);
+  --danger-bg: var(--danger-bg-dark);
+  --danger-fg: var(--danger-fg-dark);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --scroll-track: var(--scroll-track-dark);
+  --scroll-thumb: var(--scroll-thumb-dark);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-alt: var(--surface-alt-dark);
+    --ink: var(--ink-dark);
+    --muted: var(--muted-dark);
+    --line: var(--line-dark);
+    --ctrl-line: var(--ctrl-line-dark);
+    --accent-fg: var(--accent-fg-dark);
+    --safe-bg: var(--safe-bg-dark);
+    --safe-ink: var(--safe-ink-dark);
+    --danger-bg: var(--danger-bg-dark);
+    --danger-fg: var(--danger-fg-dark);
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.28);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.42);
+    --scroll-track: var(--scroll-track-dark);
+    --scroll-thumb: var(--scroll-thumb-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --line: light-dark(var(--line-light), var(--line-dark));
+    --ctrl-line: light-dark(var(--ctrl-line-light), var(--ctrl-line-dark));
+    --accent-fg: light-dark(var(--accent-fg-light), var(--accent-fg-dark));
+    --safe-bg: light-dark(var(--safe-bg-light), var(--safe-bg-dark));
+    --safe-ink: light-dark(var(--safe-ink-light), var(--safe-ink-dark));
+    --danger-bg: light-dark(var(--danger-bg-light), var(--danger-bg-dark));
+    --danger-fg: light-dark(var(--danger-fg-light), var(--danger-fg-dark));
+    --scroll-track: light-dark(var(--scroll-track-light), var(--scroll-track-dark));
+    --scroll-thumb: light-dark(var(--scroll-thumb-light), var(--scroll-thumb-dark));
+    accent-color: light-dark(#734d00, #ffd000);
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  .carousel-track::-webkit-scrollbar { height: 10px; }
+  .carousel-track::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 99px; }
+  .carousel-track::-webkit-scrollbar-track { background: var(--scroll-track); }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  min-height: 100dvh;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.skip-link:not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.skip-link:focus-visible {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 14px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 800;
+  border-radius: 8px;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.topbar::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: var(--accent);
+}
+
+.topbar-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  border: 1px solid var(--ctrl-line);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--safe-bg);
+  transform: rotate(45deg);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ctrl-line);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.theme-toggle:hover { border-color: var(--ink); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Declarative CSS-driven label/icon switching for two-state theme toggle */
+.theme-toggle .when-dark { display: none; }
+.theme-toggle .when-light { display: inline-flex; align-items: center; gap: 6px; }
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .when-dark {
+  display: inline-flex; align-items: center; gap: 6px;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle .when-light {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .when-dark {
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle .when-light {
+    display: none;
+  }
+}
+
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+.hero {
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.hero p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 68ch;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero, .card {
+    animation: riseIn 0.42s var(--ease-out) backwards;
+  }
+  #samplesCard { animation-delay: 0.08s; }
+}
+
+@keyframes riseIn {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+.tablist {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+  padding-bottom: 2px;
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: transparent;
+  border: none;
+  border-radius: 8px 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.tab:hover {
+  color: var(--ink);
+  background: var(--surface-alt);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--ink);
+}
+
+.tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 8px -2px 8px;
+  border-block-end: 3px solid var(--accent-fg);
+  border-radius: 3px;
+}
+
+.pane-wrap {
+  transition: opacity 0.24s var(--ease-out), translate 0.24s var(--ease-out);
+}
+
+@starting-style {
+  .pane-wrap:not([hidden]) {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+.field-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+label.lbl, .lbl {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.quick-fill {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.mini-btn {
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--ctrl-line);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.mini-btn:hover { border-color: var(--ink); }
+
+textarea, input[type="text"], input[type="file"] {
+  width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1.5px solid var(--ctrl-line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-family: inherit;
+  margin-bottom: 12px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+textarea:focus, input[type="text"]:focus {
+  border-color: var(--ink);
+}
+
+input[type="file"]::file-selector-button {
+  min-height: 36px;
+  padding: 6px 12px;
+  margin-right: 12px;
+  border-radius: 7px;
+  border: 1px solid var(--ctrl-line);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 6px 0 14px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip, .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--ctrl-line);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s var(--ease-out);
+}
+
+.chip:hover, .btn:hover { border-color: var(--ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip:active, .btn:active { transform: scale(0.975); }
+}
+
+.chip.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+
+.chip .check-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  border: 2px solid currentColor;
+}
+.chip.active .check-dot {
+  background: currentColor;
+}
+
+.btn-primary {
+  width: 100%;
+  min-height: 50px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1.5px solid var(--accent-ink);
+  font-size: 16px;
+  font-weight: 800;
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+.btn-primary:disabled { opacity: 0.72; cursor: wait; }
+
+.btn-safe {
+  background: var(--safe-bg);
+  color: var(--safe-ink);
+  border-color: var(--safe-bg);
+}
+
+.progress-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 40%;
+  border-radius: 999px;
+  background: var(--accent-fg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .progress-bar {
+    animation: slideBar 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes slideBar {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(260%); }
+}
+
+.status {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent-fg);
+}
+.status.is-error { color: var(--danger-fg); }
+
+.results-card {
+  display: block;
+  opacity: 1;
+  translate: 0 0;
+  transition: display 0.25s, opacity 0.28s var(--ease-out), translate 0.28s var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+@starting-style {
+  .results-card {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+.results-card.hidden, .hidden { display: none !important; }
+
+.res-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+
+.res-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.badge.pass { background: var(--safe-bg); color: var(--safe-ink); }
+.badge.fail { background: var(--danger-bg); color: var(--danger-ink); }
+
+.carousel-shell {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.carousel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 6px 2px 12px;
+}
+
+.slide-card {
+  flex: 0 0 auto;
+  width: 248px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  scroll-snap-align: start;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slide-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.slide-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.poster-frame {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.poster-img {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+video {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  margin-top: 6px;
+  background: #000;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+details {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+
+details summary {
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+details summary::after {
+  content: "+";
+  font-size: 18px;
+  line-height: 1;
+}
+
+details[open] summary::after { content: "−"; }
+
+.checks-list {
+  margin-top: 10px;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--muted);
+  display: grid;
+  gap: 6px;
+}
+
+.check-tag {
+  display: inline-block;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-right: 6px;
+}
+.check-tag.pass { background: var(--safe-bg); color: var(--safe-ink); }
+.check-tag.fail { background: var(--danger-bg); color: var(--danger-ink); }
+
+.sample-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.sample-btn {
+  justify-content: flex-start;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+footer {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 16px 28px;
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+:where(a, button, input, textarea, summary):focus-visible {
+  outline: 3px solid var(--accent-fg);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .tab[aria-selected="true"]::after { border-block-end-color: Highlight; }
+  .chip.active { outline: 2px solid Highlight; }
+  .pill, .card, .btn { border-color: ButtonBorder; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pane-wrap, .results-card, .slide-card, .chip, .btn {
+    transition-duration: 0.01ms;
+    translate: none;
+    transform: none;
+  }
+}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand"><span class="bar"></span><span>EnfoldAI Scam Studio</span></div>
-  <span class="pill">Safe · Offline-Ready</span>
+<a href="#mainContent" class="skip-link">Skip to workspace</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">EnfoldAI Scam Studio</div>
+        <div class="brand-sub">Multilingual Scam-Awareness Generator</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <span class="pill"><span class="pill-dot" aria-hidden="true"></span>Safety Guardrails Active</span>
+      <button type="button" class="theme-toggle" id="themeToggle">
+        <span class="when-light">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span>Dark</span>
+          <span class="visually-hidden">Switch to dark theme</span>
+        </span>
+        <span class="when-dark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span>Light</span>
+          <span class="visually-hidden">Switch to light theme</span>
+        </span>
+      </button>
+    </div>
+  </div>
 </header>
 
-<section class="card">
-  <div class="tabs" id="kindTabs">
-    <button type="button" class="tab active" data-kind="text">Text</button>
-    <button type="button" class="tab" data-kind="image">Screenshot</button>
-    <button type="button" class="tab" data-kind="article">Article/URL</button>
-    <button type="button" class="tab" data-kind="audio">Voice Note</button>
-  </div>
+<main id="mainContent" tabindex="-1">
+  <section class="hero">
+    <h1>Turn suspicious scams into share-ready safety packs</h1>
+    <p>Paste an SMS, upload a blurred screenshot, inspect a cyber advisory, or attach a voice note. Generates verified Hindi, English, and Tamil carousels, A4 print posters, and reels grounded in official helplines (1930, cybercrime.gov.in, Chakshu).</p>
+  </section>
 
-  <div id="paneText">
-    <label class="lbl" for="inText">Paste suspicious SMS, WhatsApp, or job offer</label>
-    <textarea id="inText" rows="4" placeholder="Electricity power cut tonight. Call +91 90000 00001 immediately."></textarea>
-  </div>
-  <div id="paneImage" class="hidden">
-    <label class="lbl" for="inImage">Upload screenshot (auto-blurred; raw image deleted)</label>
-    <input id="inImage" type="file" accept="image/*" />
-  </div>
-  <div id="paneArticle" class="hidden">
-    <label class="lbl" for="inUrl">Official advisory URL or pasted article text</label>
-    <input id="inUrl" type="text" placeholder="https://cybercrime.gov.in" />
-    <textarea id="inArticleText" rows="3" placeholder="Or paste advisory / news summary text here..."></textarea>
-  </div>
-  <div id="paneAudio" class="hidden">
-    <label class="lbl" for="inAudio">Upload voice note (.wav, .mp3, .m4a)</label>
-    <input id="inAudio" type="file" accept="audio/*" />
-  </div>
+  <section class="card" aria-labelledby="composerHeading">
+    <h2 id="composerHeading" class="visually-hidden">Generate warning pack</h2>
 
-  <label class="lbl">Languages</label>
-  <div class="chips" id="langChips">
-    <button type="button" class="chip active" data-val="hi">हिन्दी</button>
-    <button type="button" class="chip active" data-val="en">English</button>
-    <button type="button" class="chip" data-val="ta">தமிழ்</button>
-  </div>
+    <div class="tablist" id="kindTabs" role="tablist" aria-label="Input source type">
+      <button type="button" class="tab" id="tab-text" role="tab" aria-selected="true" data-kind="text">Text / SMS</button>
+      <button type="button" class="tab" id="tab-image" role="tab" aria-selected="false" data-kind="image">Screenshot</button>
+      <button type="button" class="tab" id="tab-article" role="tab" aria-selected="false" data-kind="article">Article / URL</button>
+      <button type="button" class="tab" id="tab-audio" role="tab" aria-selected="false" data-kind="audio">Voice Note</button>
+    </div>
 
-  <label class="lbl">Audience</label>
-  <div class="chips" id="audChips">
-    <button type="button" class="chip active" data-val="family">Family Group</button>
-    <button type="button" class="chip" data-val="students_jobs">Students &amp; Jobs</button>
-    <button type="button" class="chip" data-val="shop_counter">Shop Counter</button>
-  </div>
+    <div id="paneText" class="pane-wrap" role="tabpanel" aria-labelledby="tab-text">
+      <div class="field-head">
+        <label class="lbl" for="inText">Suspicious SMS, WhatsApp forward, or job offer</label>
+        <div class="quick-fill">
+          <button type="button" class="mini-btn" data-sample="BESCOM ALERT: Electricity disconnection tonight 9:30 PM. Call officer +91 90000 00001 immediately.">Sample: Power Cut</button>
+          <button type="button" class="mini-btn" data-sample="Earn Rs 5000 daily liking YouTube videos on Telegram! Pay Rs 1000 starter deposit to unlock VIP payout.">Sample: Task Job</button>
+        </div>
+      </div>
+      <textarea id="inText" rows="4" aria-describedby="textPrivacyHint" placeholder="Paste fake SMS or WhatsApp text here..."></textarea>
+      <div id="textPrivacyHint" style="font-size:12px;color:var(--muted);margin:-6px 0 12px;">Phone numbers, UPI IDs, and links are automatically masked and defanged before generation.</div>
+    </div>
 
-  <label class="lbl">Formats</label>
-  <div class="chips" id="fmtChips">
-    <button type="button" class="chip active" data-val="carousel">Carousel</button>
-    <button type="button" class="chip active" data-val="poster">Poster</button>
-    <button type="button" class="chip" data-val="reel">Reel (Video)</button>
-  </div>
+    <div id="paneImage" class="pane-wrap" role="tabpanel" aria-labelledby="tab-image" hidden>
+      <label class="lbl" for="inImage">Upload screenshot (.png, .jpg, .webp — faces &amp; QR auto-blurred; raw upload deleted)</label>
+      <input id="inImage" type="file" accept="image/*" />
+    </div>
 
-  <button type="button" class="btn btn-primary" id="genBtn">Generate Warning Pack</button>
-  <div id="statusMsg" class="status"></div>
-</section>
+    <div id="paneArticle" class="pane-wrap" role="tabpanel" aria-labelledby="tab-article" hidden>
+      <label class="lbl" for="inUrl">Official advisory URL</label>
+      <input id="inUrl" type="text" placeholder="https://cybercrime.gov.in" />
+      <label class="lbl" for="inArticleText">Or paste advisory / news summary text</label>
+      <textarea id="inArticleText" rows="3" placeholder="Paste advisory details here..."></textarea>
+    </div>
 
-<section id="resultsSec" class="card hidden">
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-    <h2 id="resTitle" style="font-size:18px">Generated Pack</h2>
-    <span id="resBadge" class="badge pass">PASS</span>
-  </div>
-  <div id="blurredCard" class="hidden" style="margin-bottom:12px">
-    <label class="lbl">Blurred Safe Preview (raw upload deleted)</label>
-    <img id="blurredImg" class="poster-img" alt="Blurred uploaded screenshot preview" />
-  </div>
-  <div class="chips" id="resLangTabs"></div>
-  <div id="langBody"></div>
-</section>
+    <div id="paneAudio" class="pane-wrap" role="tabpanel" aria-labelledby="tab-audio" hidden>
+      <label class="lbl" for="inAudio">Upload scam voice note (.wav, .mp3, .m4a — transcribed &amp; deleted)</label>
+      <input id="inAudio" type="file" accept="audio/*" />
+    </div>
 
-<section class="card">
-  <label class="lbl">Pre-generated Samples Gallery</label>
-  <div id="samplesList" style="font-size:14px;color:var(--muted)">Loading samples...</div>
-</section>
+    <div class="controls-grid">
+      <div>
+        <span class="lbl" id="lblLang">Languages</span>
+        <div class="chips" id="langChips" role="group" aria-labelledby="lblLang">
+          <button type="button" class="chip active" aria-pressed="true" data-val="hi"><span class="check-dot" aria-hidden="true"></span>हिन्दी</button>
+          <button type="button" class="chip active" aria-pressed="true" data-val="en"><span class="check-dot" aria-hidden="true"></span>English</button>
+          <button type="button" class="chip" aria-pressed="false" data-val="ta"><span class="check-dot" aria-hidden="true"></span>தமிழ்</button>
+        </div>
+      </div>
+
+      <div>
+        <span class="lbl" id="lblAud">Audience</span>
+        <div class="chips" id="audChips" role="radiogroup" aria-labelledby="lblAud">
+          <button type="button" class="chip active" role="radio" aria-checked="true" data-val="family">Family Group</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-val="students_jobs">Students &amp; Jobs</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-val="shop_counter">Shop Counter</button>
+        </div>
+      </div>
+
+      <div>
+        <span class="lbl" id="lblFmt">Output Formats</span>
+        <div class="chips" id="fmtChips" role="group" aria-labelledby="lblFmt">
+          <button type="button" class="chip active" aria-pressed="true" data-val="carousel"><span class="check-dot" aria-hidden="true"></span>Carousel</button>
+          <button type="button" class="chip active" aria-pressed="true" data-val="poster"><span class="check-dot" aria-hidden="true"></span>Poster</button>
+          <button type="button" class="chip" aria-pressed="false" data-val="reel"><span class="check-dot" aria-hidden="true"></span>Reel (Video)</button>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-primary" id="genBtn">Generate Warning Pack</button>
+    <div id="genProgress" class="progress-track hidden" role="progressbar" aria-label="Generating safety pack">
+      <div class="progress-bar"></div>
+    </div>
+    <div id="statusMsg" class="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <section id="resultsSec" class="card results-card hidden" aria-live="polite">
+    <div class="res-head">
+      <div>
+        <h2 id="resTitle" style="font-size:20px;font-weight:800;">Generated Pack</h2>
+        <div id="resSub" style="font-size:13px;color:var(--muted);"></div>
+      </div>
+      <div class="res-meta">
+        <span id="resBadge" class="badge pass">GUARDRAILS PASS</span>
+      </div>
+    </div>
+
+    <div id="blurredCard" class="hidden" style="margin-bottom:16px">
+      <span class="lbl">Blurred Safe Preview (raw upload deleted)</span>
+      <img id="blurredImg" class="poster-img" alt="Blurred uploaded screenshot preview" />
+    </div>
+
+    <div class="tablist" id="resLangTabs" role="tablist" aria-label="Generated languages" style="margin-bottom:14px;"></div>
+    <div id="langBody"></div>
+  </section>
+
+  <section class="card" id="samplesCard" aria-labelledby="samplesHeading">
+    <div class="field-head">
+      <h2 id="samplesHeading" class="lbl" style="margin-bottom:0;">Pre-Generated Offline Samples Gallery</h2>
+      <span style="font-size:12px;color:var(--muted);">Instant preview · Works without API quota</span>
+    </div>
+    <div id="samplesList" class="sample-grid" style="margin-top:10px;font-size:14px;color:var(--muted);">Loading samples...</div>
+  </section>
+</main>
+
+<footer>
+  <span><strong>EnfoldAI Scam Studio</strong> · P0/P1 Verified Awareness Outputs</span>
+  <span>Official Helplines Only: 1930 · cybercrime.gov.in · Chakshu</span>
+</footer>
 
 <script>
-let curKind = 'text', curAud = 'family', curJob = null, curData = null, curLang = null;
-const qs = s => document.querySelector(s), qsa = s => Array.from(document.querySelectorAll(s));
-qsa('#kindTabs .tab').forEach(b => b.onclick = () => {
-  qsa('#kindTabs .tab').forEach(x => x.classList.remove('active'));
-  b.classList.add('active'); curKind = b.dataset.kind;
-  ['Text','Image','Article','Audio'].forEach(p => qs('#pane'+p).classList.toggle('hidden', p.toLowerCase() !== curKind));
+let curKind = 'text', curAud = 'family', curJob = null, curData = null, curLang = null, timerId = null;
+const qs = (s) => document.querySelector(s);
+const qsa = (s) => Array.from(document.querySelectorAll(s));
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Theme toggle following modern light/dark <meta name="color-scheme"> pattern */
+const themeMeta = document.querySelector('meta[name="color-scheme"]');
+function getStoredTheme() {
+  try { const v = localStorage.getItem('color-scheme'); return (v === 'light' || v === 'dark') ? v : null; }
+  catch { return null; }
+}
+qs('#themeToggle').addEventListener('click', () => {
+  const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const current = getStoredTheme() || (sysDark ? 'dark' : 'light');
+  const next = current === 'dark' ? 'light' : 'dark';
+  const sysTheme = sysDark ? 'dark' : 'light';
+  try {
+    if (next === sysTheme) localStorage.removeItem('color-scheme');
+    else localStorage.setItem('color-scheme', next);
+  } catch {}
+  themeMeta.content = (next === sysTheme) ? 'light dark' : next;
 });
-qsa('#langChips .chip, #fmtChips .chip').forEach(c => c.onclick = () => {
-  c.classList.toggle('active');
-  if (!c.parentElement.querySelector('.active')) c.classList.add('active');
+window.addEventListener('storage', (ev) => {
+  if (ev.key === 'color-scheme') {
+    themeMeta.content = (ev.newValue === 'light' || ev.newValue === 'dark') ? ev.newValue : 'light dark';
+  }
 });
-qsa('#audChips .chip').forEach(c => c.onclick = () => {
-  qsa('#audChips .chip').forEach(x => x.classList.remove('active'));
-  c.classList.add('active'); curAud = c.dataset.val;
+
+/* Input source tabs with keyboard Left/Right navigation */
+const tabButtons = qsa('#kindTabs .tab');
+function selectInputTab(tabBtn) {
+  curKind = tabBtn.dataset.kind;
+  tabButtons.forEach((b) => b.setAttribute('aria-selected', String(b === tabBtn)));
+  const map = { text: 'paneText', image: 'paneImage', article: 'paneArticle', audio: 'paneAudio' };
+  Object.entries(map).forEach(([k, id]) => { qs('#' + id).hidden = (k !== curKind); });
+}
+tabButtons.forEach((btn, idx) => {
+  btn.addEventListener('click', () => selectInputTab(btn));
+  btn.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + tabButtons.length) % tabButtons.length;
+      tabButtons[nextIdx].focus();
+      selectInputTab(tabButtons[nextIdx]);
+    }
+  });
+});
+
+qsa('.quick-fill .mini-btn').forEach((b) => {
+  b.addEventListener('click', () => { qs('#inText').value = b.dataset.sample; qs('#inText').focus(); });
+});
+
+qsa('#langChips .chip, #fmtChips .chip').forEach((c) => {
+  c.addEventListener('click', () => {
+    c.classList.toggle('active');
+    if (!c.parentElement.querySelector('.active')) c.classList.add('active');
+    c.parentElement.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x.classList.contains('active'))));
+  });
+});
+
+qsa('#audChips .chip').forEach((c) => {
+  c.addEventListener('click', () => {
+    qsa('#audChips .chip').forEach((x) => { x.classList.remove('active'); x.setAttribute('aria-checked', 'false'); });
+    c.classList.add('active'); c.setAttribute('aria-checked', 'true'); curAud = c.dataset.val;
+  });
 });
 
 async function sharePack(langPack) {
@@ -136,7 +1032,7 @@ async function sharePack(langPack) {
       for (let i = 0; i < Math.min(langPack.carousel.length, 4); i++) {
         const resp = await fetch(langPack.carousel[i]);
         const blob = await resp.blob();
-        files.push(new File([blob], `enfoldai_slide_${i+1}.webp`, { type: 'image/webp' }));
+        files.push(new File([blob], `enfoldai_slide_${i + 1}.webp`, { type: 'image/webp' }));
       }
       if (!navigator.canShare || navigator.canShare({ files })) {
         await navigator.share({ title: 'EnfoldAI Scam Alert', text: txt, files });
@@ -152,59 +1048,89 @@ function renderLangView(lang) {
   curLang = lang;
   const d = curData.languages[lang];
   const badge = qs('#resBadge');
-  badge.textContent = d.passed ? 'GUARDRAILS PASS' : 'GUARDRAILS FAIL';
+  badge.innerHTML = d.passed
+    ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>GUARDRAILS PASS</span>'
+    : '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span>GUARDRAILS FAIL</span>';
   badge.className = 'badge ' + (d.passed ? 'pass' : 'fail');
-  qsa('#resLangTabs .chip').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  qsa('#resLangTabs .tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.lang === lang)));
 
-  const slides = (d.carousel || []).map((u,i) => `<img src="${u}" alt="Slide ${i+1}" loading="lazy" />`).join('');
+  const slides = (d.carousel || []).map((u, i) =>
+    `<div class="slide-card"><img src="${esc(u)}" alt="Awareness slide ${i + 1}" loading="lazy" /></div>`
+  ).join('');
+
   let reelHtml = '';
   if (d.reel_mp4) {
-    reelHtml = `<div><label class="lbl">9:16 Awareness Reel</label><video controls playsinline src="${d.reel_mp4}"></video></div>`;
+    reelHtml = `<div style="margin-top:16px;"><span class="lbl">9:16 Awareness Reel</span><video controls playsinline src="${esc(d.reel_mp4)}"></video></div>`;
   } else if (curData.reel_status === 'pending' || curData.reel_status === 'running') {
-    reelHtml = `<div class="status">Rendering 9:16 reel in background...</div>`;
+    reelHtml = `<div class="status" style="margin-top:14px;">Rendering 9:16 reel in background...</div>`;
   } else if (curData.reel_status === 'error') {
-    reelHtml = `<div style="color:var(--danger)">Reel failed: ${curData.reel_error || 'unknown'}</div>`;
+    reelHtml = `<div class="status is-error" style="margin-top:14px;">Reel failed: ${esc(curData.reel_error || 'unknown error')}</div>`;
   }
 
-  const checksList = (d.checks || []).map(c => `<li><strong>${c.id}</strong>: ${c.status} — ${c.detail}</li>`).join('');
+  const checksList = (d.checks || []).map((c) => {
+    const st = c.status === 'pass' ? 'pass' : 'fail';
+    return `<li><span class="check-tag ${st}">${esc(st)}</span><strong>${esc(c.id)}</strong> — ${esc(c.detail)}</li>`;
+  }).join('');
+
   qs('#langBody').innerHTML = `
-    <label class="lbl">Swipeable Carousel (${(d.carousel||[]).length} slides)</label>
-    <div class="carousel-track">${slides}</div>
+    <div class="carousel-shell">
+      <div class="carousel-head">
+        <span class="lbl" style="margin:0;">Swipeable Carousel (${(d.carousel || []).length} slides)</span>
+        <div class="quick-fill">
+          <button type="button" class="mini-btn" id="cPrevBtn" aria-label="Scroll carousel left">&larr;</button>
+          <button type="button" class="mini-btn" id="cNextBtn" aria-label="Scroll carousel right">&rarr;</button>
+        </div>
+      </div>
+      <div class="carousel-track" id="cTrack">${slides}</div>
+    </div>
     <div class="grid-2">
-      ${d.poster_phone ? `<div><label class="lbl">Poster (Phone WebP)</label><img class="poster-img" src="${d.poster_phone}" alt="Poster"/></div>` : ''}
-      ${d.poster_bw ? `<div><label class="lbl">B/W Print Proof</label><img class="poster-img" src="${d.poster_bw}" alt="B/W proof"/></div>` : ''}
+      ${d.poster_phone ? `<div class="poster-frame"><span class="lbl">Poster (Phone WebP)</span><img class="poster-img" src="${esc(d.poster_phone)}" alt="Phone awareness poster"/></div>` : ''}
+      ${d.poster_bw ? `<div class="poster-frame"><span class="lbl">Black &amp; White Print Proof</span><img class="poster-img" src="${esc(d.poster_bw)}" alt="Monochrome print proof"/></div>` : ''}
     </div>
     ${reelHtml}
     <div class="actions">
       <button type="button" class="btn btn-safe" id="oneTapShareBtn">One-Tap Share (WhatsApp)</button>
-      ${d.carousel_pdf ? `<a class="btn" href="${d.carousel_pdf}" download>Carousel PDF</a>` : ''}
-      ${d.poster_a4 ? `<a class="btn" href="${d.poster_a4}" download>A4 Poster PDF</a>` : ''}
-      ${d.zip_share ? `<a class="btn" href="${d.zip_share}" download>Download Share ZIP</a>` : ''}
-      ${d.report_json ? `<a class="btn" href="${d.report_json}" target="_blank">report.json</a>` : ''}
+      ${d.carousel_pdf ? `<a class="btn" href="${esc(d.carousel_pdf)}" download>Carousel PDF</a>` : ''}
+      ${d.poster_a4 ? `<a class="btn" href="${esc(d.poster_a4)}" download>A4 Poster PDF</a>` : ''}
+      ${d.zip_share ? `<a class="btn" href="${esc(d.zip_share)}" download>Download Share ZIP</a>` : ''}
+      ${d.report_json ? `<a class="btn" href="${esc(d.report_json)}" target="_blank" rel="noopener">report.json</a>` : ''}
     </div>
-    <details><summary>Audit Report Checks (${(d.checks||[]).length})</summary><ul>${checksList}</ul></details>
+    <details>
+      <summary>Audit Report Checks (${(d.checks || []).length})</summary>
+      <ul class="checks-list">${checksList}</ul>
+    </details>
   `;
   qs('#oneTapShareBtn').onclick = () => sharePack(d);
+  const track = qs('#cTrack');
+  qs('#cPrevBtn').onclick = () => track.scrollBy({ left: -270, behavior: 'smooth' });
+  qs('#cNextBtn').onclick = () => track.scrollBy({ left: 270, behavior: 'smooth' });
 }
 
 function showResult(data) {
   curData = data;
-  qs('#resultsSec').classList.remove('hidden');
+  const sec = qs('#resultsSec');
+  sec.classList.remove('hidden');
   qs('#resTitle').textContent = data.scam_type ? `Result: ${data.scam_type}` : `Sample: ${data.id}`;
+  qs('#resSub').textContent = data.timings_ms
+    ? `Generated in ${(data.timings_ms.total / 1000).toFixed(1)}s · Confidence ${Math.round((data.confidence || 0) * 100)}%`
+    : 'Pre-rendered verified sample pack';
+
   const bCard = qs('#blurredCard');
   if (data.preview_blurred) { qs('#blurredImg').src = data.preview_blurred; bCard.classList.remove('hidden'); }
   else { bCard.classList.add('hidden'); }
 
   const langs = Object.keys(data.languages || {});
-  qs('#resLangTabs').innerHTML = langs.map(l => `<button type="button" class="chip" data-lang="${l}">${l.toUpperCase()}</button>`).join('');
-  qsa('#resLangTabs .chip').forEach(b => b.onclick = () => renderLangView(b.dataset.lang));
+  qs('#resLangTabs').innerHTML = langs.map((l) =>
+    `<button type="button" class="tab" role="tab" aria-selected="false" data-lang="${esc(l)}">${esc(l.toUpperCase())}</button>`
+  ).join('');
+  qsa('#resLangTabs .tab').forEach((b) => { b.onclick = () => renderLangView(b.dataset.lang); });
   if (langs.length) renderLangView(langs.includes(curLang) ? curLang : langs[0]);
 }
 
 async function pollReel(jobId) {
   for (let i = 0; i < 60; i++) {
-    await new Promise(r => setTimeout(r, 2500));
-    const res = await fetch(`/api/jobs/${jobId}`);
+    await new Promise((r) => setTimeout(r, 2500));
+    const res = await fetch(`/api/jobs/${encodeURIComponent(jobId)}`);
     if (!res.ok) break;
     const j = await res.json();
     if (curJob === jobId) showResult(j);
@@ -214,27 +1140,39 @@ async function pollReel(jobId) {
 
 qs('#genBtn').onclick = async () => {
   const fd = new FormData();
-  const langs = qsa('#langChips .chip.active').map(x => x.dataset.val).join(',');
-  const fmts = qsa('#fmtChips .chip.active').map(x => x.dataset.val).join(',');
+  const langs = qsa('#langChips .chip.active').map((x) => x.dataset.val).join(',');
+  const fmts = qsa('#fmtChips .chip.active').map((x) => x.dataset.val).join(',');
   fd.append('kind', curKind); fd.append('langs', langs); fd.append('audience', curAud); fd.append('formats', fmts);
   if (curKind === 'text') fd.append('text', qs('#inText').value);
   else if (curKind === 'article') { fd.append('url', qs('#inUrl').value); fd.append('text', qs('#inArticleText').value); }
   else if (curKind === 'image' && qs('#inImage').files[0]) fd.append('file', qs('#inImage').files[0]);
   else if (curKind === 'audio' && qs('#inAudio').files[0]) fd.append('file', qs('#inAudio').files[0]);
 
-  qs('#statusMsg').textContent = 'Generating carousel and poster...';
+  const stEl = qs('#statusMsg'), progEl = qs('#genProgress');
+  const startTs = performance.now();
+  stEl.classList.remove('is-error');
+  stEl.textContent = 'Analyzing and rendering safety pack (0.0s)...';
+  progEl.classList.remove('hidden');
+  clearInterval(timerId);
+  timerId = setInterval(() => {
+    stEl.textContent = `Analyzing and rendering safety pack (${((performance.now() - startTs) / 1000).toFixed(1)}s)...`;
+  }, 200);
   qs('#genBtn').disabled = true;
+
   try {
     const resp = await fetch('/api/generate', { method: 'POST', body: fd });
     const data = await resp.json();
     if (!resp.ok) throw new Error(data.detail || 'Generation failed');
     curJob = data.job_id;
     showResult(data);
-    qs('#statusMsg').textContent = `Ready in ${data.timings_ms.total} ms.`;
+    stEl.textContent = `Ready in ${(data.timings_ms.total / 1000).toFixed(1)}s.`;
     if (data.reel_status === 'pending' || data.reel_status === 'running') pollReel(data.job_id);
   } catch (err) {
-    qs('#statusMsg').textContent = 'Error: ' + err.message;
+    stEl.classList.add('is-error');
+    stEl.textContent = 'Error: ' + err.message;
   } finally {
+    clearInterval(timerId);
+    progEl.classList.add('hidden');
     qs('#genBtn').disabled = false;
   }
 };
@@ -246,10 +1184,16 @@ qs('#genBtn').onclick = async () => {
     const el = qs('#samplesList');
     if (!data.samples.length) { el.textContent = 'Run `make samples` to populate the 6 built-in samples.'; return; }
     el.innerHTML = '';
-    data.samples.forEach(s => {
+    data.samples.forEach((s) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'btn sample-btn'; b.textContent = s.id;
-      b.onclick = () => { curJob = null; showResult(s); };
+      b.type = 'button';
+      b.className = 'btn sample-btn';
+      b.textContent = s.id;
+      b.onclick = () => {
+        curJob = null;
+        showResult(s);
+        qs('#resultsSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
       el.appendChild(b);
     });
   } catch { qs('#samplesList').textContent = 'Samples unavailable.'; }
