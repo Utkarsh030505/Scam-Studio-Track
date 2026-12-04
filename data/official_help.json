@@ -1,0 +1,34 @@
+{
+  "helplines": [
+    {
+      "id": "1930",
+      "label": "1930",
+      "kind": "phone",
+      "authority": "MHA / Indian Cyber Crime Coordination Centre (I4C)",
+      "use_when": "Call 1930 immediately if money is lost or an unauthorized transaction occurred."
+    },
+    {
+      "id": "cybercrime_portal",
+      "label": "cybercrime.gov.in",
+      "kind": "domain",
+      "authority": "Ministry of Home Affairs (I4C)",
+      "use_when": "Report financial cybercrime, digital arrest threats, or online fraud on cybercrime.gov.in when money is lost or formal complaint is needed."
+    },
+    {
+      "id": "chakshu",
+      "label": "Chakshu on sancharsaathi.gov.in",
+      "kind": "portal",
+      "domain": "sancharsaathi.gov.in",
+      "authority": "Department of Telecommunications (DoT)",
+      "use_when": "Report suspected fraud calls, SMS, or WhatsApp messages on Chakshu (sancharsaathi.gov.in) before losing money."
+    }
+  ],
+  "allowed_numbers": ["1930"],
+  "allowed_domains": ["cybercrime.gov.in", "sancharsaathi.gov.in"],
+  "safe_basics": [
+    "Do not click unknown links or download APK files.",
+    "Do not call back numbers sent in suspicious messages.",
+    "Do not reply or share OTP, PIN, CVV, or passwords.",
+    "Verify directly through the official app, bill, or helpline."
+  ]
+}

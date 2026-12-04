@@ -1,0 +1,274 @@
+{
+  "$defs": {
+    "CarouselSlide": {
+      "description": "Single slide in a 5-8 slide awareness carousel.",
+      "properties": {
+        "role": {
+          "enum": [
+            "hook",
+            "what_it_is",
+            "sign",
+            "what_to_do",
+            "official_help"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "icon": {
+          "minLength": 1,
+          "title": "Icon",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "alt": {
+          "minLength": 1,
+          "title": "Alt",
+          "type": "string"
+        },
+        "sign_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sign Id"
+        }
+      },
+      "required": [
+        "role",
+        "icon",
+        "text",
+        "alt"
+      ],
+      "title": "CarouselSlide",
+      "type": "object"
+    },
+    "PosterContent": {
+      "description": "Print-ready poster content.",
+      "properties": {
+        "headline": {
+          "minLength": 1,
+          "title": "Headline",
+          "type": "string"
+        },
+        "signs": {
+          "items": {
+            "$ref": "#/$defs/PosterSignRow"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Signs",
+          "type": "array"
+        },
+        "action": {
+          "minLength": 1,
+          "title": "Action",
+          "type": "string"
+        },
+        "alt": {
+          "minLength": 1,
+          "title": "Alt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "headline",
+        "signs",
+        "action",
+        "alt"
+      ],
+      "title": "PosterContent",
+      "type": "object"
+    },
+    "PosterSignRow": {
+      "description": "One of 3 concise sign rows on the A4/phone poster.",
+      "properties": {
+        "icon": {
+          "minLength": 1,
+          "title": "Icon",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "sign_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sign Id"
+        }
+      },
+      "required": [
+        "icon",
+        "text"
+      ],
+      "title": "PosterSignRow",
+      "type": "object"
+    },
+    "ReelContent": {
+      "description": "Complete reel script and captions.",
+      "properties": {
+        "scenes": {
+          "items": {
+            "$ref": "#/$defs/ReelScene"
+          },
+          "maxItems": 8,
+          "minItems": 3,
+          "title": "Scenes",
+          "type": "array"
+        },
+        "cta": {
+          "minLength": 1,
+          "title": "Cta",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scenes",
+        "cta"
+      ],
+      "title": "ReelContent",
+      "type": "object"
+    },
+    "ReelScene": {
+      "description": "Single scene for a 9:16 awareness reel.",
+      "properties": {
+        "voiceover": {
+          "minLength": 1,
+          "title": "Voiceover",
+          "type": "string"
+        },
+        "caption": {
+          "minLength": 1,
+          "title": "Caption",
+          "type": "string"
+        },
+        "icon": {
+          "minLength": 1,
+          "title": "Icon",
+          "type": "string"
+        },
+        "max_seconds": {
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Max Seconds",
+          "type": "integer"
+        },
+        "sign_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sign Id"
+        }
+      },
+      "required": [
+        "voiceover",
+        "caption",
+        "icon",
+        "max_seconds"
+      ],
+      "title": "ReelScene",
+      "type": "object"
+    }
+  },
+  "description": "Localized, audience-tailored awareness pack for one language x audience.",
+  "properties": {
+    "lang": {
+      "maxLength": 10,
+      "minLength": 2,
+      "title": "Lang",
+      "type": "string"
+    },
+    "script": {
+      "maxLength": 10,
+      "minLength": 2,
+      "title": "Script",
+      "type": "string"
+    },
+    "audience": {
+      "default": "family",
+      "enum": [
+        "family",
+        "students_jobs",
+        "shop_counter"
+      ],
+      "title": "Audience",
+      "type": "string"
+    },
+    "brand": {
+      "const": "EnfoldAI",
+      "default": "EnfoldAI",
+      "title": "Brand",
+      "type": "string"
+    },
+    "scam_type": {
+      "minLength": 1,
+      "title": "Scam Type",
+      "type": "string"
+    },
+    "warning_sign_ids": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 4,
+      "minItems": 2,
+      "title": "Warning Sign Ids",
+      "type": "array"
+    },
+    "carousel": {
+      "items": {
+        "$ref": "#/$defs/CarouselSlide"
+      },
+      "maxItems": 8,
+      "minItems": 5,
+      "title": "Carousel",
+      "type": "array"
+    },
+    "poster": {
+      "$ref": "#/$defs/PosterContent"
+    },
+    "reel": {
+      "$ref": "#/$defs/ReelContent"
+    },
+    "share_text": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Share Text",
+      "type": "string"
+    }
+  },
+  "required": [
+    "lang",
+    "script",
+    "scam_type",
+    "warning_sign_ids",
+    "carousel",
+    "poster",
+    "reel",
+    "share_text"
+  ],
+  "title": "ContentPack",
+  "type": "object"
+}

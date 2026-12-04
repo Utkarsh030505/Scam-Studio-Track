@@ -1,0 +1,114 @@
+{
+  "lang": "en",
+  "script": "Latn",
+  "audience": "family",
+  "brand": "EnfoldAI",
+  "scam_type": "utility_disconnection",
+  "warning_sign_ids": [
+    "tonight_disconnection_threat",
+    "personal_mobile_callback",
+    "missing_consumer_details"
+  ],
+  "carousel": [
+    {
+      "role": "hook",
+      "icon": "zap",
+      "text": "Power cut tonight SMS? Pause. It could be a scam.",
+      "alt": "Lightning alert icon warning about fake electricity cut SMS."
+    },
+    {
+      "role": "what_it_is",
+      "icon": "message-square-warning",
+      "text": "Scammers send fake bill alerts to steal money or OTPs.",
+      "alt": "Warning message icon explaining fake utility bill scam."
+    },
+    {
+      "role": "sign",
+      "icon": "clock-alert",
+      "text": "Sign 1: Threatens power cut tonight unless paid right now.",
+      "alt": "Clock alert icon showing urgent tonight deadline trick.",
+      "sign_id": "tonight_disconnection_threat"
+    },
+    {
+      "role": "sign",
+      "icon": "phone-call",
+      "text": "Sign 2: Asks you to call an ordinary mobile number.",
+      "alt": "Phone icon warning against calling personal mobile numbers.",
+      "sign_id": "personal_mobile_callback"
+    },
+    {
+      "role": "sign",
+      "icon": "file-warning",
+      "text": "Sign 3: Missing your real meter number or official bill.",
+      "alt": "Document warning icon for missing consumer meter details.",
+      "sign_id": "missing_consumer_details"
+    },
+    {
+      "role": "what_to_do",
+      "icon": "shield-check",
+      "text": "Do not call back. Check your real bill app directly.",
+      "alt": "Shield check icon advising to verify in official app."
+    },
+    {
+      "role": "official_help",
+      "icon": "life-buoy",
+      "text": "Lost money? Call 1930 or cybercrime.gov.in. Report on Chakshu.",
+      "alt": "Help icon listing 1930, cybercrime.gov.in, and Chakshu sancharsaathi.gov.in."
+    }
+  ],
+  "poster": {
+    "headline": "Fake Power Cut SMS Alert",
+    "signs": [
+      {
+        "icon": "clock-alert",
+        "text": "Tonight cut threat",
+        "sign_id": "tonight_disconnection_threat"
+      },
+      {
+        "icon": "phone-off",
+        "text": "Personal mobile callback",
+        "sign_id": "personal_mobile_callback"
+      },
+      {
+        "icon": "file-warning",
+        "text": "No meter number",
+        "sign_id": "missing_consumer_details"
+      }
+    ],
+    "action": "Do not call back. Lost money? Call 1930 or cybercrime.gov.in. Report SMS on Chakshu at sancharsaathi.gov.in.",
+    "alt": "Poster warning against fake electricity disconnection SMS with 1930, cybercrime.gov.in, and Chakshu."
+  },
+  "reel": {
+    "scenes": [
+      {
+        "voiceover": "Power cut tonight SMS? Stop!",
+        "caption": "Power cut tonight SMS? Stop!",
+        "icon": "zap",
+        "max_seconds": 2
+      },
+      {
+        "voiceover": "Anyone can get tricked by urgent bill alerts.",
+        "caption": "Fake urgent bill alerts",
+        "icon": "clock-alert",
+        "max_seconds": 5,
+        "sign_id": "tonight_disconnection_threat"
+      },
+      {
+        "voiceover": "Real power companies never ask you to call personal mobile numbers.",
+        "caption": "Personal mobile number red flag",
+        "icon": "phone-off",
+        "max_seconds": 5,
+        "sign_id": "personal_mobile_callback"
+      },
+      {
+        "voiceover": "Check for missing meter numbers and verify on your official app.",
+        "caption": "Check your real meter number",
+        "icon": "shield-check",
+        "max_seconds": 5,
+        "sign_id": "missing_consumer_details"
+      }
+    ],
+    "cta": "Report fraud calls on Chakshu at sancharsaathi.gov.in. Lost money? Call 1930 or visit cybercrime.gov.in."
+  },
+  "share_text": "Warning: Fake power cut SMS asks you to call a random mobile number tonight. Never call back or share OTP. Check your real bill app. Report scam SMS on Chakshu (sancharsaathi.gov.in). If money is lost, call 1930 or cybercrime.gov.in. - EnfoldAI"
+}

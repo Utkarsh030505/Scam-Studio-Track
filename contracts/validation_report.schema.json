@@ -1,0 +1,155 @@
+{
+  "$defs": {
+    "GuardrailCheckResult": {
+      "description": "Single check entry inside report.json.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "detail"
+      ],
+      "title": "GuardrailCheckResult",
+      "type": "object"
+    },
+    "PiiCounts": {
+      "description": "Counts of PII and risky artifacts removed or masked during scrubbing.",
+      "properties": {
+        "phones": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Phones",
+          "type": "integer"
+        },
+        "upi": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Upi",
+          "type": "integer"
+        },
+        "accounts": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Accounts",
+          "type": "integer"
+        },
+        "names": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Names",
+          "type": "integer"
+        },
+        "links": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Links",
+          "type": "integer"
+        },
+        "faces": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Faces",
+          "type": "integer"
+        },
+        "qr": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Qr",
+          "type": "integer"
+        },
+        "ifsc": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Ifsc",
+          "type": "integer"
+        },
+        "aadhaar": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Aadhaar",
+          "type": "integer"
+        },
+        "pan": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Pan",
+          "type": "integer"
+        },
+        "emails": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Emails",
+          "type": "integer"
+        },
+        "brands": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Brands",
+          "type": "integer"
+        }
+      },
+      "title": "PiiCounts",
+      "type": "object"
+    }
+  },
+  "description": "Machine-readable audit trail written to report.json.",
+  "properties": {
+    "passed": {
+      "title": "Passed",
+      "type": "boolean"
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/GuardrailCheckResult"
+      },
+      "title": "Checks",
+      "type": "array"
+    },
+    "llm_calls": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Llm Calls",
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "pii_removed": {
+      "$ref": "#/$defs/PiiCounts"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "passed",
+    "checks"
+  ],
+  "title": "ValidationReport",
+  "type": "object"
+}

@@ -1,0 +1,192 @@
+version: 1
+scam_types:
+  - id: digital_arrest
+    name: Digital Arrest Video Call
+    channels: [call, whatsapp, news]
+    typical_lever: fear
+    hook_pattern: "Caller pretends to be police, CBI, customs, or court on video call claiming your ID or parcel is linked to crime."
+    warning_signs:
+      - id: fake_video_interrogation
+        description: "Claims you are under 'digital arrest' and must stay on a live video call."
+      - id: impersonated_law_agency
+        description: "Uses fake police/agency backdrop, uniform, or forged warrant PDF."
+      - id: isolation_and_secrecy
+        description: "Tells you not to hang up or speak to family or local police."
+      - id: verification_transfer_demand
+        description: "Demands money transfer to a 'safe' or 'RBI verification' account."
+    source_url: "https://pib.gov.in"
+
+  - id: fake_kyc_apk
+    name: Fake KYC or Bank SMS with APK
+    channels: [sms, whatsapp, website]
+    typical_lever: urgency
+    hook_pattern: "Message warns account or SIM will be blocked today unless you update KYC via a link or APK file."
+    warning_signs:
+      - id: urgent_kyc_block_threat
+        description: "Threatens immediate bank, wallet, or SIM suspension within hours."
+      - id: sideload_apk_file
+        description: "Asks to install an .apk file sent over SMS or WhatsApp instead of official app stores."
+      - id: lookalike_short_link
+        description: "Uses an unfamiliar domain, URL shortener, or misspelled bank name."
+      - id: asks_otp_pin_pan
+        description: "Requests OTP, ATM PIN, CVV, or remote screen-sharing permission."
+    source_url: "https://www.rbi.org.in"
+
+  - id: utility_disconnection
+    name: Utility Disconnection Threat
+    channels: [sms, whatsapp, call]
+    typical_lever: urgency
+    hook_pattern: "SMS warns electricity, water, or gas supply will be cut tonight unless you pay or call a personal mobile number."
+    warning_signs:
+      - id: tonight_disconnection_threat
+        description: "Threatens power or gas cut at night unless paid within minutes."
+      - id: personal_mobile_callback
+        description: "Asks you to call a 10-digit personal mobile number labeled as 'officer'."
+      - id: remote_support_app
+        description: "Asks to install remote-access or screen-sharing apps for bill verification."
+      - id: missing_consumer_details
+        description: "Lacks your real meter number, billing cycle, or official portal domain."
+    source_url: "https://sancharsaathi.gov.in"
+
+  - id: upi_collect
+    name: UPI Collect Request Trap
+    channels: [whatsapp, sms, call, website]
+    typical_lever: greed
+    hook_pattern: "Buyer or caller sends a UPI collect request claiming you must enter your UPI PIN to receive money."
+    warning_signs:
+      - id: pin_to_receive_claim
+        description: "Claims entering your UPI PIN is required to receive a payment or refund."
+      - id: unexpected_collect_popup
+        description: "Sends a 'Pay' / 'Collect' approval notification instead of sending money directly."
+      - id: rushed_countdown_pressure
+        description: "Pressures you on a phone call to approve the request before it expires."
+    source_url: "https://www.rbi.org.in"
+
+  - id: refund_qr
+    name: Refund or Receive-Money QR Code
+    channels: [qr, whatsapp, website]
+    typical_lever: greed
+    hook_pattern: "Scammer sends a QR code saying scanning it and entering your PIN will credit a refund or prize."
+    warning_signs:
+      - id: scan_qr_to_receive
+        description: "Asks you to scan a QR code to receive money or a refund (QR codes only pay out)."
+      - id: asks_upi_pin_on_scan
+        description: "Prompts for your UPI PIN while promising an incoming credit."
+      - id: blurred_or_edited_amount
+        description: "Shows a pre-filled debit amount disguised as a cashback or voucher code."
+    source_url: "https://www.rbi.org.in"
+
+  - id: part_time_job
+    name: Part-Time Task or Fake Job Offer
+    channels: [job_offer, whatsapp, sms]
+    typical_lever: greed
+    hook_pattern: "Unsolicited message promises high daily pay for liking videos, rating hotels, or simple home tasks."
+    warning_signs:
+      - id: unsolicited_high_daily_pay
+        description: "Promises unrealistically high daily income for minimal clicks or ratings."
+      - id: telegram_group_onboarding
+        description: "Moves chat to an unverified messaging group with scripted payout screenshots."
+      - id: prepaid_task_deposit
+        description: "Demands an upfront 'security deposit' or 'merchant recharge' to unlock higher earnings."
+      - id: no_company_verification
+        description: "No verifiable company address, official email domain, or interview process."
+    source_url: "https://cybercrime.gov.in"
+
+  - id: investment_group
+    name: Fake Investment or Stock Tip Group
+    channels: [whatsapp, website, news]
+    typical_lever: greed
+    hook_pattern: "Added to a VIP trading group promising guaranteed returns via an exclusive app or IPO allocation."
+    warning_signs:
+      - id: guaranteed_high_returns
+        description: "Promises guaranteed daily or weekly profits with zero market risk."
+      - id: unknown_trading_app
+        description: "Directs you to deposit into a non-SEBI-registered app or personal bank accounts."
+      - id: withdrawal_fee_lock
+        description: "Shows fake dashboard profits and demands 'tax' or 'unlock fees' to withdraw."
+    source_url: "https://cybercrime.gov.in"
+
+  - id: courier_customs
+    name: Courier or Customs Parcel Seizure
+    channels: [call, sms, whatsapp]
+    typical_lever: fear
+    hook_pattern: "Automated call or SMS claims a parcel in your name has illegal items and transfers you to fake customs/police."
+    warning_signs:
+      - id: unexpected_seized_parcel
+        description: "Claims a courier you never sent was caught with contraband or fake passports."
+      - id: press_digit_ivr_escalation
+        description: "Uses an automated IVR ('press 1 or 9') that connects to a fake officer."
+      - id: aadhaar_misuse_fear
+        description: "Alleges your Aadhaar or phone number is linked to money laundering."
+      - id: immediate_fine_or_escrow
+        description: "Demands instant transfer for 'customs clearance' or 'bail verification'."
+    source_url: "https://pib.gov.in"
+
+  - id: lottery_prize
+    name: Fake Lottery, Prize, or Cashback
+    channels: [sms, whatsapp, call]
+    typical_lever: greed
+    hook_pattern: "Congratulates you on winning a lucky draw or car you never entered, asking for processing tax first."
+    warning_signs:
+      - id: won_unentered_contest
+        description: "Claims you won a prize or draw you never participated in."
+      - id: upfront_tax_or_fee
+        description: "Asks for GST, registration, or delivery fees before releasing winnings."
+      - id: asks_bank_or_kyc_docs
+        description: "Collects Aadhaar, PAN, or bank details to 'verify' prize eligibility."
+    source_url: "https://cybercrime.gov.in"
+
+  - id: fake_customer_care
+    name: Fake Customer-Care Number
+    channels: [website, call, sms]
+    typical_lever: trust
+    hook_pattern: "Search-engine or social-media helpline number connects to fraudsters who ask for remote access or card PIN."
+    warning_signs:
+      - id: personal_number_helpline
+        description: "Customer care uses an ordinary 10-digit mobile number instead of official app/toll-free support."
+      - id: remote_control_install
+        description: "Tells you to install screen-sharing software to 'process your refund'."
+      - id: asks_card_cvv_otp
+        description: "Asks you to read out OTP, CVV, or card expiry under the guise of refund verification."
+    source_url: "https://www.rbi.org.in"
+
+  - id: loan_app_threat
+    name: Predatory Instant Loan App Threat
+    channels: [whatsapp, call, sms]
+    typical_lever: fear
+    hook_pattern: "Unregulated instant loan app charges hidden fees and uses contacts/morphed images to extort repeated payments."
+    warning_signs:
+      - id: sideloaded_or_unverified_lender
+        description: "Loan app is not linked to an RBI-regulated bank/NBFC or requests all phone contacts/gallery."
+      - id: abusive_extortion_messages
+        description: "Threatens to message your contact list or share edited photos unless extra money is paid."
+      - id: forced_rollover_demand
+        description: "Demands repeated 'processing' or 'extension' payments even after principal is repaid."
+    source_url: "https://www.rbi.org.in"
+
+  - id: whatsapp_wedding_apk
+    name: WhatsApp Wedding Invite or Photo APK
+    channels: [whatsapp]
+    typical_lever: trust
+    hook_pattern: "Message from a compromised contact sends 'Wedding_Invite.apk' or 'E-Challan.apk' disguised as a card or PDF."
+    warning_signs:
+      - id: apk_disguised_as_invite
+        description: "Attachment ends in .apk instead of .pdf or an image, claiming to be a wedding card or challan."
+      - id: unknown_app_permission_prompt
+        description: "Phone warns 'Install unknown apps' and asks for SMS, contacts, or accessibility access."
+      - id: unexpected_forward_no_context
+        description: "Arrives with a generic one-line prompt urging you to open the attachment right away."
+    source_url: "https://cybercrime.gov.in"
+
+fallback:
+  id: generic_unknown
+  name: Unverified Suspicious Message
+  typical_lever: urgency
+  warning_signs:
+    - id: generic_urgency_pressure
+      description: "Pushes you to act immediately without time to verify."
+    - id: generic_sensitive_ask
+      description: "Asks for money, OTP, PIN, personal IDs, or an unknown click/install."
+    - id: generic_unverified_sender
+      description: "Comes from an unverified sender or personal number instead of an official channel."
+  source_url: "https://cybercrime.gov.in"

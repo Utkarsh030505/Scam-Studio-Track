@@ -1,0 +1,64 @@
+{
+  "lang": "en",
+  "script": "Latn",
+  "audience": "family",
+  "brand": "EnfoldAI",
+  "scam_type": "fake_kyc_apk",
+  "warning_sign_ids": [
+    "urgent_kyc_block_threat",
+    "lookalike_short_link"
+  ],
+  "carousel": [
+    {
+      "role": "hook",
+      "icon": "shield-alert",
+      "text": "Never click https://fake-kyc-test.invalid/login links.",
+      "alt": "Alert icon warning about live link."
+    },
+    {
+      "role": "what_it_is",
+      "icon": "message-square-warning",
+      "text": "Fake KYC alerts steal logins.",
+      "alt": "Warning icon."
+    },
+    {
+      "role": "sign",
+      "icon": "clock-alert",
+      "text": "Urgent block threat.",
+      "alt": "Clock icon.",
+      "sign_id": "urgent_kyc_block_threat"
+    },
+    {
+      "role": "sign",
+      "icon": "link-2-off",
+      "text": "Unfamiliar short link.",
+      "alt": "Link off icon.",
+      "sign_id": "lookalike_short_link"
+    },
+    {
+      "role": "official_help",
+      "icon": "life-buoy",
+      "text": "Call 1930 or cybercrime.gov.in.",
+      "alt": "Help icon."
+    }
+  ],
+  "poster": {
+    "headline": "Fake KYC SMS Alert",
+    "signs": [
+      { "icon": "clock-alert", "text": "Urgent block threat" },
+      { "icon": "link-2-off", "text": "Unknown short link" },
+      { "icon": "key-round", "text": "Asks for OTP" }
+    ],
+    "action": "Call 1930 or cybercrime.gov.in.",
+    "alt": "Poster warning."
+  },
+  "reel": {
+    "scenes": [
+      { "voiceover": "Fake KYC!", "caption": "Fake KYC!", "icon": "shield-alert", "max_seconds": 2 },
+      { "voiceover": "Never tap unknown links.", "caption": "Never tap links", "icon": "link-2-off", "max_seconds": 7 },
+      { "voiceover": "Call 1930 if money is lost.", "caption": "Call 1930", "icon": "life-buoy", "max_seconds": 7 }
+    ],
+    "cta": "Call 1930."
+  },
+  "share_text": "Beware fake KYC links. Call 1930. - EnfoldAI"
+}

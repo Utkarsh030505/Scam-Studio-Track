@@ -1,0 +1,83 @@
+version: 1
+default_language: en
+default_audience: family
+
+languages:
+  en:
+    name: English
+    native_name: English
+    script: Latn
+    font_family: "Noto Sans"
+    font_file: "NotoSans-Regular.woff2"
+    line_height: 1.35
+    tts_voice: "en-IN-NeerjaNeural"
+    gemini_tts_voice: "Kore"
+    digits: "0123456789"
+    style_guide: >
+      Short, plain everyday Indian English. One idea per slide. Max 12 words per slide.
+      Never blame the victim (anyone can be tricked). No stereotypes. No live links.
+    labels:
+      dont: "Don't"
+      do: "Do"
+      official_help: "Official Help"
+      swipe_cue: "Swipe"
+      brand: "EnfoldAI"
+
+  hi:
+    name: Hindi
+    native_name: "हिन्दी"
+    script: Deva
+    font_family: "Noto Sans Devanagari"
+    font_file: "NotoSansDevanagari-Regular.woff2"
+    line_height: 1.45
+    tts_voice: "hi-IN-SwaraNeural"
+    gemini_tts_voice: "Aoede"
+    digits: "०१२३४५६७८९"
+    style_guide: >
+      Natural everyday spoken Hindi in Devanagari script (not stiff translation).
+      One idea per slide. Max 12 words per slide. Respectful, non-blaming tone.
+      Keep official terms (1930, cybercrime.gov.in, Chakshu / sancharsaathi.gov.in) exact.
+    labels:
+      dont: "मत करें"
+      do: "करें"
+      official_help: "सरकारी मदद"
+      swipe_cue: "आगे देखें"
+      brand: "EnfoldAI"
+
+  ta:
+    name: Tamil
+    native_name: "தமிழ்"
+    script: Taml
+    font_family: "Noto Sans Tamil"
+    font_file: "NotoSansTamil-Regular.woff2"
+    line_height: 1.55
+    tts_voice: "ta-IN-PallaviNeural"
+    gemini_tts_voice: "Puck"
+    digits: "௦௧௨௩௪௫௬௭௮௯"
+    style_guide: >
+      Clear, everyday spoken Tamil in Tamil script (not literal word-for-word translation).
+      One idea per slide. Max 12 words per slide. Respectful, supportive tone; zero blame.
+      Keep official terms (1930, cybercrime.gov.in, Chakshu / sancharsaathi.gov.in) exact.
+    labels:
+      dont: "செய்யாதீர்கள்"
+      do: "செய்யுங்கள்"
+      official_help: "அதிகாரப்பூர்வ உதவி"
+      swipe_cue: "அடுத்தது"
+      brand: "EnfoldAI"
+
+audiences:
+  family:
+    name: Family Group
+    focus: "Everyday household messages, banking/utility alerts, and sharing safely with parents and relatives."
+    tone: "Warm, reassuring, simple family-WhatsApp phrasing; anyone can be tricked."
+    lead_priority: "urgency_and_fear"
+  students_jobs:
+    name: Students & Job Seekers
+    focus: "Part-time task offers, internship fees, scholarship/exam fee links, and instant loan traps."
+    tone: "Direct, practical, peer-friendly; highlights upfront deposit and APK red flags first."
+    lead_priority: "greed_and_apk"
+  shop_counter:
+    name: Shop Counter
+    focus: "UPI collect traps, fake payment screenshots, QR receive-money tricks, and fake customer-care calls."
+    tone: "Crisp, busy-counter phrasing; emphasizes checking your own app balance and PIN rules."
+    lead_priority: "upi_and_qr"

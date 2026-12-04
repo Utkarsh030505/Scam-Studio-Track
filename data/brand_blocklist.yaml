@@ -1,0 +1,56 @@
+version: 1
+placeholder: "[BRAND]"
+# Real bank, payment, telecom, courier, utility, and platform brand names
+# Masked during scrubbing so no real brand/logo appears in outputs.
+brands:
+  - SBI
+  - State Bank of India
+  - HDFC
+  - ICICI
+  - Axis Bank
+  - Kotak
+  - PNB
+  - Punjab National Bank
+  - Bank of Baroda
+  - Canara Bank
+  - Paytm
+  - PhonePe
+  - Google Pay
+  - GPay
+  - BHIM
+  - Amazon
+  - Flipkart
+  - Meesho
+  - Jio
+  - Reliance Jio
+  - Airtel
+  - Vi
+  - Vodafone
+  - BSNL
+  - BESCOM
+  - MSEDCL
+  - Tata Power
+  - Adani Electricity
+  - BSES
+  - FedEx
+  - DHL
+  - Blue Dart
+  - India Post
+  - TRAI
+  - CBI
+  - ED
+  - Enforcement Directorate
+  - Narcotics Control Bureau
+  - NCB
+  - RBI
+  - SEBI
+  - Income Tax Department
+  - WhatsApp
+  - Telegram
+  - Instagram
+  - Facebook
+  - YouTube
+  - Skype
+  - AnyDesk
+  - TeamViewer
+  - RustDesk

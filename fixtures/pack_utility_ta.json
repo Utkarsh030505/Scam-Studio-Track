@@ -1,0 +1,114 @@
+{
+  "lang": "ta",
+  "script": "Taml",
+  "audience": "family",
+  "brand": "EnfoldAI",
+  "scam_type": "utility_disconnection",
+  "warning_sign_ids": [
+    "tonight_disconnection_threat",
+    "personal_mobile_callback",
+    "missing_consumer_details"
+  ],
+  "carousel": [
+    {
+      "role": "hook",
+      "icon": "zap",
+      "text": "இன்றிரவு மின்சாரம் துண்டிக்கப்படும் SMS? நில்லுங்கள், இது மோசடி!",
+      "alt": "போலி மின்சார துண்டிப்பு SMS பற்றி எச்சரிக்கும் மின்னல் சின்னம்."
+    },
+    {
+      "role": "what_it_is",
+      "icon": "message-square-warning",
+      "text": "மோசடியாளர்கள் போலி பில் செய்தி அனுப்பி பணம் திருடுகிறார்கள்.",
+      "alt": "போலி மின் கட்டண மோசடியை விளக்கும் எச்சரிக்கை சின்னம்."
+    },
+    {
+      "role": "sign",
+      "icon": "clock-alert",
+      "text": "அறிகுறி 1: இன்றிரவே மின்சாரம் துண்டிக்கப்படும் என மிரட்டல்.",
+      "alt": "அவசர காலக்கெடு காட்டி மிரட்டும் கடிகார சின்னம்.",
+      "sign_id": "tonight_disconnection_threat"
+    },
+    {
+      "role": "sign",
+      "icon": "phone-call",
+      "text": "அறிகுறி 2: சாதாரண கைபேசி எண்ணுக்கு அழைக்கச் சொல்லுதல்.",
+      "alt": "தெரியாத கைபேசி எண்ணுக்கு அழைக்க வேண்டாம் என்ற சின்னம்.",
+      "sign_id": "personal_mobile_callback"
+    },
+    {
+      "role": "sign",
+      "icon": "file-warning",
+      "text": "அறிகுறி 3: உங்கள் உண்மையான மீட்டர் எண் இல்லாமை.",
+      "alt": "மீட்டர் எண் இல்லாத போலி பில் எச்சரிக்கை சின்னம்.",
+      "sign_id": "missing_consumer_details"
+    },
+    {
+      "role": "what_to_do",
+      "icon": "shield-check",
+      "text": "அழைக்காதீர்கள். அதிகாரப்பூர்வ செயலி மூலம் மட்டும் சரிபார்க்கவும்.",
+      "alt": "அதிகாரப்பூர்வ செயலியில் சரிபார்க்கச் சொல்லும் பாதுகாப்பு சின்னம்."
+    },
+    {
+      "role": "official_help",
+      "icon": "life-buoy",
+      "text": "பணம் இழந்தால் 1930 அல்லது cybercrime.gov.in. சக்ஷுவில் புகார் செய்யவும்.",
+      "alt": "1930, cybercrime.gov.in மற்றும் சக்ஷு sancharsaathi.gov.in உதவி சின்னம்."
+    }
+  ],
+  "poster": {
+    "headline": "போலி மின்சார SMS எச்சரிக்கை",
+    "signs": [
+      {
+        "icon": "clock-alert",
+        "text": "இன்றிரவு துண்டிப்பு மிரட்டல்",
+        "sign_id": "tonight_disconnection_threat"
+      },
+      {
+        "icon": "phone-off",
+        "text": "தனிப்பட்ட கைபேசி எண்",
+        "sign_id": "personal_mobile_callback"
+      },
+      {
+        "icon": "file-warning",
+        "text": "மீட்டர் எண் இல்லை",
+        "sign_id": "missing_consumer_details"
+      }
+    ],
+    "action": "பணம் இழந்தால் 1930 அழைக்கவும் அல்லது cybercrime.gov.in பார்க்கவும். போலி செய்தியை சக்ஷுவில் (sancharsaathi.gov.in) புகார் செய்யவும்.",
+    "alt": "1930, cybercrime.gov.in மற்றும் சக்ஷு தகவல்களுடன் கூடிய தமிழ் எச்சரிக்கை சுவரொட்டி."
+  },
+  "reel": {
+    "scenes": [
+      {
+        "voiceover": "இன்றிரவு மின்சாரம் துண்டிக்கப்படும் என்று SMS வந்ததா? நில்லுங்கள்!",
+        "caption": "மின்சார துண்டிப்பு SMS? நில்லுங்கள்!",
+        "icon": "zap",
+        "max_seconds": 2
+      },
+      {
+        "voiceover": "இப்படிப்பட்ட அவசர செய்தியால் யார் வேண்டுமானாலும் ஏமாறலாம்.",
+        "caption": "இன்றிரவு துண்டிப்பு மிரட்டல்",
+        "icon": "clock-alert",
+        "max_seconds": 5,
+        "sign_id": "tonight_disconnection_threat"
+      },
+      {
+        "voiceover": "மின்சார வாரியம் சாதாரண கைபேசி எண்ணுக்கு அழைக்கச் சொல்லாது.",
+        "caption": "தனிப்பட்ட எண்ணுக்கு அழைக்காதீர்கள்",
+        "icon": "phone-off",
+        "max_seconds": 5,
+        "sign_id": "personal_mobile_callback"
+      },
+      {
+        "voiceover": "உங்கள் மீட்டர் எண்ணை அதிகாரப்பூர்வ செயலியில் சரிபார்க்கவும்.",
+        "caption": "மீட்டர் எண்ணைச் சரிபார்க்கவும்",
+        "icon": "shield-check",
+        "max_seconds": 5,
+        "sign_id": "missing_consumer_details"
+      }
+    ],
+    "cta": "சந்தேக செய்திகளை சக்ஷுவில் (sancharsaathi.gov.in) புகார் செய்யவும். பணம் இழந்தால் 1930 அழைக்கவும்."
+  },
+  "share_text": "எச்சரிக்கை: இன்றிரவு மின்சாரம் துண்டிக்கப்படும் என்ற போலி SMS-ஐ நம்பாதீர்கள். தெரியாத எண்ணுக்கு அழைக்கவோ OTP பகிரவோ வேண்டாம். சக்ஷு (sancharsaathi.gov.in) மூலம் புகார் செய்யவும். பணம் இழந்தால் 1930 அழைக்கவும் அல்லது cybercrime.gov.in பார்க்கவும். - EnfoldAI"
+}

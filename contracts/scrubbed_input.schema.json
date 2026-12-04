@@ -1,0 +1,178 @@
+{
+  "$defs": {
+    "PiiCounts": {
+      "description": "Counts of PII and risky artifacts removed or masked during scrubbing.",
+      "properties": {
+        "phones": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Phones",
+          "type": "integer"
+        },
+        "upi": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Upi",
+          "type": "integer"
+        },
+        "accounts": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Accounts",
+          "type": "integer"
+        },
+        "names": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Names",
+          "type": "integer"
+        },
+        "links": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Links",
+          "type": "integer"
+        },
+        "faces": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Faces",
+          "type": "integer"
+        },
+        "qr": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Qr",
+          "type": "integer"
+        },
+        "ifsc": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Ifsc",
+          "type": "integer"
+        },
+        "aadhaar": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Aadhaar",
+          "type": "integer"
+        },
+        "pan": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Pan",
+          "type": "integer"
+        },
+        "emails": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Emails",
+          "type": "integer"
+        },
+        "brands": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Brands",
+          "type": "integer"
+        }
+      },
+      "title": "PiiCounts",
+      "type": "object"
+    }
+  },
+  "description": "Sanitized text input safe to send to downstream LLM stages.",
+  "properties": {
+    "input_id": {
+      "minLength": 1,
+      "title": "Input Id",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "text",
+        "image",
+        "article",
+        "audio"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "scrubbed_text": {
+      "minLength": 1,
+      "title": "Scrubbed Text",
+      "type": "string"
+    },
+    "pii_removed": {
+      "$ref": "#/$defs/PiiCounts"
+    },
+    "channel_hint": {
+      "anyOf": [
+        {
+          "enum": [
+            "sms",
+            "whatsapp",
+            "call",
+            "website",
+            "qr",
+            "job_offer",
+            "news"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Channel Hint"
+    },
+    "source_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Url"
+    },
+    "source_title": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Title"
+    },
+    "preview_image_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Preview Image Path"
+    },
+    "metadata": {
+      "additionalProperties": true,
+      "title": "Metadata",
+      "type": "object"
+    }
+  },
+  "required": [
+    "input_id",
+    "kind",
+    "scrubbed_text"
+  ],
+  "title": "ScrubbedInput",
+  "type": "object"
+}

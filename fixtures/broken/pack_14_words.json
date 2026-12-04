@@ -1,0 +1,64 @@
+{
+  "lang": "en",
+  "script": "Latn",
+  "audience": "family",
+  "brand": "EnfoldAI",
+  "scam_type": "utility_disconnection",
+  "warning_sign_ids": [
+    "tonight_disconnection_threat",
+    "personal_mobile_callback"
+  ],
+  "carousel": [
+    {
+      "role": "hook",
+      "icon": "zap",
+      "text": "One two three four five six seven eight nine ten eleven twelve thirteen fourteen.",
+      "alt": "Alert icon."
+    },
+    {
+      "role": "what_it_is",
+      "icon": "message-square-warning",
+      "text": "Scammers send fake bill alerts.",
+      "alt": "Warning icon."
+    },
+    {
+      "role": "sign",
+      "icon": "clock-alert",
+      "text": "Threatens cut tonight.",
+      "alt": "Clock icon.",
+      "sign_id": "tonight_disconnection_threat"
+    },
+    {
+      "role": "sign",
+      "icon": "phone-call",
+      "text": "Personal mobile callback requested.",
+      "alt": "Phone icon.",
+      "sign_id": "personal_mobile_callback"
+    },
+    {
+      "role": "official_help",
+      "icon": "life-buoy",
+      "text": "Call 1930 or cybercrime.gov.in.",
+      "alt": "Help icon."
+    }
+  ],
+  "poster": {
+    "headline": "Fake Power Cut Alert",
+    "signs": [
+      { "icon": "clock-alert", "text": "Tonight cut threat" },
+      { "icon": "phone-off", "text": "Personal mobile number" },
+      { "icon": "file-warning", "text": "No meter number" }
+    ],
+    "action": "Call 1930 or cybercrime.gov.in.",
+    "alt": "Poster warning."
+  },
+  "reel": {
+    "scenes": [
+      { "voiceover": "Fake SMS!", "caption": "Fake SMS!", "icon": "zap", "max_seconds": 2 },
+      { "voiceover": "Never call unknown numbers.", "caption": "Never call back", "icon": "phone-off", "max_seconds": 7 },
+      { "voiceover": "Call 1930 if money is lost.", "caption": "Call 1930", "icon": "life-buoy", "max_seconds": 7 }
+    ],
+    "cta": "Call 1930."
+  },
+  "share_text": "Beware fake power cut SMS. Call 1930. - EnfoldAI"
+}
